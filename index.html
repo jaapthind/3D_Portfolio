@@ -3,149 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Jaap Thind — Interactive 3D Playable Portfolio in Material 3 Expressive Design">
-    <meta name="theme-color" content="#101418">
-    <title>Jaap Thind | Playable 3D Portfolio (Class of 2030)</title>
+    <meta name="description" content="Jaap Thind — Colorful Playable 3D World Portfolio in Material 3 Expressive Design">
+    <meta name="theme-color" content="#101820">
+    <title>Jaap Thind | Colorful 3D World Portfolio (Class of 2030)</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans & Google Sans Flex / JetBrains Mono for Material 3 Expressive Typography -->
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 
-    <!-- Three.js r128 CDN -->
+    <!-- Three.js r128 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         /* ==========================================================================
-           1. MATERIAL 3 EXPRESSIVE DESIGN SYSTEM TOKENS
-           (Dynamic Color Roles, Expressive Shape Scale, Spring Physics Curves)
+           1. MATERIAL 3 EXPRESSIVE COLOR & MOTION DESIGN TOKENS
            ========================================================================== */
         :root {
-            /* M3 Expressive Dark Scheme (Default - Stadium Night / Deep Cobalt & Lime) */
-            --md-sys-color-primary: #82D5C8;
-            --md-sys-color-on-primary: #003731;
-            --md-sys-color-primary-container: #005048;
-            --md-sys-color-on-primary-container: #9EF2E4;
+            --md-sys-color-primary: #4CE0B3;
+            --md-sys-color-on-primary: #003828;
+            --md-sys-color-primary-container: #00513B;
+            --md-sys-color-on-primary-container: #74FCD0;
 
-            --md-sys-color-secondary: #B1CCC6;
-            --md-sys-color-on-secondary: #1C3530;
-            --md-sys-color-secondary-container: #334B47;
-            --md-sys-color-on-secondary-container: #CCE8E2;
+            --md-sys-color-secondary: #FFD166;
+            --md-sys-color-on-secondary: #3E2B00;
+            --md-sys-color-secondary-container: #5A3F00;
+            --md-sys-color-on-secondary-container: #FFE6A3;
 
-            --md-sys-color-tertiary: #B3CAD5;
-            --md-sys-color-on-tertiary: #1D333C;
-            --md-sys-color-tertiary-container: #344A53;
-            --md-sys-color-on-tertiary-container: #CEE6F2;
+            --md-sys-color-tertiary: #FF6B8B;
+            --md-sys-color-on-tertiary: #4A0016;
+            --md-sys-color-tertiary-container: #6E0024;
+            --md-sys-color-on-tertiary-container: #FFB2C2;
 
-            --md-sys-color-surface: #0E1513;
-            --md-sys-color-surface-dim: #0E1513;
-            --md-sys-color-surface-container-lowest: #090F0E;
-            --md-sys-color-surface-container-low: #161D1C;
-            --md-sys-color-surface-container: #1A2120;
-            --md-sys-color-surface-container-high: #252B2A;
-            --md-sys-color-surface-container-highest: #2F3635;
+            --md-sys-color-surface: #0D151C;
+            --md-sys-color-surface-container-lowest: #080E13;
+            --md-sys-color-surface-container-low: #131E27;
+            --md-sys-color-surface-container: #182631;
+            --md-sys-color-surface-container-high: #20313F;
+            --md-sys-color-surface-container-highest: #293E4F;
 
-            --md-sys-color-on-surface: #DDE4E1;
-            --md-sys-color-on-surface-variant: #BEC9C6;
-            --md-sys-color-outline: #899390;
-            --md-sys-color-outline-variant: #3F4946;
+            --md-sys-color-on-surface: #E8F1F5;
+            --md-sys-color-on-surface-variant: #B7C7D1;
+            --md-sys-color-outline: #8395A1;
+            --md-sys-color-outline-variant: #374B5A;
 
-            --md-sys-color-error: #FFB4AB;
-            --md-sys-color-on-error: #690005;
-
-            /* Material 3 Expressive Shape Scale */
-            --md-sys-shape-corner-extra-small: 4px;
-            --md-sys-shape-corner-small: 8px;
-            --md-sys-shape-corner-medium: 16px;
-            --md-sys-shape-corner-large: 24px;
-            --md-sys-shape-corner-extra-large: 32px;
+            --md-sys-shape-corner-small: 10px;
+            --md-sys-shape-corner-medium: 18px;
+            --md-sys-shape-corner-large: 26px;
+            --md-sys-shape-corner-extra-large: 34px;
             --md-sys-shape-corner-full: 9999px;
 
-            /* Material 3 Expressive Spatial & Effects Spring Curves */
-            --md-sys-motion-spring-spatial-fast: cubic-bezier(0.38, 1.21, 0.22, 1.00);
-            --md-sys-motion-spring-spatial-default: cubic-bezier(0.32, 1.18, 0.25, 1.00);
-            --md-sys-motion-spring-spatial-slow: cubic-bezier(0.28, 1.12, 0.28, 1.00);
-            --md-sys-motion-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
-            --md-sys-motion-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
+            --md-sys-motion-spring-fast: cubic-bezier(0.38, 1.24, 0.22, 1.00);
+            --md-sys-motion-spring-default: cubic-bezier(0.32, 1.18, 0.25, 1.00);
+            --md-sys-motion-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
 
             --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
-        /* M3 Expressive Seed Theme: Action Lime & Navy */
+        [data-m3-theme="frosty"] {
+            --md-sys-color-primary: #38BDF8;
+            --md-sys-color-on-primary: #003549;
+            --md-sys-color-primary-container: #004D69;
+            --md-sys-color-on-primary-container: #B9E8FF;
+            --md-sys-color-secondary: #FB7185;
+            --md-sys-color-on-secondary: #4D0414;
+            --md-sys-color-secondary-container: #730C22;
+            --md-sys-color-on-secondary-container: #FFD9DF;
+            --md-sys-color-tertiary: #FACC15;
+            --md-sys-color-on-tertiary: #3A2F00;
+            --md-sys-color-tertiary-container: #544500;
+            --md-sys-color-on-tertiary-container: #FFF099;
+        }
+
         [data-m3-theme="seahawks"] {
             --md-sys-color-primary: #8CE052;
             --md-sys-color-on-primary: #143800;
             --md-sys-color-primary-container: #205100;
             --md-sys-color-on-primary-container: #A7FD6B;
-            --md-sys-color-secondary: #B7CCB8;
-            --md-sys-color-on-secondary: #223526;
-            --md-sys-color-secondary-container: #384B3C;
-            --md-sys-color-on-secondary-container: #D3E8D3;
-            --md-sys-color-tertiary: #A1CED9;
-            --md-sys-color-on-tertiary: #00363F;
-            --md-sys-color-tertiary-container: #1F4D56;
-            --md-sys-color-on-tertiary-container: #BCEBF6;
-            --md-sys-color-surface: #0C151B;
-            --md-sys-color-surface-container-low: #141D24;
-            --md-sys-color-surface-container: #182229;
-            --md-sys-color-surface-container-high: #222C34;
-            --md-sys-color-surface-container-highest: #2D373F;
-            --md-sys-color-on-surface: #DFE3E8;
-            --md-sys-color-on-surface-variant: #BFC8CE;
-            --md-sys-color-outline-variant: #3F484E;
+            --md-sys-color-secondary: #38BDF8;
+            --md-sys-color-on-secondary: #003549;
+            --md-sys-color-secondary-container: #004D69;
+            --md-sys-color-on-secondary-container: #B9E8FF;
+            --md-sys-color-tertiary: #F472B6;
+            --md-sys-color-on-tertiary: #4A0529;
+            --md-sys-color-tertiary-container: #6E1041;
+            --md-sys-color-on-tertiary-container: #FFC8E6;
         }
 
-        /* M3 Expressive Seed Theme: Electric Violet */
-        [data-m3-theme="violet"] {
-            --md-sys-color-primary: #D0BCFF;
-            --md-sys-color-on-primary: #381E72;
-            --md-sys-color-primary-container: #4F378B;
-            --md-sys-color-on-primary-container: #EADDFF;
-            --md-sys-color-secondary: #CCC2DC;
-            --md-sys-color-on-secondary: #332D41;
-            --md-sys-color-secondary-container: #4A4458;
-            --md-sys-color-on-secondary-container: #E8DEF8;
-            --md-sys-color-tertiary: #EFB8C8;
-            --md-sys-color-on-tertiary: #492532;
-            --md-sys-color-tertiary-container: #633B48;
-            --md-sys-color-on-tertiary-container: #FFD8E4;
-            --md-sys-color-surface: #141218;
-            --md-sys-color-surface-container-low: #1D1B20;
-            --md-sys-color-surface-container: #211F26;
-            --md-sys-color-surface-container-high: #2B2930;
-            --md-sys-color-surface-container-highest: #36343B;
-            --md-sys-color-on-surface: #E6E0E9;
-            --md-sys-color-on-surface-variant: #CAC4D0;
-            --md-sys-color-outline-variant: #49454F;
-        }
-
-        /* M3 Expressive Seed Theme: Solar Amber */
-        [data-m3-theme="amber"] {
-            --md-sys-color-primary: #FFB86F;
-            --md-sys-color-on-primary: #4A2800;
-            --md-sys-color-primary-container: #6A3B00;
-            --md-sys-color-on-primary-container: #FFDCBE;
-            --md-sys-color-secondary: #E2C0A4;
-            --md-sys-color-on-secondary: #412C18;
-            --md-sys-color-secondary-container: #59422C;
-            --md-sys-color-on-secondary-container: #FFDCBE;
-            --md-sys-color-tertiary: #C4CC96;
-            --md-sys-color-on-tertiary: #2E330C;
-            --md-sys-color-tertiary-container: #444A21;
-            --md-sys-color-on-tertiary-container: #E0E8B0;
-            --md-sys-color-surface: #18120C;
-            --md-sys-color-surface-container-low: #211A14;
-            --md-sys-color-surface-container: #251E18;
-            --md-sys-color-surface-container-high: #302922;
-            --md-sys-color-surface-container-highest: #3B332C;
-            --md-sys-color-on-surface: #EFE0D5;
-            --md-sys-color-on-surface-variant: #D5C3B6;
-            --md-sys-color-outline-variant: #50453B;
+        [data-m3-theme="sunset"] {
+            --md-sys-color-primary: #FF8C42;
+            --md-sys-color-on-primary: #451900;
+            --md-sys-color-primary-container: #662600;
+            --md-sys-color-on-primary-container: #FFD5BA;
+            --md-sys-color-secondary: #C084FC;
+            --md-sys-color-on-secondary: #340A5E;
+            --md-sys-color-secondary-container: #4D1485;
+            --md-sys-color-on-secondary-container: #EED9FF;
+            --md-sys-color-tertiary: #34D399;
+            --md-sys-color-on-tertiary: #003824;
+            --md-sys-color-tertiary-container: #005236;
+            --md-sys-color-on-tertiary-container: #A7F3D0;
         }
 
         /* ==========================================================================
-           2. RESET & FULLSCREEN 3D VIEWPORT
+           2. RESET & FULLSCREEN 3D CANVAS
            ========================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -158,13 +120,13 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: var(--md-sys-color-surface);
+            background: var(--md-sys-color-surface);
             color: var(--md-sys-color-on-surface);
             font-family: var(--font-display);
             user-select: none;
         }
 
-        #webgl-container {
+        #webgl-mount {
             position: fixed;
             inset: 0;
             width: 100vw;
@@ -173,52 +135,41 @@
         }
 
         /* ==========================================================================
-           3. MATERIAL 3 EXPRESSIVE RIPPLE & INTERACTION PRIMITIVES
+           3. MATERIAL 3 EXPRESSIVE INTERACTION & RIPPLE
            ========================================================================== */
-        .m3-interactive {
+        .m3-btn {
             position: relative;
             overflow: hidden;
             cursor: pointer;
+            border: none;
+            font-family: var(--font-display);
             transition:
-                transform 0.35s var(--md-sys-motion-spring-spatial-fast),
-                border-radius 0.3s var(--md-sys-motion-spring-spatial-fast),
-                background-color 0.2s ease,
+                transform 0.35s var(--md-sys-motion-spring-fast),
+                border-radius 0.32s var(--md-sys-motion-spring-fast),
+                background-color 0.22s ease,
+                color 0.22s ease,
                 box-shadow 0.25s ease;
         }
 
-        .m3-interactive::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: currentColor;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-            pointer-events: none;
+        .m3-btn:hover {
+            transform: translateY(-2px);
         }
 
-        .m3-interactive:hover::after {
-            opacity: 0.08;
+        .m3-btn:active {
+            transform: scale(0.94);
         }
 
-        .m3-interactive:active {
-            transform: scale(0.95);
-        }
-
-        .m3-interactive:active::after {
-            opacity: 0.14;
-        }
-
-        .m3-ripple {
+        .m3-ripple-wave {
             position: absolute;
             border-radius: 50%;
+            background: currentColor;
+            opacity: 0.24;
             transform: scale(0);
-            animation: m3-ripple-expand 0.55s var(--md-sys-motion-emphasized-decelerate) forwards;
-            background-color: currentColor;
-            opacity: 0.22;
+            animation: m3-ripple-anim 0.55s var(--md-sys-motion-decelerate) forwards;
             pointer-events: none;
         }
 
-        @keyframes m3-ripple-expand {
+        @keyframes m3-ripple-anim {
             to {
                 transform: scale(4);
                 opacity: 0;
@@ -226,147 +177,131 @@
         }
 
         /* ==========================================================================
-           4. TOP FLOATING M3 EXPRESSIVE HEADER & IDENTITY PILL
+           4. TOP M3 EXPRESSIVE HUD BAR
            ========================================================================== */
-        #m3-top-hud {
+        #hud-top {
             position: fixed;
-            top: 20px;
-            left: 20px;
-            right: 20px;
+            top: 18px;
+            left: 18px;
+            right: 18px;
             z-index: 20;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 14px;
             pointer-events: none;
-            gap: 16px;
         }
 
-        .m3-identity-card {
+        .identity-pill {
             pointer-events: auto;
             display: flex;
             align-items: center;
             gap: 14px;
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 85%, transparent);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-sys-shape-corner-extra-large);
             padding: 10px 20px 10px 12px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-            animation: m3-spring-enter-top 0.65s var(--md-sys-motion-spring-spatial-default);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 86%, transparent);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+            animation: hudSlideDown 0.65s var(--md-sys-motion-spring-default);
         }
 
-        @keyframes m3-spring-enter-top {
-            0% {
-                opacity: 0;
-                transform: translateY(-28px) scale(0.9);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        @keyframes hudSlideDown {
+            from { opacity: 0; transform: translateY(-24px) scale(0.92); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* M3 Expressive Morphing Squircle / Clover Badge */
-        .m3-expressive-avatar {
+        .morph-badge {
             width: 48px;
             height: 48px;
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
-            border-radius: 18px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+            color: var(--md-sys-color-on-primary);
+            font-weight: 900;
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -0.5px;
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
-            animation: m3-morph-shape 9s infinite ease-in-out;
+            border-radius: 18px;
+            animation: badgeMorph 8s infinite ease-in-out;
         }
 
-        @keyframes m3-morph-shape {
+        @keyframes badgeMorph {
             0%, 100% { border-radius: 18px; transform: rotate(0deg); }
-            33% { border-radius: 50%; transform: rotate(4deg); }
-            66% { border-radius: 14px 26px 14px 26px; transform: rotate(-4deg); }
+            33% { border-radius: 50%; transform: rotate(5deg); }
+            66% { border-radius: 14px 28px 14px 28px; transform: rotate(-5deg); }
         }
 
-        .identity-meta {
+        .identity-text {
             display: flex;
             flex-direction: column;
             gap: 2px;
         }
 
-        .identity-name-row {
+        .identity-top-line {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
         .identity-name {
-            font-size: 1.125rem;
+            font-size: 1.12rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            color: var(--md-sys-color-on-surface);
         }
 
-        .m3-badge-chip {
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
+        .class-pill {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
             font-size: 0.72rem;
             font-weight: 800;
             padding: 3px 10px;
             border-radius: var(--md-sys-shape-corner-full);
-            letter-spacing: 0.03em;
             text-transform: uppercase;
         }
 
-        .identity-sub {
-            font-size: 0.8rem;
-            font-weight: 500;
+        .identity-links {
+            font-size: 0.78rem;
+            font-weight: 600;
             color: var(--md-sys-color-on-surface-variant);
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .identity-sub a {
+        .identity-links a {
             color: var(--md-sys-color-primary);
             text-decoration: none;
             font-weight: 700;
-            transition: opacity 0.2s;
         }
 
-        .identity-sub a:hover {
+        .identity-links a:hover {
             text-decoration: underline;
         }
 
-        /* Top-Right M3 Expressive Action Cluster */
-        .m3-top-actions {
+        .top-right-controls {
             pointer-events: auto;
             display: flex;
             align-items: center;
             gap: 10px;
-            animation: m3-spring-enter-top 0.75s var(--md-sys-motion-spring-spatial-default);
+            animation: hudSlideDown 0.75s var(--md-sys-motion-spring-default);
         }
 
-        /* M3 Connected Button Group (Vehicle vs Avatar Switcher) */
-        .m3-segmented-group {
+        .segmented-switch {
             display: flex;
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            gap: 4px;
             padding: 4px;
             border-radius: var(--md-sys-shape-corner-full);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--md-sys-color-outline-variant);
-            gap: 4px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
-        .m3-seg-btn {
-            border: none;
+        .seg-option {
             background: transparent;
             color: var(--md-sys-color-on-surface-variant);
-            font-family: var(--font-display);
             font-size: 0.82rem;
             font-weight: 700;
             padding: 9px 16px;
@@ -376,166 +311,394 @@
             gap: 7px;
         }
 
-        .m3-seg-btn.active {
-            background: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
-            border-radius: var(--md-sys-shape-corner-medium);
-        }
-
-        /* M3 Tonal Icon Button */
-        .m3-icon-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: var(--md-sys-shape-corner-full);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            color: var(--md-sys-color-on-surface);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-        }
-
-        .m3-icon-btn.active {
+        .seg-option.active {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             border-radius: var(--md-sys-shape-corner-medium);
         }
 
+        .circle-tool-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            color: var(--md-sys-color-on-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .circle-tool-btn.active {
+            background: var(--md-sys-color-tertiary);
+            color: var(--md-sys-color-on-tertiary);
+            border-radius: var(--md-sys-shape-corner-medium);
+        }
+
         /* ==========================================================================
-           5. MATERIAL 3 EXPRESSIVE FLOATING DOCK (STATION QUICK-TELEPORT BAR)
+           5. SPEEDOMETER & DRIFT TELEMETRY CAPSULE (TOP-LEFT BELOW IDENTITY)
            ========================================================================== */
-        #m3-floating-dock {
+        #telemetry-cluster {
             position: fixed;
-            bottom: 24px;
+            top: 90px;
+            left: 18px;
+            z-index: 18;
+            display: flex;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .telemetry-chip {
+            background: color-mix(in srgb, var(--md-sys-color-surface-container) 82%, transparent);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-full);
+            padding: 6px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--md-sys-color-on-surface);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .telemetry-chip span.accent {
+            color: var(--md-sys-color-secondary);
+        }
+
+        /* ==========================================================================
+           6. MATERIAL 3 EXPRESSIVE SETTINGS SHEET
+           ========================================================================== */
+        #settings-sheet {
+            position: fixed;
+            top: 78px;
+            right: 18px;
+            width: min(365px, calc(100vw - 36px));
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+            z-index: 35;
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 94%, transparent);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            padding: 22px;
+            box-shadow: 0 22px 56px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-14px) scale(0.92);
+            transform-origin: top right;
+            transition:
+                opacity 0.22s ease,
+                transform 0.42s var(--md-sys-motion-spring-fast);
+        }
+
+        #settings-sheet.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .sheet-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--md-sys-color-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .theme-card {
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface);
+            border: 2px solid transparent;
+            border-radius: var(--md-sys-shape-corner-medium);
+            padding: 10px 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-card.active {
+            border-color: var(--md-sys-color-primary);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+
+        .theme-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+        }
+
+        .slider-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .slider-val {
+            font-family: var(--font-mono);
+            color: var(--md-sys-color-primary);
+            font-weight: 700;
+        }
+
+        input[type="range"].m3-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-surface-container-highest);
+            outline: none;
+        }
+
+        input[type="range"].m3-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 8px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--md-sys-color-primary);
+            cursor: pointer;
+            box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high);
+        }
+
+        .switch-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .m3-toggle {
+            position: relative;
+            width: 50px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .m3-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .m3-toggle-track {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-surface-container-highest);
+            border: 2px solid var(--md-sys-color-outline);
+            cursor: pointer;
+            transition: all 0.25s var(--md-sys-motion-spring-fast);
+        }
+
+        .m3-toggle-track::before {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            left: 6px;
+            top: 6px;
+            border-radius: 50%;
+            background: var(--md-sys-color-outline);
+            transition: all 0.3s var(--md-sys-motion-spring-fast);
+        }
+
+        .m3-toggle input:checked + .m3-toggle-track {
+            background: var(--md-sys-color-primary);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        .m3-toggle input:checked + .m3-toggle-track::before {
+            width: 22px;
+            height: 22px;
+            left: 22px;
+            top: 2px;
+            background: var(--md-sys-color-on-primary);
+        }
+
+        /* ==========================================================================
+           7. PROXIMITY FAB, FLOATING DOCK & ARROW PAD
+           ========================================================================== */
+        #proximity-fab {
+            position: fixed;
+            bottom: 94px;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px) scale(0.88);
+            z-index: 22;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
+            font-size: 0.92rem;
+            font-weight: 800;
+            padding: 13px 24px;
+            border-radius: var(--md-sys-shape-corner-large);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        #proximity-fab.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .key-badge {
+            background: rgba(0, 0, 0, 0.16);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+
+        #floating-dock {
+            position: fixed;
+            bottom: 22px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 20;
             display: flex;
             align-items: center;
             gap: 6px;
+            padding: 8px;
+            border-radius: var(--md-sys-shape-corner-full);
             background: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 88%, transparent);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            padding: 8px;
-            border-radius: var(--md-sys-shape-corner-full);
             border: 1px solid var(--md-sys-color-outline-variant);
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-            animation: m3-dock-enter 0.8s var(--md-sys-motion-spring-spatial-default);
+            animation: dockSlideUp 0.8s var(--md-sys-motion-spring-default);
         }
 
-        @keyframes m3-dock-enter {
-            0% {
-                opacity: 0;
-                transform: translate(-50%, 40px) scale(0.9);
-            }
-            100% {
-                opacity: 1;
-                transform: translate(-50%, 0) scale(1);
-            }
+        @keyframes dockSlideUp {
+            from { opacity: 0; transform: translate(-50%, 36px) scale(0.92); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
 
-        .m3-dock-item {
-            border: none;
+        .dock-btn {
             background: transparent;
             color: var(--md-sys-color-on-surface-variant);
-            font-family: var(--font-display);
             font-size: 0.82rem;
             font-weight: 700;
             padding: 10px 16px;
             border-radius: var(--md-sys-shape-corner-full);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             white-space: nowrap;
         }
 
-        .m3-dock-item.near {
+        .dock-btn.active-zone {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             border-radius: var(--md-sys-shape-corner-medium);
-            transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 6px 18px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+            transform: translateY(-3px);
         }
 
-        .dock-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-            opacity: 0.75;
-        }
-
-        /* ==========================================================================
-           6. PROXIMITY INTERACTION PROMPT (M3 EXTENDED FAB)
-           ========================================================================== */
-        #m3-proximity-fab {
+        #arrow-pad {
             position: fixed;
-            bottom: 94px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px) scale(0.85);
-            z-index: 22;
-            opacity: 0;
-            pointer-events: none;
-            border: none;
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-            font-family: var(--font-display);
-            font-size: 0.92rem;
-            font-weight: 800;
-            padding: 14px 24px;
+            bottom: 22px;
+            left: 18px;
+            z-index: 18;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 10px;
             border-radius: var(--md-sys-shape-corner-large);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .pad-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pad-key {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--md-sys-color-outline-variant);
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-            transition:
-                opacity 0.25s ease,
-                transform 0.45s var(--md-sys-motion-spring-spatial-fast);
+            justify-content: center;
+            cursor: pointer;
         }
 
-        #m3-proximity-fab.visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateX(-50%) translateY(0) scale(1);
+        .pad-key.held, .pad-key:active {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            transform: scale(0.9);
         }
 
-        .kbd-pill {
-            background: color-mix(in srgb, var(--md-sys-color-on-primary) 16%, transparent);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
+        .pad-caption {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 2px;
         }
 
         /* ==========================================================================
-           7. MATERIAL 3 EXPRESSIVE STATION MODAL SHEET (PROJECTS & RESUME)
+           8. STATION MODAL DIALOG
            ========================================================================== */
-        #m3-scrim {
+        #modal-scrim {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.58);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             z-index: 40;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
 
-        #m3-scrim.open {
+        #modal-scrim.open {
             opacity: 1;
             pointer-events: auto;
         }
 
-        #m3-station-dialog {
+        #station-dialog {
             position: fixed;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -46%) scale(0.88);
+            transform: translate(-50%, -45%) scale(0.88);
             width: min(560px, calc(100vw - 32px));
             max-height: calc(100vh - 64px);
             overflow-y: auto;
@@ -549,104 +712,96 @@
             opacity: 0;
             pointer-events: none;
             transition:
-                opacity 0.25s ease,
-                transform 0.5s var(--md-sys-motion-spring-spatial-default);
+                opacity 0.24s ease,
+                transform 0.48s var(--md-sys-motion-spring-default);
         }
 
-        #m3-station-dialog.open {
+        #station-dialog.open {
             opacity: 1;
             pointer-events: auto;
             transform: translate(-50%, -50%) scale(1);
         }
 
-        .dialog-header {
+        .dialog-top {
             display: flex;
-            align-items: flex-start;
             justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 18px;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
         }
 
-        .dialog-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
-            font-size: 0.75rem;
+        .dialog-pill {
+            display: inline-block;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: var(--md-sys-shape-corner-full);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
             margin-bottom: 8px;
         }
 
-        .dialog-title {
-            font-size: 1.65rem;
+        .dialog-heading {
+            font-size: 1.6rem;
             font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            color: var(--md-sys-color-on-surface);
+            letter-spacing: -0.02em;
         }
 
-        .dialog-body {
-            font-size: 0.95rem;
+        .dialog-copy {
+            font-size: 0.94rem;
             line-height: 1.6;
             color: var(--md-sys-color-on-surface-variant);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
-        .m3-info-card {
+        .info-box {
             background: var(--md-sys-color-surface-container);
             border: 1px solid var(--md-sys-color-outline-variant);
             border-radius: var(--md-sys-shape-corner-large);
-            padding: 16px 18px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        .m3-info-card-title {
-            font-size: 0.88rem;
+        .info-box-title {
+            font-size: 0.82rem;
             font-weight: 800;
-            color: var(--md-sys-color-primary);
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            color: var(--md-sys-color-primary);
         }
 
-        .m3-chip-row {
+        .chip-list {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        .m3-assist-chip {
+        .tech-tag {
             background: var(--md-sys-color-surface-container-highest);
             color: var(--md-sys-color-on-surface);
             border: 1px solid var(--md-sys-color-outline-variant);
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: var(--md-sys-shape-corner-small);
-            font-size: 0.78rem;
-            font-weight: 700;
             font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
         }
 
-        .dialog-actions {
+        .dialog-footer {
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-end;
             gap: 10px;
-            margin-top: 24px;
+            margin-top: 22px;
         }
 
-        .m3-btn-filled {
-            border: none;
+        .action-filled {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
-            font-family: var(--font-display);
             font-size: 0.88rem;
             font-weight: 800;
             padding: 12px 22px;
@@ -654,14 +809,11 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
         }
 
-        .m3-btn-tonal {
-            border: none;
+        .action-tonal {
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
-            font-family: var(--font-display);
             font-size: 0.88rem;
             font-weight: 700;
             padding: 12px 20px;
@@ -669,314 +821,23 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        /* ==========================================================================
-           8. MATERIAL 3 EXPRESSIVE SETTINGS SIDE SHEET
-           ========================================================================== */
-        #m3-settings-sheet {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            width: min(360px, calc(100vw - 40px));
-            max-height: calc(100vh - 180px);
-            overflow-y: auto;
-            z-index: 35;
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 94%, transparent);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-sys-shape-corner-extra-large);
-            padding: 22px;
-            box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-16px) scale(0.92);
-            transform-origin: top right;
-            transition:
-                opacity 0.22s ease,
-                transform 0.45s var(--md-sys-motion-spring-spatial-fast);
-        }
-
-        #m3-settings-sheet.open {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0) scale(1);
-        }
-
-        .sheet-section {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .sheet-section-title {
-            font-size: 0.76rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--md-sys-color-primary);
-        }
-
-        /* M3 Expressive Dynamic Color Palette Selector */
-        .m3-theme-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
-
-        .m3-theme-swatch {
-            border: 2px solid transparent;
-            border-radius: var(--md-sys-shape-corner-medium);
-            padding: 10px 6px;
-            background: var(--md-sys-color-surface-container);
-            color: var(--md-sys-color-on-surface);
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            font-weight: 700;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .m3-theme-swatch.active {
-            border-color: var(--md-sys-color-primary);
-            background: var(--md-sys-color-secondary-container);
-        }
-
-        .swatch-circle {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-        }
-
-        /* M3 Expressive Thick Slider */
-        .m3-slider-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
-
-        .m3-slider-val {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--md-sys-color-primary);
-            font-weight: 700;
-        }
-
-        input[type="range"].m3-expressive-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 14px;
-            border-radius: var(--md-sys-shape-corner-full);
-            background: var(--md-sys-color-surface-container-highest);
-            outline: none;
-        }
-
-        input[type="range"].m3-expressive-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 6px;
-            height: 26px;
-            border-radius: 4px;
-            background: var(--md-sys-color-primary);
-            cursor: pointer;
-            box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high);
-            transition: transform 0.2s var(--md-sys-motion-spring-spatial-fast);
-        }
-
-        input[type="range"].m3-expressive-slider::-webkit-slider-thumb:hover {
-            transform: scaleY(1.18) scaleX(1.3);
-        }
-
-        /* M3 Expressive Switch with Check/Cross Track */
-        .m3-switch-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 4px 0;
-        }
-
-        .m3-switch-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--md-sys-color-on-surface);
-        }
-
-        .m3-switch {
-            position: relative;
-            width: 52px;
-            height: 32px;
-            flex-shrink: 0;
-        }
-
-        .m3-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .m3-switch-track {
-            position: absolute;
-            inset: 0;
-            border-radius: var(--md-sys-shape-corner-full);
-            background: var(--md-sys-color-surface-container-highest);
-            border: 2px solid var(--md-sys-color-outline);
-            cursor: pointer;
-            transition: all 0.28s var(--md-sys-motion-spring-spatial-fast);
-        }
-
-        .m3-switch-track::before {
-            content: "";
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            left: 6px;
-            top: 6px;
-            border-radius: 50%;
-            background: var(--md-sys-color-outline);
-            transition: all 0.32s var(--md-sys-motion-spring-spatial-fast);
-        }
-
-        .m3-switch input:checked + .m3-switch-track {
-            background: var(--md-sys-color-primary);
-            border-color: var(--md-sys-color-primary);
-        }
-
-        .m3-switch input:checked + .m3-switch-track::before {
-            width: 24px;
-            height: 24px;
-            left: 22px;
-            top: 2px;
-            background: var(--md-sys-color-on-primary);
-        }
-
-        /* ==========================================================================
-           9. ON-SCREEN TOUCH / ARROW KEYPAD OVERLAY (BOTTOM-LEFT)
-           ========================================================================== */
-        #m3-controls-hint {
-            position: fixed;
-            bottom: 24px;
-            left: 20px;
-            z-index: 18;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            align-items: center;
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 78%, transparent);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 10px;
-            border-radius: var(--md-sys-shape-corner-large);
-            border: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .dpad-row {
-            display: flex;
-            gap: 4px;
-        }
-
-        .dpad-key {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: 1px solid var(--md-sys-color-outline-variant);
-            background: var(--md-sys-color-surface-container);
-            color: var(--md-sys-color-on-surface);
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.15s var(--md-sys-motion-spring-spatial-fast), background 0.15s;
-        }
-
-        .dpad-key.pressed, .dpad-key:active {
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-            transform: scale(0.9);
-        }
-
-        .dpad-caption {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--md-sys-color-on-surface-variant);
-            margin-top: 2px;
-            letter-spacing: 0.03em;
-        }
-
-        /* ==========================================================================
-           10. INITIAL M3 EXPRESSIVE WELCOME SPLASH CARD
-           ========================================================================== */
-        #m3-welcome-banner {
-            position: fixed;
-            bottom: 92px;
-            right: 20px;
-            width: 300px;
-            z-index: 19;
-            background: color-mix(in srgb, var(--md-sys-color-primary-container) 92%, transparent);
-            color: var(--md-sys-color-on-primary-container);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
-            border-radius: var(--md-sys-shape-corner-extra-large);
-            padding: 18px 20px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            animation: m3-spring-enter-top 0.9s var(--md-sys-motion-spring-spatial-default);
-        }
-
-        .welcome-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 800;
-            font-size: 0.92rem;
-        }
-
-        .welcome-close {
-            background: transparent;
-            border: none;
-            color: inherit;
-            font-weight: 800;
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 8px;
-        }
-
-        .welcome-body {
-            font-size: 0.8rem;
-            line-height: 1.45;
-            opacity: 0.92;
         }
 
         @media (max-width: 820px) {
-            #m3-floating-dock {
+            #floating-dock {
                 width: calc(100vw - 24px);
                 overflow-x: auto;
                 justify-content: flex-start;
                 bottom: 14px;
             }
-            #m3-controls-hint {
+            #arrow-pad {
                 bottom: 84px;
                 left: 14px;
             }
-            #m3-welcome-banner {
+            #telemetry-cluster {
                 display: none;
             }
-            .identity-sub {
+            .identity-links {
                 display: none;
             }
         }
@@ -984,20 +845,19 @@
 </head>
 <body data-m3-theme="default">
 
-    <!-- 3D WebGL Canvas Mount -->
-    <div id="webgl-container"></div>
+    <!-- 3D WebGL Viewport -->
+    <div id="webgl-mount"></div>
 
-    <!-- Top Material 3 Expressive HUD -->
-    <header id="m3-top-hud">
-        <!-- Identity Pill -->
-        <div class="m3-identity-card">
-            <div class="m3-expressive-avatar" title="Jaap Thind">JT</div>
-            <div class="identity-meta">
-                <div class="identity-name-row">
+    <!-- Top HUD -->
+    <header id="hud-top">
+        <div class="identity-pill">
+            <div class="morph-badge">JT</div>
+            <div class="identity-text">
+                <div class="identity-top-line">
                     <span class="identity-name">Jaap Thind</span>
-                    <span class="m3-badge-chip">Class of 2030</span>
+                    <span class="class-pill">Graduating 2030</span>
                 </div>
-                <div class="identity-sub">
+                <div class="identity-links">
                     <a href="https://github.com/jaapthind" target="_blank" rel="noopener">github.com/jaapthind</a>
                     <span>•</span>
                     <a href="https://nfl-scores-jaap.base44.app/" target="_blank" rel="noopener">nfl-scores-jaap.base44.app</a>
@@ -1005,308 +865,276 @@
             </div>
         </div>
 
-        <!-- Top-Right Mode & Settings Controls -->
-        <div class="m3-top-actions">
-            <!-- Connected Button Group: Rover Car vs Walking Avatar -->
-            <div class="m3-segmented-group" role="group" aria-label="Control Mode">
-                <button type="button" class="m3-seg-btn m3-interactive active" id="mode-car-btn" data-mode="car">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-                    <span>Rover Car</span>
+        <div class="top-right-controls">
+            <div class="segmented-switch" role="group" aria-label="Control Mode">
+                <button type="button" class="m3-btn seg-option active" id="btn-mode-car" data-mode="car">
+                    <span>Sport Rover</span>
                 </button>
-                <button type="button" class="m3-seg-btn m3-interactive" id="mode-avatar-btn" data-mode="avatar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
-                    <span>Avatar</span>
+                <button type="button" class="m3-btn seg-option" id="btn-mode-avatar" data-mode="avatar">
+                    <span>Walker</span>
                 </button>
             </div>
 
-            <!-- Reset Position Button -->
-            <button type="button" class="m3-icon-btn m3-interactive" id="btn-respawn" title="Respawn at Center Plaza">
+            <button type="button" class="m3-btn circle-tool-btn" id="btn-reset-pos" title="Reset to Town Square">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </button>
 
-            <!-- M3 Expressive Settings Trigger -->
-            <button type="button" class="m3-icon-btn m3-interactive" id="btn-settings-toggle" title="Material 3 Expressive Settings">
+            <button type="button" class="m3-btn circle-tool-btn" id="btn-settings" title="Material 3 Settings">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
         </div>
     </header>
 
-    <!-- Material 3 Expressive Settings Sheet -->
-    <aside id="m3-settings-sheet" aria-label="Settings Panel">
-        <div class="sheet-section">
-            <span class="sheet-section-title">Material 3 Dynamic Color Seed</span>
-            <div class="m3-theme-grid">
-                <button type="button" class="m3-theme-swatch m3-interactive active" data-theme="default">
-                    <span class="swatch-circle" style="background: linear-gradient(135deg, #82D5C8, #005048);"></span>
-                    <span>Teal</span>
+    <!-- Car & Physics Telemetry -->
+    <div id="telemetry-cluster">
+        <div class="telemetry-chip">SPEED <span class="accent" id="hud-kmh">0</span> KM/H</div>
+        <div class="telemetry-chip">STATE <span class="accent" id="hud-drive-state">CRUISE</span></div>
+        <div class="telemetry-chip">CITIZENS <span class="accent" id="hud-npc-count">14</span></div>
+    </div>
+
+    <!-- Material 3 Expressive Settings Drawer -->
+    <aside id="settings-sheet">
+        <div>
+            <span class="sheet-label">Material 3 Color Scheme</span>
+            <div class="theme-grid">
+                <button type="button" class="m3-btn theme-card active" data-theme="default">
+                    <span class="theme-dot" style="background: linear-gradient(135deg, #4CE0B3, #FFD166);"></span>
+                    <span>Mint Gold</span>
                 </button>
-                <button type="button" class="m3-theme-swatch m3-interactive" data-theme="seahawks">
-                    <span class="swatch-circle" style="background: linear-gradient(135deg, #8CE052, #002244);"></span>
+                <button type="button" class="m3-btn theme-card" data-theme="frosty">
+                    <span class="theme-dot" style="background: linear-gradient(135deg, #38BDF8, #FB7185);"></span>
+                    <span>Frosty</span>
+                </button>
+                <button type="button" class="m3-btn theme-card" data-theme="seahawks">
+                    <span class="theme-dot" style="background: linear-gradient(135deg, #8CE052, #38BDF8);"></span>
                     <span>Action</span>
                 </button>
-                <button type="button" class="m3-theme-swatch m3-interactive" data-theme="violet">
-                    <span class="swatch-circle" style="background: linear-gradient(135deg, #D0BCFF, #4F378B);"></span>
-                    <span>Violet</span>
-                </button>
-                <button type="button" class="m3-theme-swatch m3-interactive" data-theme="amber">
-                    <span class="swatch-circle" style="background: linear-gradient(135deg, #FFB86F, #6A3B00);"></span>
-                    <span>Solar</span>
+                <button type="button" class="m3-btn theme-card" data-theme="sunset">
+                    <span class="theme-dot" style="background: linear-gradient(135deg, #FF8C42, #C084FC);"></span>
+                    <span>Sunset</span>
                 </button>
             </div>
         </div>
 
-        <div class="sheet-section">
-            <div class="m3-slider-header">
-                <span>Movement Speed</span>
-                <span class="m3-slider-val" id="speed-display">1.0x</span>
+        <div>
+            <div class="slider-row">
+                <span>Engine Power / Speed</span>
+                <span class="slider-val" id="val-power">1.0x</span>
             </div>
-            <input type="range" class="m3-expressive-slider" id="speed-slider" min="0.5" max="2.2" step="0.1" value="1.0">
+            <input type="range" class="m3-slider" id="slider-power" min="0.6" max="2.0" step="0.1" value="1.0">
         </div>
 
-        <div class="sheet-section">
-            <div class="m3-slider-header">
-                <span>Camera Zoom Distance</span>
-                <span class="m3-slider-val" id="zoom-display">18m</span>
+        <div>
+            <div class="slider-row">
+                <span>Drift / Grip Balance</span>
+                <span class="slider-val" id="val-drift">0.88</span>
             </div>
-            <input type="range" class="m3-expressive-slider" id="zoom-slider" min="10" max="32" step="1" value="18">
+            <input type="range" class="m3-slider" id="slider-drift" min="0.72" max="0.96" step="0.02" value="0.88">
         </div>
 
-        <div class="sheet-section">
-            <span class="sheet-section-title">World & Atmosphere</span>
+        <div>
+            <div class="slider-row">
+                <span>Camera Follow Distance</span>
+                <span class="slider-val" id="val-cam">19m</span>
+            </div>
+            <input type="range" class="m3-slider" id="slider-cam" min="11" max="34" step="1" value="19">
+        </div>
 
-            <div class="m3-switch-row">
-                <span class="m3-switch-label">Night Stadium Glow Mode</span>
-                <label class="m3-switch">
-                    <input type="checkbox" id="toggle-night" checked>
-                    <span class="m3-switch-track"></span>
+        <div>
+            <span class="sheet-label">Atmosphere & FX</span>
+            <div class="switch-line">
+                <span>Vibrant Daylight Sky</span>
+                <label class="m3-toggle">
+                    <input type="checkbox" id="opt-daylight" checked>
+                    <span class="m3-toggle-track"></span>
                 </label>
             </div>
-
-            <div class="m3-switch-row">
-                <span class="m3-switch-label">Auto-Open Station on Arrival</span>
-                <label class="m3-switch">
-                    <input type="checkbox" id="toggle-auto-open">
-                    <span class="m3-switch-track"></span>
+            <div class="switch-line">
+                <span>Tire Skid & Drift Trails</span>
+                <label class="m3-toggle">
+                    <input type="checkbox" id="opt-skids" checked>
+                    <span class="m3-toggle-track"></span>
                 </label>
             </div>
-
-            <div class="m3-switch-row">
-                <span class="m3-switch-label">Synthesizer UI Sound FX</span>
-                <label class="m3-switch">
-                    <input type="checkbox" id="toggle-sfx" checked>
-                    <span class="m3-switch-track"></span>
+            <div class="switch-line">
+                <span>Engine & UI Sound FX</span>
+                <label class="m3-toggle">
+                    <input type="checkbox" id="opt-sound" checked>
+                    <span class="m3-toggle-track"></span>
                 </label>
             </div>
         </div>
     </aside>
 
-    <!-- Proximity Action Extended FAB -->
-    <button type="button" id="m3-proximity-fab" class="m3-interactive">
-        <span id="fab-station-label">Inspect Station</span>
-        <span class="kbd-pill">ENTER / SPACE</span>
+    <!-- Proximity FAB -->
+    <button type="button" id="proximity-fab" class="m3-btn">
+        <span id="fab-label">Visit Station</span>
+        <span class="key-badge">ENTER</span>
     </button>
 
-    <!-- Bottom-Left Arrow Keys Interactive Indicator -->
-    <div id="m3-controls-hint">
-        <div class="dpad-row">
-            <button type="button" class="dpad-key" id="key-up" aria-label="Forward">▲</button>
+    <!-- Arrow Keys Pad -->
+    <div id="arrow-pad">
+        <div class="pad-row">
+            <button type="button" class="pad-key" id="pad-up">▲</button>
         </div>
-        <div class="dpad-row">
-            <button type="button" class="dpad-key" id="key-left" aria-label="Left">◀</button>
-            <button type="button" class="dpad-key" id="key-down" aria-label="Backward">▼</button>
-            <button type="button" class="dpad-key" id="key-right" aria-label="Right">▶</button>
+        <div class="pad-row">
+            <button type="button" class="pad-key" id="pad-left">◀</button>
+            <button type="button" class="pad-key" id="pad-down">▼</button>
+            <button type="button" class="pad-key" id="pad-right">▶</button>
         </div>
-        <span class="dpad-caption">DRIVE / WALK</span>
+        <span class="pad-caption">ARROWS / WASD</span>
     </div>
 
-    <!-- Welcome Tip Card -->
-    <div id="m3-welcome-banner">
-        <div class="welcome-header">
-            <span>Explore Jaap's 3D World</span>
-            <button type="button" class="welcome-close" id="btn-close-welcome">✕</button>
-        </div>
-        <p class="welcome-body">
-            Use <strong>Arrow Keys</strong> (or WASD) to drive your rover or walk to each glowing pavilion, or tap a station pill below to warp straight there!
-        </p>
-    </div>
-
-    <!-- Bottom Material 3 Expressive Floating Dock (Station Navigation) -->
-    <nav id="m3-floating-dock" aria-label="Portfolio Stations">
-        <button type="button" class="m3-dock-item m3-interactive" data-station="about">
-            <span class="dock-dot"></span>
-            <span>About & Resume</span>
-        </button>
-        <button type="button" class="m3-dock-item m3-interactive" data-station="nfl">
-            <span class="dock-dot"></span>
-            <span>NFL Live App</span>
-        </button>
-        <button type="button" class="m3-dock-item m3-interactive" data-station="github">
-            <span class="dock-dot"></span>
-            <span>GitHub Hub</span>
-        </button>
-        <button type="button" class="m3-dock-item m3-interactive" data-station="education">
-            <span class="dock-dot"></span>
-            <span>Class of 2030</span>
-        </button>
+    <!-- Floating Station Dock -->
+    <nav id="floating-dock" aria-label="Town Landmarks">
+        <button type="button" class="m3-btn dock-btn" data-id="profile">Jaap Thind (2030)</button>
+        <button type="button" class="m3-btn dock-btn" data-id="nfl">NFL Scores App</button>
+        <button type="button" class="m3-btn dock-btn" data-id="github">GitHub</button>
+        <button type="button" class="m3-btn dock-btn" data-id="resume">Resume & Work</button>
     </nav>
 
-    <!-- Scrim & Material 3 Expressive Modal Dialog for Station Details -->
-    <div id="m3-scrim"></div>
-    <section id="m3-station-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title-text">
-        <div class="dialog-header">
+    <!-- Dialog Scrim & Card -->
+    <div id="modal-scrim"></div>
+    <section id="station-dialog" role="dialog" aria-modal="true">
+        <div class="dialog-top">
             <div>
-                <div class="dialog-tag" id="dialog-tag-text">STATION</div>
-                <h2 class="dialog-title" id="dialog-title-text">Station Title</h2>
+                <span class="dialog-pill" id="dlg-pill">LANDMARK</span>
+                <h2 class="dialog-heading" id="dlg-title">Title</h2>
             </div>
-            <button type="button" class="m3-icon-btn m3-interactive" id="btn-close-dialog" aria-label="Close Dialog">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
+            <button type="button" class="m3-btn circle-tool-btn" id="dlg-close" aria-label="Close">✕</button>
         </div>
-        <div class="dialog-body" id="dialog-body-content"></div>
-        <div class="dialog-actions" id="dialog-actions-row"></div>
+        <div class="dialog-copy" id="dlg-body"></div>
+        <div class="dialog-footer" id="dlg-footer"></div>
     </section>
 
     <script>
-        /**
-         * ==========================================================================
-         * JAAP THIND — PLAYABLE 3D PORTFOLIO ENGINE (THREE.JS + MATERIAL 3 EXPRESSIVE)
-         * ==========================================================================
-         */
         (() => {
             'use strict';
 
-            /* ----------------------------------------------------------------------
-               1. PORTFOLIO STATIONS DATA
-               ---------------------------------------------------------------------- */
-            const STATIONS = [
+            /* ======================================================================
+               1. LANDMARK STATIONS DATA
+               ====================================================================== */
+            const LANDMARKS = [
                 {
-                    id: 'about',
-                    label: 'About & Resume',
-                    tag: 'PROFILE & RESUME',
-                    title: 'Jaap Thind — Builder & Developer',
-                    x: -16,
-                    z: -14,
-                    color: 0x82D5C8,
-                    html: `
-                        <p>Welcome to my interactive 3D portfolio! I'm <strong>Jaap Thind</strong>, a student developer and maker graduating in the <strong>Class of 2030</strong>.</p>
-                        <div class="m3-info-card">
-                            <span class="m3-info-card-title">Snapshot & Highlights</span>
-                            <p>Passionate about building interactive web applications, real-time sports dashboards, and expressive UI experiences.</p>
-                            <div class="m3-chip-row">
-                                <span class="m3-assist-chip">Class of 2030</span>
-                                <span class="m3-assist-chip">Web & App Dev</span>
-                                <span class="m3-assist-chip">Interactive 3D</span>
+                    id: 'profile',
+                    pill: 'TOWN SQUARE PAVILION',
+                    title: 'Jaap Thind — Class of 2030',
+                    x: -24,
+                    z: -24,
+                    roofColor: 0xFF6B8B,
+                    accentColor: 0xFFD166,
+                    bodyHtml: `
+                        <p>Hi! I'm <strong>Jaap Thind</strong>, graduating in the <strong>Class of 2030</strong>. Drive or walk around this colorful 3D town to check out my projects and links.</p>
+                        <div class="info-box">
+                            <span class="info-box-title">Quick Links</span>
+                            <div class="chip-list">
+                                <span class="tech-tag">Jaap Thind</span>
+                                <span class="tech-tag">Class of 2030</span>
+                                <span class="tech-tag">github.com/jaapthind</span>
                             </div>
                         </div>
                     `,
-                    actions: [
-                        { label: 'GitHub Profile', url: 'https://github.com/jaapthind', primary: true },
-                        { label: 'Live NFL App', url: 'https://nfl-scores-jaap.base44.app/', primary: false }
+                    links: [
+                        { label: 'GitHub (@jaapthind)', href: 'https://github.com/jaapthind', primary: true },
+                        { label: 'NFL Scores Site', href: 'https://nfl-scores-jaap.base44.app/', primary: false }
                     ]
                 },
                 {
                     id: 'nfl',
-                    label: 'NFL Live App',
-                    tag: 'FEATURED WEB PROJECT',
-                    title: 'Live NFL Scores Dashboard',
-                    x: 16,
-                    z: -14,
-                    color: 0x8CE052,
-                    html: `
-                        <p>A live, interactive NFL scoreboard and game-tracking web application built and deployed at <strong>nfl-scores-jaap.base44.app</strong>.</p>
-                        <div class="m3-info-card">
-                            <span class="m3-info-card-title">Key Features</span>
-                            <p>Real-time game scores, matchup tracking, responsive glassmorphic interface, and instant score updates for football fans.</p>
-                            <div class="m3-chip-row">
-                                <span class="m3-assist-chip">Live Scores</span>
-                                <span class="m3-assist-chip">Base44 Web App</span>
-                                <span class="m3-assist-chip">Real-Time UI</span>
+                    pill: 'STADIUM ARCADE',
+                    title: 'Live NFL Scores Web App',
+                    x: 24,
+                    z: -24,
+                    roofColor: 0x38BDF8,
+                    accentColor: 0x8CE052,
+                    bodyHtml: `
+                        <p>Check out my live NFL scoreboard web app hosted at <strong>nfl-scores-jaap.base44.app</strong>.</p>
+                        <div class="info-box">
+                            <span class="info-box-title">Project Highlights</span>
+                            <p>Interactive scoreboard dashboard built for fast game score tracking and clean visual presentation.</p>
+                            <div class="chip-list">
+                                <span class="tech-tag">nfl-scores-jaap.base44.app</span>
+                                <span class="tech-tag">NFL Scoreboard</span>
                             </div>
                         </div>
                     `,
-                    actions: [
-                        { label: 'Launch nfl-scores-jaap.base44.app', url: 'https://nfl-scores-jaap.base44.app/', primary: true }
+                    links: [
+                        { label: 'Open NFL Scores App', href: 'https://nfl-scores-jaap.base44.app/', primary: true }
                     ]
                 },
                 {
                     id: 'github',
-                    label: 'GitHub Hub',
-                    tag: 'OPEN SOURCE & CODE',
-                    title: 'GitHub Repositories (@jaapthind)',
-                    x: 16,
-                    z: 15,
-                    color: 0xD0BCFF,
-                    html: `
-                        <p>Explore my source code, experiments, web apps, and ongoing software projects on GitHub.</p>
-                        <div class="m3-info-card">
-                            <span class="m3-info-card-title">Repository Hub</span>
-                            <p>Direct access to repositories, web deployments, and software builds hosted under <strong>github.com/jaapthind</strong>.</p>
-                            <div class="m3-chip-row">
-                                <span class="m3-assist-chip">@jaapthind</span>
-                                <span class="m3-assist-chip">Git & GitHub Pages</span>
-                                <span class="m3-assist-chip">Full-Stack Projects</span>
+                    pill: 'CODE WORKSHOP',
+                    title: 'GitHub — github.com/jaapthind',
+                    x: 24,
+                    z: 24,
+                    roofColor: 0xC084FC,
+                    accentColor: 0x4CE0B3,
+                    bodyHtml: `
+                        <p>Browse my repositories, code experiments, and web builds on GitHub.</p>
+                        <div class="info-box">
+                            <span class="info-box-title">Developer Profile</span>
+                            <p>All public coding projects and updates live at <strong>https://github.com/jaapthind</strong>.</p>
+                            <div class="chip-list">
+                                <span class="tech-tag">https://github.com/jaapthind</span>
+                                <span class="tech-tag">2030 Builder</span>
                             </div>
                         </div>
                     `,
-                    actions: [
-                        { label: 'Open github.com/jaapthind', url: 'https://github.com/jaapthind', primary: true }
+                    links: [
+                        { label: 'Visit github.com/jaapthind', href: 'https://github.com/jaapthind', primary: true }
                     ]
                 },
                 {
-                    id: 'education',
-                    label: 'Class of 2030',
-                    tag: 'ACADEMIC TIMELINE',
-                    title: 'Graduating Class of 2030',
-                    x: -16,
-                    z: 15,
-                    color: 0xFFB86F,
-                    html: `
-                        <p>Currently progressing toward my <strong>2030 graduation</strong> while building hands-on software projects outside the classroom.</p>
-                        <div class="m3-info-card">
-                            <span class="m3-info-card-title">Focus Areas</span>
-                            <p>Combining computer science fundamentals, modern web frameworks, and interactive 3D graphics into playable digital experiences.</p>
-                            <div class="m3-chip-row">
-                                <span class="m3-assist-chip">Graduating 2030</span>
-                                <span class="m3-assist-chip">Software Engineering</span>
-                                <span class="m3-assist-chip">UI / UX Design</span>
+                    id: 'resume',
+                    pill: 'RESUME & MILESTONES',
+                    title: 'Resume & Class of 2030',
+                    x: -24,
+                    z: 24,
+                    roofColor: 0xFACC15,
+                    accentColor: 0xFF8C42,
+                    bodyHtml: `
+                        <p><strong>Jaap Thind</strong> • Graduating <strong>2030</strong>.</p>
+                        <div class="info-box">
+                            <span class="info-box-title">Resume Summary</span>
+                            <p>Building interactive web apps, playful 3D experiences, and sports dashboards while working toward graduation in 2030.</p>
+                            <div class="chip-list">
+                                <span class="tech-tag">Graduating 2030</span>
+                                <span class="tech-tag">Web & 3D</span>
+                                <span class="tech-tag">Jaap Thind</span>
                             </div>
                         </div>
                     `,
-                    actions: [
-                        { label: 'Visit GitHub', url: 'https://github.com/jaapthind', primary: true },
-                        { label: 'Visit Website', url: 'https://nfl-scores-jaap.base44.app/', primary: false }
+                    links: [
+                        { label: 'GitHub Profile', href: 'https://github.com/jaapthind', primary: true },
+                        { label: 'Live NFL App', href: 'https://nfl-scores-jaap.base44.app/', primary: false }
                     ]
                 }
             ];
 
-            /* ----------------------------------------------------------------------
-               2. APPLICATION STATE & M3 RIPPLE / SOUND HELPERS
-               ---------------------------------------------------------------------- */
-            const state = {
-                controlMode: 'car', // 'car' or 'avatar'
-                speedMultiplier: 1.0,
-                cameraDistance: 18,
-                nightMode: true,
-                autoOpenStation: false,
-                sfxEnabled: true,
-                activeDialogStationId: null,
-                nearestStation: null,
-                lastAutoOpenedId: null,
+            /* ======================================================================
+               2. STATE & AUDIO ENGINE
+               ====================================================================== */
+            const appState = {
+                mode: 'car', // 'car' | 'avatar'
+                power: 1.0,
+                driftGrip: 0.88,
+                camDist: 19,
+                daylight: true,
+                skids: true,
+                sound: true,
+                dialogOpenId: null,
+                nearLandmark: null,
                 keys: {
-                    ArrowUp: false,
-                    ArrowDown: false,
-                    ArrowLeft: false,
-                    ArrowRight: false,
-                    KeyW: false,
-                    KeyS: false,
-                    KeyA: false,
-                    KeyD: false
+                    ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false,
+                    KeyW: false, KeyS: false, KeyA: false, KeyD: false,
+                    Space: false
                 }
             };
 
             let audioCtx = null;
-            function playM3Tone(freq = 520, type = 'sine', duration = 0.09, gainVal = 0.08) {
-                if (!state.sfxEnabled) return;
+            function playTone(freq = 500, type = 'triangle', dur = 0.08, vol = 0.06) {
+                if (!appState.sound) return;
                 try {
                     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1315,46 +1143,47 @@
                     const gain = audioCtx.createGain();
                     osc.type = type;
                     osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 1.28, now + duration);
-                    gain.gain.setValueAtTime(gainVal, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + dur);
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
                     osc.start(now);
-                    osc.stop(now + duration);
+                    osc.stop(now + dur);
                 } catch (e) {}
             }
 
-            // Attach Material 3 Expressive Ink Ripple to interactive elements
+            // M3 Ripple listener
             document.addEventListener('pointerdown', (e) => {
-                const target = e.target.closest('.m3-interactive');
-                if (!target) return;
-                const rect = target.getBoundingClientRect();
-                const ripple = document.createElement('span');
-                const diameter = Math.max(rect.width, rect.height);
-                ripple.style.width = ripple.style.height = `${diameter}px`;
-                ripple.style.left = `${e.clientX - rect.left - diameter / 2}px`;
-                ripple.style.top = `${e.clientY - rect.top - diameter / 2}px`;
-                ripple.className = 'm3-ripple';
-                target.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 600);
+                const btn = e.target.closest('.m3-btn');
+                if (!btn) return;
+                const r = btn.getBoundingClientRect();
+                const span = document.createElement('span');
+                const size = Math.max(r.width, r.height);
+                span.className = 'm3-ripple-wave';
+                span.style.width = span.style.height = `${size}px`;
+                span.style.left = `${e.clientX - r.left - size / 2}px`;
+                span.style.top = `${e.clientY - r.top - size / 2}px`;
+                btn.appendChild(span);
+                setTimeout(() => span.remove(), 600);
             });
 
-            /* ----------------------------------------------------------------------
-               3. THREE.JS SCENE, RENDERER & LIGHTING SETUP
-               ---------------------------------------------------------------------- */
-            const container = document.getElementById('webgl-container');
+            /* ======================================================================
+               3. THREE.JS SCENE, VIBRANT SKY & LIGHTING
+               ====================================================================== */
+            const mount = document.getElementById('webgl-mount');
             const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x0B1215);
-            scene.fog = new THREE.FogExp2(0x0B1215, 0.014);
 
-            const camera = new THREE.PerspectiveCamera(
-                48,
-                window.innerWidth / window.innerHeight,
-                0.1,
-                220
-            );
-            camera.position.set(0, 14, 18);
+            // Frosty / Colorful Daytime Sky Palette
+            const SKY_DAY_TOP = new THREE.Color(0x56CCF2);
+            const SKY_DAY_HORIZON = new THREE.Color(0xE0F7FA);
+            const SKY_NIGHT = new THREE.Color(0x0D1520);
+
+            scene.background = SKY_DAY_HORIZON.clone();
+            scene.fog = new THREE.FogExp2(0xCBEFF8, 0.0065);
+
+            const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.2, 280);
+            camera.position.set(0, 14, 19);
 
             const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
             renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1362,152 +1191,283 @@
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.15;
-            container.appendChild(renderer.domElement);
+            renderer.toneMappingExposure = 1.12;
+            mount.appendChild(renderer.domElement);
 
-            // Lighting Rig
-            const hemiLight = new THREE.HemisphereLight(0xA6F2E5, 0x1A2422, 0.75);
+            const hemiLight = new THREE.HemisphereLight(0xB3F5FF, 0x4E8D63, 1.15);
             scene.add(hemiLight);
 
-            const dirLight = new THREE.DirectionalLight(0xFFFFFF, 1.1);
-            dirLight.position.set(24, 38, 22);
-            dirLight.castShadow = true;
-            dirLight.shadow.mapSize.width = 2048;
-            dirLight.shadow.mapSize.height = 2048;
-            dirLight.shadow.camera.near = 5;
-            dirLight.shadow.camera.far = 110;
-            const d = 38;
-            dirLight.shadow.camera.left = -d;
-            dirLight.shadow.camera.right = d;
-            dirLight.shadow.camera.top = d;
-            dirLight.shadow.camera.bottom = -d;
-            dirLight.shadow.bias = -0.0005;
-            scene.add(dirLight);
+            const sunLight = new THREE.DirectionalLight(0xFFF6D6, 1.55);
+            sunLight.position.set(35, 52, 28);
+            sunLight.castShadow = true;
+            sunLight.shadow.mapSize.width = 2048;
+            sunLight.shadow.mapSize.height = 2048;
+            sunLight.shadow.camera.near = 10;
+            sunLight.shadow.camera.far = 150;
+            const bound = 62;
+            sunLight.shadow.camera.left = -bound;
+            sunLight.shadow.camera.right = bound;
+            sunLight.shadow.camera.top = bound;
+            sunLight.shadow.camera.bottom = -bound;
+            sunLight.shadow.bias = -0.0005;
+            scene.add(sunLight);
 
-            /* ----------------------------------------------------------------------
-               4. MINIATURE 3D WORLD ARCHITECTURE (PLAZA, ROADS, TREES, STATIONS)
-               ---------------------------------------------------------------------- */
-            const worldGroup = new THREE.Group();
-            scene.add(worldGroup);
+            /* ======================================================================
+               4. COLORFUL MINIATURE WORLD: TERRAIN, ROADS, HOUSES, TREES, PEOPLE
+               ====================================================================== */
+            const world = new THREE.Group();
+            scene.add(world);
 
-            // Main Ground Island
-            const groundGeo = new THREE.CylinderGeometry(42, 40, 2.4, 64);
-            const groundMat = new THREE.MeshStandardMaterial({
-                color: 0x16211F,
+            // Lush Colorful Meadow Terrain (Square/Continental World, NOT a plain circle!)
+            const terrainGeo = new THREE.BoxGeometry(130, 4, 130);
+            const terrainMat = new THREE.MeshStandardMaterial({
+                color: 0x6EE79A,
                 roughness: 0.85,
-                metalness: 0.08
+                metalness: 0.02
             });
-            const groundMesh = new THREE.Mesh(groundGeo, groundMat);
-            groundMesh.position.y = -1.2;
-            groundMesh.receiveShadow = true;
-            worldGroup.add(groundMesh);
+            const terrain = new THREE.Mesh(terrainGeo, terrainMat);
+            terrain.position.y = -2.0;
+            terrain.receiveShadow = true;
+            world.add(terrain);
 
-            // Outer Glowing Rim Ring
-            const rimGeo = new THREE.TorusGeometry(41.2, 0.35, 16, 96);
-            const rimMat = new THREE.MeshStandardMaterial({
-                color: 0x82D5C8,
-                emissive: 0x82D5C8,
-                emissiveIntensity: 0.55
-            });
-            const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-            rimMesh.rotation.x = Math.PI / 2;
-            rimMesh.position.y = 0.02;
-            worldGroup.add(rimMesh);
-
-            // Subtle Grid Helper on Plaza
-            const gridHelper = new THREE.GridHelper(64, 32, 0x2F4541, 0x1E2B29);
-            gridHelper.position.y = 0.01;
-            worldGroup.add(gridHelper);
-
-            // Central Plaza Hub Medallion ("JT 2030")
-            const plazaRingGeo = new THREE.RingGeometry(4.2, 5.0, 48);
-            const plazaRingMat = new THREE.MeshBasicMaterial({
-                color: 0x82D5C8,
-                side: THREE.DoubleSide
-            });
-            const plazaRing = new THREE.Mesh(plazaRingGeo, plazaRingMat);
-            plazaRing.rotation.x = -Math.PI / 2;
-            plazaRing.position.y = 0.03;
-            worldGroup.add(plazaRing);
-
-            // Crosswalk Pathways Connecting Plaza to All 4 Stations
-            const roadMat = new THREE.MeshStandardMaterial({
-                color: 0x222E2C,
-                roughness: 0.7
-            });
-            const diag1 = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 46), roadMat);
-            diag1.rotation.x = -Math.PI / 2;
-            diag1.rotation.z = Math.PI / 4;
-            diag1.position.y = 0.015;
-            diag1.receiveShadow = true;
-            worldGroup.add(diag1);
-
-            const diag2 = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 46), roadMat);
-            diag2.rotation.x = -Math.PI / 2;
-            diag2.rotation.z = -Math.PI / 4;
-            diag2.position.y = 0.015;
-            diag2.receiveShadow = true;
-            worldGroup.add(diag2);
-
-            // Stylized Low-Poly Trees & Bollard Lights around the Miniature World
-            function createStylizedTree(x, z, scale = 1) {
-                const tree = new THREE.Group();
-                const trunk = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.22 * scale, 0.32 * scale, 1.5 * scale, 8),
-                    new THREE.MeshStandardMaterial({ color: 0x5C4033, roughness: 0.9 })
+            // Colorful Frosty / Pastel Rolling Hills Around Perimeter
+            const hillPalette = [0x5CE19D, 0x7CF2A8, 0x4ECDC4, 0x99F3BD];
+            for (let i = 0; i < 24; i++) {
+                const angle = (i / 24) * Math.PI * 2;
+                const radius = 54 + (i % 3) * 4.5;
+                const hx = Math.cos(angle) * radius;
+                const hz = Math.sin(angle) * radius;
+                const hScale = 3.2 + (i % 4) * 1.4;
+                const hill = new THREE.Mesh(
+                    new THREE.ConeGeometry(hScale * 1.45, hScale * 1.6, 7),
+                    new THREE.MeshStandardMaterial({
+                        color: hillPalette[i % hillPalette.length],
+                        roughness: 0.75
+                    })
                 );
-                trunk.position.y = 0.75 * scale;
-                trunk.castShadow = true;
-                tree.add(trunk);
-
-                const foliageColors = [0x2A6F5B, 0x388E6C, 0x4CA77B];
-                for (let i = 0; i < 3; i++) {
-                    const tier = new THREE.Mesh(
-                        new THREE.DodecahedronGeometry((1.25 - i * 0.25) * scale, 1),
-                        new THREE.MeshStandardMaterial({
-                            color: foliageColors[i],
-                            roughness: 0.65
-                        })
-                    );
-                    tier.position.y = (1.8 + i * 0.75) * scale;
-                    tier.castShadow = true;
-                    tree.add(tier);
-                }
-                tree.position.set(x, 0, z);
-                worldGroup.add(tree);
+                hill.position.set(hx, hScale * 0.75, hz);
+                hill.castShadow = true;
+                hill.receiveShadow = true;
+                world.add(hill);
             }
 
-            const treeCoords = [
-                [-26, 0, 1.1], [26, 0, 1.15], [0, -26, 1.05], [0, 26, 1.1],
-                [-28, -22, 0.9], [28, -22, 0.95], [-28, 22, 1.0], [28, 22, 0.9],
-                [-9, -24, 0.85], [9, -24, 0.85], [-9, 24, 0.85], [9, 24, 0.85]
-            ];
-            treeCoords.forEach(([tx, tz, sc]) => createStylizedTree(tx, tz, sc));
+            // Asphalt Road Network (Main Cross Boulevards + Outer Ring Loop)
+            const roadMat = new THREE.MeshStandardMaterial({
+                color: 0x2B3642,
+                roughness: 0.65,
+                metalness: 0.1
+            });
+            const sidewalkMat = new THREE.MeshStandardMaterial({
+                color: 0xE2E8F0,
+                roughness: 0.7
+            });
+            const stripeMat = new THREE.MeshBasicMaterial({ color: 0xFFD166 });
 
-            // Floating Canvas Label Helper for 3D Billboards
-            function createStationBannerTexture(title, subtitle, accentHex) {
+            // East-West & North-South Roads
+            const roadEW = new THREE.Mesh(new THREE.BoxGeometry(104, 0.08, 7.5), roadMat);
+            roadEW.position.set(0, 0.04, 0);
+            roadEW.receiveShadow = true;
+            world.add(roadEW);
+
+            const roadNS = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.08, 104), roadMat);
+            roadNS.position.set(0, 0.04, 0);
+            roadNS.receiveShadow = true;
+            world.add(roadNS);
+
+            // Sidewalks along roads
+            const swEW1 = new THREE.Mesh(new THREE.BoxGeometry(104, 0.14, 1.4), sidewalkMat);
+            swEW1.position.set(0, 0.07, 4.4);
+            swEW1.receiveShadow = true;
+            const swEW2 = swEW1.clone();
+            swEW2.position.z = -4.4;
+            world.add(swEW1, swEW2);
+
+            const swNS1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 104), sidewalkMat);
+            swNS1.position.set(4.4, 0.07, 0);
+            swNS1.receiveShadow = true;
+            const swNS2 = swNS1.clone();
+            swNS2.position.x = -4.4;
+            world.add(swNS1, swNS2);
+
+            // Dashed Yellow Center Stripes
+            for (let p = -44; p <= 44; p += 6) {
+                if (Math.abs(p) < 5) continue;
+                const d1 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.09, 0.25), stripeMat);
+                d1.position.set(p, 0.05, 0);
+                const d2 = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.09, 2.4), stripeMat);
+                d2.position.set(0, 0.05, p);
+                world.add(d1, d2);
+            }
+
+            // Central Town Square Roundabout Fountain
+            const fountainBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.2, 3.6, 0.5, 24),
+                new THREE.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.4 })
+            );
+            fountainBase.position.y = 0.25;
+            fountainBase.castShadow = true;
+            fountainBase.receiveShadow = true;
+            world.add(fountainBase);
+
+            const waterDisc = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.7, 2.7, 0.55, 24),
+                new THREE.MeshStandardMaterial({
+                    color: 0x38BDF8,
+                    emissive: 0x0284C7,
+                    emissiveIntensity: 0.25,
+                    roughness: 0.15,
+                    metalness: 0.2
+                })
+            );
+            waterDisc.position.y = 0.28;
+            world.add(waterDisc);
+
+            // Colorful Neighborhood Houses Builder
+            const HOUSE_WALL_COLORS = [0xFFF8EB, 0xFFE5EC, 0xE0F2FE, 0xFEF9C3, 0xF3E8FF, 0xDCFCE7];
+            const HOUSE_ROOF_COLORS = [0xFF6B8B, 0x38BDF8, 0xFF8C42, 0xA855F7, 0x10B981, 0xF59E0B];
+            const colliders = []; // { x, z, radius }
+
+            function buildColorfulHouse(x, z, rotY, wallHex, roofHex, scale = 1) {
+                const house = new THREE.Group();
+
+                const w = 4.2 * scale;
+                const h = 2.8 * scale;
+                const d = 4.2 * scale;
+
+                const wall = new THREE.Mesh(
+                    new THREE.BoxGeometry(w, h, d),
+                    new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.65 })
+                );
+                wall.position.y = h / 2 + 0.1;
+                wall.castShadow = true;
+                wall.receiveShadow = true;
+                house.add(wall);
+
+                const roof = new THREE.Mesh(
+                    new THREE.ConeGeometry(w * 0.85, 2.1 * scale, 4),
+                    new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.5 })
+                );
+                roof.position.y = h + 1.05 * scale;
+                roof.rotation.y = Math.PI / 4;
+                roof.castShadow = true;
+                house.add(roof);
+
+                // Door
+                const door = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.8 * scale, 1.45 * scale, 0.15 * scale),
+                    new THREE.MeshStandardMaterial({ color: 0x7C3AED, roughness: 0.4 })
+                );
+                door.position.set(0, 0.82 * scale, d / 2 + 0.05 * scale);
+                house.add(door);
+
+                // Glowing Windows
+                const winMat = new THREE.MeshStandardMaterial({
+                    color: 0xBAE6FD,
+                    emissive: 0xFDE047,
+                    emissiveIntensity: 0.22,
+                    roughness: 0.2
+                });
+                [-1.15 * scale, 1.15 * scale].forEach((wx) => {
+                    const win = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.85 * scale, 0.85 * scale, 0.15 * scale),
+                        winMat
+                    );
+                    win.position.set(wx, 1.55 * scale, d / 2 + 0.05 * scale);
+                    house.add(win);
+                });
+
+                house.position.set(x, 0, z);
+                house.rotation.y = rotY;
+                world.add(house);
+
+                colliders.push({ x, z, radius: w * 0.68 });
+            }
+
+            // Place Neighborhood Houses Across Quadrants (Keeping Roads & Landmarks Clear)
+            const houseSpecs = [
+                [-13, -10, 0.4], [-11, -20, 0], [-20, -11, Math.PI / 2],
+                [13, -10, -0.4], [11, -20, 0], [20, -11, -Math.PI / 2],
+                [13, 10, -2.6], [11, 20, Math.PI], [20, 11, -Math.PI / 2],
+                [-13, 10, 2.6], [-11, 20, Math.PI], [-20, 11, Math.PI / 2],
+                [-36, -12, Math.PI / 2], [36, -12, -Math.PI / 2],
+                [-36, 12, Math.PI / 2], [36, 12, -Math.PI / 2],
+                [-14, -36, 0], [14, -36, 0], [-14, 36, Math.PI], [14, 36, Math.PI]
+            ];
+
+            houseSpecs.forEach(([hx, hz, rot], idx) => {
+                buildColorfulHouse(
+                    hx, hz, rot,
+                    HOUSE_WALL_COLORS[idx % HOUSE_WALL_COLORS.length],
+                    HOUSE_ROOF_COLORS[idx % HOUSE_ROOF_COLORS.length],
+                    0.9 + (idx % 3) * 0.12
+                );
+            });
+
+            // Colorful Trees & Berry/Blossom Canopies
+            const CANOPY_COLORS = [0x22C55E, 0x10B981, 0x34D399, 0xF472B6, 0xA3E635];
+            function buildTree(x, z, scale = 1, canopyHex = 0x22C55E) {
+                const t = new THREE.Group();
+                const trunk = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.24 * scale, 0.36 * scale, 1.6 * scale, 8),
+                    new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.9 })
+                );
+                trunk.position.y = 0.8 * scale;
+                trunk.castShadow = true;
+                t.add(trunk);
+
+                const crown1 = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(1.35 * scale, 1),
+                    new THREE.MeshStandardMaterial({ color: canopyHex, roughness: 0.65 })
+                );
+                crown1.position.y = 2.1 * scale;
+                crown1.castShadow = true;
+                t.add(crown1);
+
+                const crown2 = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(0.95 * scale, 1),
+                    new THREE.MeshStandardMaterial({ color: canopyHex, roughness: 0.6 })
+                );
+                crown2.position.set(0.45 * scale, 2.75 * scale, 0.25 * scale);
+                crown2.castShadow = true;
+                t.add(crown2);
+
+                t.position.set(x, 0, z);
+                world.add(t);
+                colliders.push({ x, z, radius: 0.9 * scale });
+            }
+
+            const treeSpots = [
+                [-7, -7, 1.0], [7, -7, 1.1], [7, 7, 0.95], [-7, 7, 1.05],
+                [-30, -28, 1.2], [30, -28, 1.1], [30, 28, 1.25], [-30, 28, 1.15],
+                [-26, 0, 1.0], [26, 0, 1.0], [0, -26, 1.0], [0, 26, 1.0],
+                [-42, -24, 1.2], [42, -24, 1.1], [-42, 24, 1.15], [42, 24, 1.2],
+                [-22, -42, 1.05], [22, -42, 1.1], [-22, 42, 1.0], [22, 42, 1.15]
+            ];
+            treeSpots.forEach(([tx, tz, sc], i) => {
+                buildTree(tx, tz, sc, CANOPY_COLORS[i % CANOPY_COLORS.length]);
+            });
+
+            // Build Landmark Pavilions with Crisp Canvas Signs
+            function makeSignTexture(title, pill, colorHex) {
                 const c = document.createElement('canvas');
                 c.width = 512;
                 c.height = 192;
                 const ctx = c.getContext('2d');
-
-                // Rounded M3 Expressive Card Background
-                ctx.fillStyle = '#141D1B';
+                ctx.fillStyle = '#121D26';
                 ctx.beginPath();
-                ctx.roundRect(12, 12, 488, 168, 36);
+                ctx.roundRect(10, 10, 492, 172, 36);
                 ctx.fill();
-
-                ctx.lineWidth = 6;
-                ctx.strokeStyle = accentHex;
+                ctx.lineWidth = 7;
+                ctx.strokeStyle = colorHex;
                 ctx.stroke();
 
-                ctx.fillStyle = accentHex;
+                ctx.fillStyle = colorHex;
                 ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(subtitle.toUpperCase(), 256, 68);
+                ctx.fillText(pill, 256, 66);
 
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+                ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
                 ctx.fillText(title, 256, 128);
 
                 const tex = new THREE.CanvasTexture(c);
@@ -1515,571 +1475,744 @@
                 return tex;
             }
 
-            // Build Interactive 3D Station Pavilions
-            const stationMeshes = [];
+            const landmarkObjects = [];
+            LANDMARKS.forEach((lm) => {
+                const grp = new THREE.Group();
+                grp.position.set(lm.x, 0, lm.z);
 
-            STATIONS.forEach((st) => {
-                const group = new THREE.Group();
-                group.position.set(st.x, 0, st.z);
+                const hexStr = '#' + lm.accentColor.toString(16).padStart(6, '0');
 
-                const hexStr = '#' + st.color.toString(16).padStart(6, '0');
-
-                // Proximity Trigger Zone Ring on Ground
-                const zoneRing = new THREE.Mesh(
-                    new THREE.RingGeometry(3.5, 4.1, 48),
-                    new THREE.MeshBasicMaterial({
-                        color: st.color,
-                        side: THREE.DoubleSide,
-                        transparent: true,
-                        opacity: 0.75
-                    })
+                // Octagonal / Star-like Platform (NOT a plain circle!)
+                const pad = new THREE.Mesh(
+                    new THREE.CylinderGeometry(3.4, 3.8, 0.35, 8),
+                    new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.45, metalness: 0.25 })
                 );
-                zoneRing.rotation.x = -Math.PI / 2;
-                zoneRing.position.y = 0.04;
-                group.add(zoneRing);
+                pad.position.y = 0.175;
+                pad.castShadow = true;
+                pad.receiveShadow = true;
+                grp.add(pad);
 
-                // Elevated Platform Base
-                const base = new THREE.Mesh(
-                    new THREE.CylinderGeometry(2.5, 2.8, 0.4, 32),
-                    new THREE.MeshStandardMaterial({
-                        color: 0x222D2B,
-                        roughness: 0.4,
-                        metalness: 0.3
-                    })
+                // Colorful Pavilion Canopy
+                const canopy = new THREE.Mesh(
+                    new THREE.ConeGeometry(3.3, 1.8, 6),
+                    new THREE.MeshStandardMaterial({ color: lm.roofColor, roughness: 0.4 })
                 );
-                base.position.y = 0.2;
-                base.castShadow = true;
-                base.receiveShadow = true;
-                group.add(base);
+                canopy.position.y = 3.5;
+                canopy.castShadow = true;
+                grp.add(canopy);
 
-                // Glowing Architectural Arch / Monolith
-                const arch = new THREE.Mesh(
-                    new THREE.TorusGeometry(2.0, 0.24, 16, 48, Math.PI),
+                // 4 Corner Pillars
+                const pillarMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.35 });
+                [[-1.8, -1.8], [1.8, -1.8], [1.8, 1.8], [-1.8, 1.8]].forEach(([px, pz]) => {
+                    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 2.7, 10), pillarMat);
+                    pillar.position.set(px, 1.65, pz);
+                    pillar.castShadow = true;
+                    grp.add(pillar);
+                });
+
+                // Spinning Gem Totem
+                const gem = new THREE.Mesh(
+                    new THREE.OctahedronGeometry(0.95, 0),
                     new THREE.MeshStandardMaterial({
-                        color: st.color,
-                        emissive: st.color,
-                        emissiveIntensity: 0.65,
-                        roughness: 0.25
-                    })
-                );
-                arch.position.y = 0.4;
-                arch.castShadow = true;
-                group.add(arch);
-
-                // Floating 3D Geometric Totem in Center of Pavilion
-                let totemGeo;
-                if (st.id === 'about') totemGeo = new THREE.OctahedronGeometry(0.85, 0);
-                else if (st.id === 'nfl') totemGeo = new THREE.DodecahedronGeometry(0.85, 0);
-                else if (st.id === 'github') totemGeo = new THREE.IcosahedronGeometry(0.85, 0);
-                else totemGeo = new THREE.TorusKnotGeometry(0.55, 0.2, 64, 12);
-
-                const totem = new THREE.Mesh(
-                    totemGeo,
-                    new THREE.MeshStandardMaterial({
-                        color: st.color,
-                        emissive: st.color,
+                        color: lm.accentColor,
+                        emissive: lm.accentColor,
                         emissiveIntensity: 0.45,
-                        metalness: 0.5,
+                        metalness: 0.3,
                         roughness: 0.2
                     })
                 );
-                totem.position.y = 1.65;
-                totem.castShadow = true;
-                group.add(totem);
+                gem.position.y = 1.6;
+                gem.castShadow = true;
+                grp.add(gem);
 
-                // Floating Signboard Sprite
-                const bannerTex = createStationBannerTexture(st.label, st.tag, hexStr);
-                const spriteMat = new THREE.SpriteMaterial({ map: bannerTex, transparent: true });
-                const sprite = new THREE.Sprite(spriteMat);
-                sprite.position.set(0, 4.1, 0);
-                sprite.scale.set(5.4, 2.02, 1);
-                group.add(sprite);
+                // Trigger Marker Ring on Ground
+                const ring = new THREE.Mesh(
+                    new THREE.RingGeometry(4.2, 4.8, 8),
+                    new THREE.MeshBasicMaterial({
+                        color: lm.accentColor,
+                        side: THREE.DoubleSide,
+                        transparent: true,
+                        opacity: 0.8
+                    })
+                );
+                ring.rotation.x = -Math.PI / 2;
+                ring.position.y = 0.05;
+                grp.add(ring);
 
-                // Local PointLight for Station Glow
-                const pLight = new THREE.PointLight(st.color, 1.3, 12);
-                pLight.position.set(0, 2.5, 0);
-                group.add(pLight);
+                // Billboard Sign
+                const signTex = makeSignTexture(lm.title, lm.pill, hexStr);
+                const signSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTex, transparent: true }));
+                signSprite.position.set(0, 5.4, 0);
+                signSprite.scale.set(6.4, 2.4, 1);
+                grp.add(signSprite);
 
-                worldGroup.add(group);
-                stationMeshes.push({
-                    station: st,
-                    group,
-                    totem,
-                    zoneRing,
-                    sprite
+                world.add(grp);
+                landmarkObjects.push({ data: lm, grp, gem, ring });
+                colliders.push({ x: lm.x, z: lm.z, radius: 2.3 });
+            });
+
+            /* ======================================================================
+               5. PEOPLE WALKING AROUND THE TOWN (ANIMATED NPC CITIZENS)
+               ====================================================================== */
+            const SHIRT_COLORS = [0xFF6B8B, 0x38BDF8, 0xFACC15, 0xA855F7, 0x34D399, 0xFB923C];
+            const npcs = [];
+
+            function createCitizen(startX, startZ, radius, speed, shirtHex) {
+                const person = new THREE.Group();
+
+                const body = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.26, 0.3, 0.82, 12),
+                    new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.5 })
+                );
+                body.position.y = 0.82;
+                body.castShadow = true;
+                person.add(body);
+
+                const head = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.26, 14, 14),
+                    new THREE.MeshStandardMaterial({ color: 0xFCD5B5, roughness: 0.5 })
+                );
+                head.position.y = 1.5;
+                head.castShadow = true;
+                person.add(head);
+
+                const legG = new THREE.CylinderGeometry(0.1, 0.09, 0.52, 8);
+                const legM = new THREE.MeshStandardMaterial({ color: 0x1E293B });
+                const lLeg = new THREE.Mesh(legG, legM);
+                lLeg.position.set(-0.14, 0.26, 0);
+                const rLeg = new THREE.Mesh(legG, legM);
+                rLeg.position.set(0.14, 0.26, 0);
+                person.add(lLeg, rLeg);
+
+                person.position.set(startX, 0, startZ);
+                world.add(person);
+
+                npcs.push({
+                    group: person,
+                    lLeg,
+                    rLeg,
+                    centerX: startX,
+                    centerZ: startZ,
+                    orbitRadius: radius,
+                    orbitSpeed: speed,
+                    angle: Math.random() * Math.PI * 2,
+                    stride: Math.random() * 10
                 });
-            });
-
-            /* ----------------------------------------------------------------------
-               5. PLAYABLE ENTITIES: ROVER CAR & WALKING AVATAR
-               ---------------------------------------------------------------------- */
-            const player = {
-                x: 0,
-                z: 0,
-                rotation: 0,
-                speed: 0,
-                steeringAngle: 0,
-                walkCycle: 0
-            };
-
-            // 5A. Build Expressive Rover Car Mesh
-            const carGroup = new THREE.Group();
-
-            const chassisMat = new THREE.MeshStandardMaterial({
-                color: 0x82D5C8,
-                roughness: 0.25,
-                metalness: 0.45
-            });
-            const cabinMat = new THREE.MeshStandardMaterial({
-                color: 0x10181A,
-                roughness: 0.15,
-                metalness: 0.8
-            });
-
-            const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 2.5), chassisMat);
-            bodyMesh.position.y = 0.55;
-            bodyMesh.castShadow = true;
-            carGroup.add(bodyMesh);
-
-            const cabinMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.48, 1.35), cabinMat);
-            cabinMesh.position.set(0, 1.0, -0.1);
-            cabinMesh.castShadow = true;
-            carGroup.add(cabinMesh);
-
-            // Headlights
-            const headlightMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
-            const hlLeft = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), headlightMat);
-            hlLeft.position.set(-0.48, 0.58, 1.25);
-            const hlRight = hlLeft.clone();
-            hlRight.position.x = 0.48;
-            carGroup.add(hlLeft, hlRight);
-
-            // 4 Wheels
-            const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.28, 20);
-            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1A1F22, roughness: 0.8 });
-            const wheels = [];
-            [
-                [-0.82, 0.34, 0.8],
-                [0.82, 0.34, 0.8],
-                [-0.82, 0.34, -0.8],
-                [0.82, 0.34, -0.8]
-            ].forEach(([wx, wy, wz]) => {
-                const w = new THREE.Mesh(wheelGeo, wheelMat);
-                w.rotation.z = Math.PI / 2;
-                w.position.set(wx, wy, wz);
-                w.castShadow = true;
-                carGroup.add(w);
-                wheels.push(w);
-            });
-
-            scene.add(carGroup);
-
-            // 5B. Build Expressive Stylized Walking Avatar Mesh
-            const avatarGroup = new THREE.Group();
-            avatarGroup.visible = false;
-
-            const torsoMesh = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.36, 0.44, 1.0, 16),
-                new THREE.MeshStandardMaterial({ color: 0x82D5C8, roughness: 0.35 })
-            );
-            torsoMesh.position.y = 1.05;
-            torsoMesh.castShadow = true;
-            avatarGroup.add(torsoMesh);
-
-            const headMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(0.36, 20, 20),
-                new THREE.MeshStandardMaterial({ color: 0xF5D0B5, roughness: 0.5 })
-            );
-            headMesh.position.y = 1.85;
-            headMesh.castShadow = true;
-            avatarGroup.add(headMesh);
-
-            // Visor Sunglasses
-            const visorMesh = new THREE.Mesh(
-                new THREE.BoxGeometry(0.54, 0.14, 0.22),
-                new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.9, roughness: 0.1 })
-            );
-            visorMesh.position.set(0, 1.88, 0.28);
-            avatarGroup.add(visorMesh);
-
-            const legGeo = new THREE.CylinderGeometry(0.13, 0.12, 0.65, 12);
-            const legMat = new THREE.MeshStandardMaterial({ color: 0x1E293B });
-            const leftLeg = new THREE.Mesh(legGeo, legMat);
-            leftLeg.position.set(-0.2, 0.35, 0);
-            const rightLeg = new THREE.Mesh(legGeo, legMat);
-            rightLeg.position.set(0.2, 0.35, 0);
-            avatarGroup.add(leftLeg, rightLeg);
-
-            scene.add(avatarGroup);
-
-            /* ----------------------------------------------------------------------
-               6. UI REFERENCES & EVENT BINDINGS
-               ---------------------------------------------------------------------- */
-            const modeCarBtn = document.getElementById('mode-car-btn');
-            const modeAvatarBtn = document.getElementById('mode-avatar-btn');
-            const btnRespawn = document.getElementById('btn-respawn');
-            const btnSettingsToggle = document.getElementById('btn-settings-toggle');
-            const settingsSheet = document.getElementById('m3-settings-sheet');
-            const themeSwatches = document.querySelectorAll('.m3-theme-swatch');
-            const speedSlider = document.getElementById('speed-slider');
-            const speedDisplay = document.getElementById('speed-display');
-            const zoomSlider = document.getElementById('zoom-slider');
-            const zoomDisplay = document.getElementById('zoom-display');
-            const toggleNight = document.getElementById('toggle-night');
-            const toggleAutoOpen = document.getElementById('toggle-auto-open');
-            const toggleSfx = document.getElementById('toggle-sfx');
-            const proximityFab = document.getElementById('m3-proximity-fab');
-            const fabStationLabel = document.getElementById('fab-station-label');
-            const dockItems = document.querySelectorAll('.m3-dock-item');
-
-            // Dialog elements
-            const scrimEl = document.getElementById('m3-scrim');
-            const dialogEl = document.getElementById('m3-station-dialog');
-            const dialogTagText = document.getElementById('dialog-tag-text');
-            const dialogTitleText = document.getElementById('dialog-title-text');
-            const dialogBodyContent = document.getElementById('dialog-body-content');
-            const dialogActionsRow = document.getElementById('dialog-actions-row');
-            const btnCloseDialog = document.getElementById('btn-close-dialog');
-
-            // Switch between Rover Car and Walking Avatar
-            function setControlMode(mode) {
-                state.controlMode = mode;
-                modeCarBtn.classList.toggle('active', mode === 'car');
-                modeAvatarBtn.classList.toggle('active', mode === 'avatar');
-                carGroup.visible = mode === 'car';
-                avatarGroup.visible = mode === 'avatar';
-                playM3Tone(mode === 'car' ? 460 : 620, 'triangle', 0.1);
             }
 
-            modeCarBtn.addEventListener('click', () => setControlMode('car'));
-            modeAvatarBtn.addEventListener('click', () => setControlMode('avatar'));
+            // Spawn 14 Walking Citizens Around Sidewalks & Parks
+            for (let i = 0; i < 14; i++) {
+                const ang = (i / 14) * Math.PI * 2;
+                const dist = 12 + (i % 3) * 8;
+                createCitizen(
+                    Math.cos(ang) * dist,
+                    Math.sin(ang) * dist,
+                    2.5 + (i % 3) * 1.4,
+                    0.55 + (i % 4) * 0.14,
+                    SHIRT_COLORS[i % SHIRT_COLORS.length]
+                );
+            }
 
-            // Respawn at Center Plaza
-            btnRespawn.addEventListener('click', () => {
-                player.x = 0;
-                player.z = 0;
-                player.speed = 0;
-                player.rotation = 0;
-                playM3Tone(580, 'sine', 0.12);
-            });
+            /* ======================================================================
+               6. DETAILED PLAYABLE CAR WITH DRIFT PHYSICS + WALKING AVATAR
+               ====================================================================== */
+            const carRig = new THREE.Group();
 
-            // Settings Sheet Toggle
-            btnSettingsToggle.addEventListener('click', () => {
-                const open = settingsSheet.classList.toggle('open');
-                btnSettingsToggle.classList.toggle('active', open);
-                playM3Tone(open ? 640 : 440, 'sine', 0.08);
-            });
+            // Lower Sport Chassis
+            const lowerBody = new THREE.Mesh(
+                new THREE.BoxGeometry(1.85, 0.55, 3.4),
+                new THREE.MeshStandardMaterial({ color: 0xFF477E, roughness: 0.22, metalness: 0.55 })
+            );
+            lowerBody.position.y = 0.58;
+            lowerBody.castShadow = true;
+            carRig.add(lowerBody);
 
-            // Dynamic Material 3 Theme Switcher (updates CSS + 3D accents)
-            const THEME_3D_ACCENTS = {
-                default: 0x82D5C8,
-                seahawks: 0x8CE052,
-                violet: 0xD0BCFF,
-                amber: 0xFFB86F
+            // Racing Stripe Along Hood & Roof
+            const racingStripe = new THREE.Mesh(
+                new THREE.BoxGeometry(0.42, 0.58, 3.44),
+                new THREE.MeshStandardMaterial({ color: 0xFFD166, roughness: 0.3, metalness: 0.2 })
+            );
+            racingStripe.position.y = 0.59;
+            carRig.add(racingStripe);
+
+            // Sloped Cabin & Tinted Windshield
+            const topCabin = new THREE.Mesh(
+                new THREE.BoxGeometry(1.48, 0.54, 1.75),
+                new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.12, metalness: 0.85 })
+            );
+            topCabin.position.set(0, 1.08, -0.15);
+            topCabin.castShadow = true;
+            carRig.add(topCabin);
+
+            // Rear Spoiler Wing
+            const wingStrutL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.45, 0.25), topCabin.material);
+            wingStrutL.position.set(-0.55, 1.02, -1.55);
+            const wingStrutR = wingStrutL.clone();
+            wingStrutR.position.x = 0.55;
+            const wingBlade = new THREE.Mesh(
+                new THREE.BoxGeometry(1.96, 0.1, 0.42),
+                new THREE.MeshStandardMaterial({ color: 0xFFD166, roughness: 0.3 })
+            );
+            wingBlade.position.set(0, 1.26, -1.58);
+            wingBlade.castShadow = true;
+            carRig.add(wingStrutL, wingStrutR, wingBlade);
+
+            // Headlights & Taillights
+            const hlGeo = new THREE.BoxGeometry(0.36, 0.16, 0.08);
+            const hlMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
+            const hl1 = new THREE.Mesh(hlGeo, hlMat);
+            hl1.position.set(-0.62, 0.65, 1.71);
+            const hl2 = hl1.clone();
+            hl2.position.x = 0.62;
+
+            const tlMat = new THREE.MeshBasicMaterial({ color: 0xFF1E42 });
+            const tl1 = new THREE.Mesh(hlGeo, tlMat);
+            tl1.position.set(-0.62, 0.65, -1.71);
+            const tl2 = tl1.clone();
+            tl2.position.x = 0.62;
+            carRig.add(hl1, hl2, tl1, tl2);
+
+            // 4 Detailed Wheels with Rims (Front Pivots for Steering!)
+            const frontLeftPivot = new THREE.Group();
+            frontLeftPivot.position.set(-0.98, 0.42, 1.1);
+            const frontRightPivot = new THREE.Group();
+            frontRightPivot.position.set(0.98, 0.42, 1.1);
+
+            const tireGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 22);
+            const tireMat = new THREE.MeshStandardMaterial({ color: 0x18181B, roughness: 0.85 });
+            const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 12);
+            const rimMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.8, roughness: 0.2 });
+
+            function makeWheel() {
+                const wg = new THREE.Group();
+                const tire = new THREE.Mesh(tireGeo, tireMat);
+                tire.rotation.z = Math.PI / 2;
+                tire.castShadow = true;
+                const rim = new THREE.Mesh(rimGeo, rimMat);
+                rim.rotation.z = Math.PI / 2;
+                wg.add(tire, rim);
+                return wg;
+            }
+
+            const flWheel = makeWheel();
+            const frWheel = makeWheel();
+            const rlWheel = makeWheel();
+            rlWheel.position.set(-0.98, 0.42, -1.1);
+            const rrWheel = makeWheel();
+            rrWheel.position.set(0.98, 0.42, -1.1);
+
+            frontLeftPivot.add(flWheel);
+            frontRightPivot.add(frWheel);
+            carRig.add(frontLeftPivot, frontRightPivot, rlWheel, rrWheel);
+            scene.add(carRig);
+
+            // Walking Avatar Rig
+            const avatarRig = new THREE.Group();
+            avatarRig.visible = false;
+
+            const avTorso = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.32, 0.38, 0.92, 14),
+                new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.4 })
+            );
+            avTorso.position.y = 0.98;
+            avTorso.castShadow = true;
+            avatarRig.add(avTorso);
+
+            const avHead = new THREE.Mesh(
+                new THREE.SphereGeometry(0.33, 16, 16),
+                new THREE.MeshStandardMaterial({ color: 0xFCD5B5, roughness: 0.5 })
+            );
+            avHead.position.y = 1.72;
+            avHead.castShadow = true;
+            avatarRig.add(avHead);
+
+            const avCap = new THREE.Mesh(
+                new THREE.ConeGeometry(0.36, 0.35, 16),
+                new THREE.MeshStandardMaterial({ color: 0xFF6B8B, roughness: 0.4 })
+            );
+            avCap.position.y = 2.02;
+            avatarRig.add(avCap);
+
+            const avLegGeo = new THREE.CylinderGeometry(0.11, 0.1, 0.56, 10);
+            const avLegMat = new THREE.MeshStandardMaterial({ color: 0x1E293B });
+            const avLeftLeg = new THREE.Mesh(avLegGeo, avLegMat);
+            avLeftLeg.position.set(-0.17, 0.28, 0);
+            const avRightLeg = new THREE.Mesh(avLegGeo, avLegMat);
+            avRightLeg.position.set(0.17, 0.28, 0);
+            avatarRig.add(avLeftLeg, avRightLeg);
+            scene.add(avatarRig);
+
+            // Tire Skid / Drift Mark Particles
+            const skidMarks = [];
+            const skidGeo = new THREE.BoxGeometry(0.24, 0.03, 0.55);
+            const skidMat = new THREE.MeshBasicMaterial({ color: 0x111827, transparent: true, opacity: 0.65 });
+
+            function spawnSkidMark(wx, wz, yaw) {
+                if (!appState.skids) return;
+                const mark = new THREE.Mesh(skidGeo, skidMat);
+                mark.position.set(wx, 0.05, wz);
+                mark.rotation.y = yaw;
+                scene.add(mark);
+                skidMarks.push({ mesh: mark, life: 1.0 });
+                if (skidMarks.length > 140) {
+                    const old = skidMarks.shift();
+                    scene.remove(old.mesh);
+                }
+            }
+
+            /* ======================================================================
+               7. CAR DRIFT PHYSICS & AVATAR KINEMATICS
+               ====================================================================== */
+            const motion = {
+                x: 0,
+                z: 8,
+                vx: 0,
+                vz: 0,
+                yaw: Math.PI,
+                steerAngle: 0,
+                roll: 0,
+                pitch: 0,
+                walkPhase: 0
             };
 
-            themeSwatches.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const theme = btn.getAttribute('data-theme');
-                    document.body.setAttribute('data-m3-theme', theme);
-                    themeSwatches.forEach(s => s.classList.remove('active'));
-                    btn.classList.add('active');
+            function resetMotionToSquare() {
+                motion.x = 0;
+                motion.z = 8;
+                motion.vx = 0;
+                motion.vz = 0;
+                motion.yaw = Math.PI;
+                motion.steerAngle = 0;
+                motion.roll = 0;
+                motion.pitch = 0;
+            }
+            resetMotionToSquare();
 
-                    const accentHex = THEME_3D_ACCENTS[theme] || 0x82D5C8;
-                    rimMat.color.setHex(accentHex);
-                    rimMat.emissive.setHex(accentHex);
-                    plazaRingMat.color.setHex(accentHex);
-                    chassisMat.color.setHex(accentHex);
-                    torsoMesh.material.color.setHex(accentHex);
-                    playM3Tone(700, 'sine', 0.09);
+            function stepPhysics(dt) {
+                if (appState.dialogOpenId) return;
+
+                const throttle = ((appState.keys.ArrowUp || appState.keys.KeyW) ? 1 : 0) -
+                                 ((appState.keys.ArrowDown || appState.keys.KeyS) ? 1 : 0);
+                const steerInput = ((appState.keys.ArrowLeft || appState.keys.KeyA) ? 1 : 0) -
+                                   ((appState.keys.ArrowRight || appState.keys.KeyD) ? 1 : 0);
+                const handbrake = appState.keys.Space;
+
+                if (appState.mode === 'car') {
+                    // Forward & Right Unit Vectors in XZ plane
+                    const fwdX = Math.sin(motion.yaw);
+                    const fwdZ = Math.cos(motion.yaw);
+                    const rightX = Math.cos(motion.yaw);
+                    const rightZ = -Math.sin(motion.yaw);
+
+                    // Decompose velocity into forward & lateral components (True Drift Physics!)
+                    let forwardSpeed = motion.vx * fwdX + motion.vz * fwdZ;
+                    let lateralSpeed = motion.vx * rightX + motion.vz * rightZ;
+
+                    const engineAccel = 36 * appState.power;
+                    const maxFwdSpeed = 24 * appState.power;
+                    const maxRevSpeed = -11 * appState.power;
+
+                    if (throttle > 0) {
+                        forwardSpeed += throttle * engineAccel * dt;
+                    } else if (throttle < 0) {
+                        forwardSpeed += throttle * engineAccel * 0.85 * dt;
+                    } else {
+                        forwardSpeed *= Math.pow(0.28, dt);
+                    }
+
+                    if (handbrake) {
+                        forwardSpeed *= Math.pow(0.18, dt);
+                    }
+
+                    forwardSpeed = Math.max(maxRevSpeed, Math.min(maxFwdSpeed, forwardSpeed));
+
+                    // Steering & Visual Front Wheel Angle
+                    const targetSteer = steerInput * 0.48;
+                    motion.steerAngle += (targetSteer - motion.steerAngle) * Math.min(1, dt * 14);
+                    frontLeftPivot.rotation.y = motion.steerAngle;
+                    frontRightPivot.rotation.y = motion.steerAngle;
+
+                    const speedFactor = Math.min(1, Math.abs(forwardSpeed) / 4.0);
+                    const reverseSign = forwardSpeed >= -0.05 ? 1 : -1;
+                    const turnRate = (handbrake ? 3.55 : 2.55) * steerInput * speedFactor * reverseSign;
+                    motion.yaw += turnRate * dt;
+
+                    // Lateral Grip (Lower grip when handbraking or turning fast -> Drift slide!)
+                    const gripDecay = handbrake ? 0.08 : Math.max(0.02, 1.0 - appState.driftGrip);
+                    lateralSpeed *= Math.pow(gripDecay, dt * 8);
+
+                    // Reconstruct world velocity
+                    const nFwdX = Math.sin(motion.yaw);
+                    const nFwdZ = Math.cos(motion.yaw);
+                    const nRightX = Math.cos(motion.yaw);
+                    const nRightZ = -Math.sin(motion.yaw);
+
+                    motion.vx = nFwdX * forwardSpeed + nRightX * lateralSpeed;
+                    motion.vz = nFwdZ * forwardSpeed + nRightZ * lateralSpeed;
+
+                    motion.x += motion.vx * dt;
+                    motion.z += motion.vz * dt;
+
+                    // Suspension Body Roll & Pitch
+                    const targetRoll = -lateralSpeed * 0.025 - steerInput * speedFactor * 0.05;
+                    const targetPitch = -throttle * 0.035;
+                    motion.roll += (targetRoll - motion.roll) * Math.min(1, dt * 10);
+                    motion.pitch += (targetPitch - motion.pitch) * Math.min(1, dt * 10);
+
+                    carRig.rotation.set(motion.pitch, motion.yaw, motion.roll, 'YXZ');
+
+                    // Spin all 4 wheels
+                    const wheelSpin = forwardSpeed * dt * 2.5;
+                    flWheel.rotation.x += wheelSpin;
+                    frWheel.rotation.x += wheelSpin;
+                    rlWheel.rotation.x += wheelSpin;
+                    rrWheel.rotation.x += wheelSpin;
+
+                    // Emit skid marks during high lateral slip or handbrake drift
+                    const slipMag = Math.abs(lateralSpeed);
+                    if ((slipMag > 2.4 || (handbrake && Math.abs(forwardSpeed) > 3.5)) && Math.random() < 0.75) {
+                        spawnSkidMark(
+                            motion.x - nFwdX * 1.1 - nRightX * 0.98,
+                            motion.z - nFwdZ * 1.1 - nRightZ * 0.98,
+                            motion.yaw
+                        );
+                        spawnSkidMark(
+                            motion.x - nFwdX * 1.1 + nRightX * 0.98,
+                            motion.z - nFwdZ * 1.1 + nRightZ * 0.98,
+                            motion.yaw
+                        );
+                    }
+
+                    // Update Telemetry HUD
+                    const kmh = Math.round(Math.hypot(motion.vx, motion.vz) * 5.2);
+                    document.getElementById('hud-kmh').textContent = kmh;
+                    document.getElementById('hud-drive-state').textContent =
+                        handbrake ? 'DRIFT' : (slipMag > 2.6 ? 'SLIDE' : (kmh > 2 ? 'DRIVE' : 'IDLE'));
+                } else {
+                    // Walking Avatar Mode
+                    const walkSpeed = 12 * appState.power;
+                    motion.yaw += steerInput * 3.3 * dt;
+                    const spd = throttle * walkSpeed;
+                    motion.vx = Math.sin(motion.yaw) * spd;
+                    motion.vz = Math.cos(motion.yaw) * spd;
+                    motion.x += motion.vx * dt;
+                    motion.z += motion.vz * dt;
+
+                    if (Math.abs(spd) > 0.2) {
+                        motion.walkPhase += dt * 13;
+                        avLeftLeg.rotation.x = Math.sin(motion.walkPhase) * 0.65;
+                        avRightLeg.rotation.x = -Math.sin(motion.walkPhase) * 0.65;
+                        avatarRig.position.y = Math.abs(Math.cos(motion.walkPhase)) * 0.12;
+                    } else {
+                        avLeftLeg.rotation.x = 0;
+                        avRightLeg.rotation.x = 0;
+                        avatarRig.position.y = 0;
+                    }
+                    avatarRig.rotation.y = motion.yaw;
+
+                    const kmh = Math.round(Math.abs(spd) * 2.1);
+                    document.getElementById('hud-kmh').textContent = kmh;
+                    document.getElementById('hud-drive-state').textContent = kmh > 0 ? 'WALK' : 'STAND';
+                }
+
+                // World Boundary Clamp (54m)
+                const maxBound = 54;
+                if (motion.x > maxBound) { motion.x = maxBound; motion.vx *= -0.35; }
+                if (motion.x < -maxBound) { motion.x = -maxBound; motion.vx *= -0.35; }
+                if (motion.z > maxBound) { motion.z = maxBound; motion.vz *= -0.35; }
+                if (motion.z < -maxBound) { motion.z = -maxBound; motion.vz *= -0.35; }
+
+                // Soft Obstacle Pushback
+                colliders.forEach((c) => {
+                    const dx = motion.x - c.x;
+                    const dz = motion.z - c.z;
+                    const dist = Math.hypot(dx, dz);
+                    const minDist = c.radius + 1.25;
+                    if (dist < minDist && dist > 0.001) {
+                        const nx = dx / dist;
+                        const nz = dz / dist;
+                        motion.x = c.x + nx * minDist;
+                        motion.z = c.z + nz * minDist;
+                        motion.vx += nx * 4.5;
+                        motion.vz += nz * 4.5;
+                        playTone(210, 'sawtooth', 0.07, 0.05);
+                    }
+                });
+
+                carRig.position.set(motion.x, 0, motion.z);
+                avatarRig.position.x = motion.x;
+                avatarRig.position.z = motion.z;
+            }
+
+            /* ======================================================================
+               8. UI CONTROLS, MODAL & ANIMATION LOOP
+               ====================================================================== */
+            const btnModeCar = document.getElementById('btn-mode-car');
+            const btnModeAvatar = document.getElementById('btn-mode-avatar');
+            const btnResetPos = document.getElementById('btn-reset-pos');
+            const btnSettings = document.getElementById('btn-settings');
+            const settingsSheet = document.getElementById('settings-sheet');
+            const proximityFab = document.getElementById('proximity-fab');
+            const fabLabel = document.getElementById('fab-label');
+            const dockBtns = document.querySelectorAll('.dock-btn');
+
+            function switchMode(newMode) {
+                appState.mode = newMode;
+                btnModeCar.classList.toggle('active', newMode === 'car');
+                btnModeAvatar.classList.toggle('active', newMode === 'avatar');
+                carRig.visible = newMode === 'car';
+                avatarRig.visible = newMode === 'avatar';
+                playTone(newMode === 'car' ? 480 : 640, 'triangle', 0.1);
+            }
+
+            btnModeCar.addEventListener('click', () => switchMode('car'));
+            btnModeAvatar.addEventListener('click', () => switchMode('avatar'));
+            btnResetPos.addEventListener('click', () => {
+                resetMotionToSquare();
+                playTone(560, 'sine', 0.12);
+            });
+
+            btnSettings.addEventListener('click', () => {
+                const isOpen = settingsSheet.classList.toggle('open');
+                btnSettings.classList.toggle('active', isOpen);
+                playTone(isOpen ? 650 : 450, 'sine', 0.08);
+            });
+
+            // Theme Swatches
+            document.querySelectorAll('.theme-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const t = card.getAttribute('data-theme');
+                    document.body.setAttribute('data-m3-theme', t);
+                    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    playTone(720, 'sine', 0.09);
                 });
             });
 
-            // Sliders & Switches
-            speedSlider.addEventListener('input', (e) => {
-                state.speedMultiplier = parseFloat(e.target.value);
-                speedDisplay.textContent = `${state.speedMultiplier.toFixed(1)}x`;
+            // Sliders & Toggles
+            document.getElementById('slider-power').addEventListener('input', (e) => {
+                appState.power = parseFloat(e.target.value);
+                document.getElementById('val-power').textContent = `${appState.power.toFixed(1)}x`;
             });
 
-            zoomSlider.addEventListener('input', (e) => {
-                state.cameraDistance = parseInt(e.target.value, 10);
-                zoomDisplay.textContent = `${state.cameraDistance}m`;
+            document.getElementById('slider-drift').addEventListener('input', (e) => {
+                appState.driftGrip = parseFloat(e.target.value);
+                document.getElementById('val-drift').textContent = appState.driftGrip.toFixed(2);
             });
 
-            toggleNight.addEventListener('change', (e) => {
-                state.nightMode = e.target.checked;
-                const bg = state.nightMode ? 0x0B1215 : 0xDCE8E5;
-                scene.background.setHex(bg);
-                scene.fog.color.setHex(bg);
-                dirLight.intensity = state.nightMode ? 1.1 : 1.75;
-                hemiLight.intensity = state.nightMode ? 0.75 : 1.25;
+            document.getElementById('slider-cam').addEventListener('input', (e) => {
+                appState.camDist = parseInt(e.target.value, 10);
+                document.getElementById('val-cam').textContent = `${appState.camDist}m`;
             });
 
-            toggleAutoOpen.addEventListener('change', (e) => {
-                state.autoOpenStation = e.target.checked;
+            document.getElementById('opt-daylight').addEventListener('change', (e) => {
+                appState.daylight = e.target.checked;
+                if (appState.daylight) {
+                    scene.background.copy(SKY_DAY_HORIZON);
+                    scene.fog.color.copy(SKY_DAY_HORIZON);
+                    sunLight.intensity = 1.55;
+                    hemiLight.intensity = 1.15;
+                } else {
+                    scene.background.copy(SKY_NIGHT);
+                    scene.fog.color.copy(SKY_NIGHT);
+                    sunLight.intensity = 0.55;
+                    hemiLight.intensity = 0.55;
+                }
             });
 
-            toggleSfx.addEventListener('change', (e) => {
-                state.sfxEnabled = e.target.checked;
+            document.getElementById('opt-skids').addEventListener('change', (e) => {
+                appState.skids = e.target.checked;
             });
 
-            document.getElementById('btn-close-welcome').addEventListener('click', () => {
-                document.getElementById('m3-welcome-banner').style.display = 'none';
+            document.getElementById('opt-sound').addEventListener('change', (e) => {
+                appState.sound = e.target.checked;
             });
 
-            // Station Dialog Open/Close
-            function openStationDialog(station) {
-                if (!station) return;
-                state.activeDialogStationId = station.id;
-                dialogTagText.textContent = station.tag;
-                dialogTitleText.textContent = station.title;
-                dialogBodyContent.innerHTML = station.html;
+            // Modal Dialog Controls
+            const scrim = document.getElementById('modal-scrim');
+            const dialog = document.getElementById('station-dialog');
+            const dlgPill = document.getElementById('dlg-pill');
+            const dlgTitle = document.getElementById('dlg-title');
+            const dlgBody = document.getElementById('dlg-body');
+            const dlgFooter = document.getElementById('dlg-footer');
 
-                dialogActionsRow.innerHTML = '';
-                station.actions.forEach((act) => {
+            function openLandmarkDialog(lm) {
+                if (!lm) return;
+                appState.dialogOpenId = lm.id;
+                dlgPill.textContent = lm.pill;
+                dlgTitle.textContent = lm.title;
+                dlgBody.innerHTML = lm.bodyHtml;
+                dlgFooter.innerHTML = '';
+
+                lm.links.forEach((lnk) => {
                     const a = document.createElement('a');
-                    a.href = act.url;
+                    a.href = lnk.href;
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
-                    a.className = `${act.primary ? 'm3-btn-filled' : 'm3-btn-tonal'} m3-interactive`;
-                    a.textContent = act.label;
-                    dialogActionsRow.appendChild(a);
+                    a.className = `m3-btn ${lnk.primary ? 'action-filled' : 'action-tonal'}`;
+                    a.textContent = lnk.label;
+                    dlgFooter.appendChild(a);
                 });
 
                 const closeBtn = document.createElement('button');
                 closeBtn.type = 'button';
-                closeBtn.className = 'm3-btn-tonal m3-interactive';
-                closeBtn.textContent = 'Continue Exploring';
-                closeBtn.addEventListener('click', closeStationDialog);
-                dialogActionsRow.appendChild(closeBtn);
+                closeBtn.className = 'm3-btn action-tonal';
+                closeBtn.textContent = 'Close';
+                closeBtn.addEventListener('click', closeLandmarkDialog);
+                dlgFooter.appendChild(closeBtn);
 
-                scrimEl.classList.add('open');
-                dialogEl.classList.add('open');
-                playM3Tone(660, 'triangle', 0.14);
+                scrim.classList.add('open');
+                dialog.classList.add('open');
+                playTone(680, 'triangle', 0.14);
             }
 
-            function closeStationDialog() {
-                state.activeDialogStationId = null;
-                scrimEl.classList.remove('open');
-                dialogEl.classList.remove('open');
-                playM3Tone(420, 'sine', 0.08);
+            function closeLandmarkDialog() {
+                appState.dialogOpenId = null;
+                scrim.classList.remove('open');
+                dialog.classList.remove('open');
+                playTone(430, 'sine', 0.08);
             }
 
-            btnCloseDialog.addEventListener('click', closeStationDialog);
-            scrimEl.addEventListener('click', closeStationDialog);
+            document.getElementById('dlg-close').addEventListener('click', closeLandmarkDialog);
+            scrim.addEventListener('click', closeLandmarkDialog);
             proximityFab.addEventListener('click', () => {
-                if (state.nearestStation) openStationDialog(state.nearestStation);
+                if (appState.nearLandmark) openLandmarkDialog(appState.nearLandmark);
             });
 
-            // Floating Dock Quick-Travel Buttons
-            dockItems.forEach((item) => {
-                item.addEventListener('click', () => {
-                    const id = item.getAttribute('data-station');
-                    const target = STATIONS.find(s => s.id === id);
-                    if (!target) return;
-
-                    // Move player smoothly right in front of the selected pavilion
-                    const angleToCenter = Math.atan2(-target.x, -target.z);
-                    player.x = target.x + Math.sin(angleToCenter) * 2.8;
-                    player.z = target.z + Math.cos(angleToCenter) * 2.8;
-                    player.rotation = Math.atan2(target.x - player.x, target.z - player.z);
-                    player.speed = 0;
-                    openStationDialog(target);
+            dockBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const lm = LANDMARKS.find(item => item.id === id);
+                    if (!lm) return;
+                    motion.x = lm.x;
+                    motion.z = lm.z + 5.2;
+                    motion.vx = 0;
+                    motion.vz = 0;
+                    motion.yaw = Math.PI;
+                    openLandmarkDialog(lm);
                 });
             });
 
-            /* ----------------------------------------------------------------------
-               7. KEYBOARD & ON-SCREEN D-PAD INPUT HANDLING
-               ---------------------------------------------------------------------- */
-            const keyDomMap = {
-                ArrowUp: document.getElementById('key-up'),
-                ArrowDown: document.getElementById('key-down'),
-                ArrowLeft: document.getElementById('key-left'),
-                ArrowRight: document.getElementById('key-right')
+            // Keyboard & On-Screen Pad Bindings
+            const padMap = {
+                ArrowUp: document.getElementById('pad-up'),
+                ArrowDown: document.getElementById('pad-down'),
+                ArrowLeft: document.getElementById('pad-left'),
+                ArrowRight: document.getElementById('pad-right')
             };
 
-            function syncDpadVisuals() {
-                keyDomMap.ArrowUp.classList.toggle('pressed', state.keys.ArrowUp || state.keys.KeyW);
-                keyDomMap.ArrowDown.classList.toggle('pressed', state.keys.ArrowDown || state.keys.KeyS);
-                keyDomMap.ArrowLeft.classList.toggle('pressed', state.keys.ArrowLeft || state.keys.KeyA);
-                keyDomMap.ArrowRight.classList.toggle('pressed', state.keys.ArrowRight || state.keys.KeyD);
+            function refreshPad() {
+                padMap.ArrowUp.classList.toggle('held', appState.keys.ArrowUp || appState.keys.KeyW);
+                padMap.ArrowDown.classList.toggle('held', appState.keys.ArrowDown || appState.keys.KeyS);
+                padMap.ArrowLeft.classList.toggle('held', appState.keys.ArrowLeft || appState.keys.KeyA);
+                padMap.ArrowRight.classList.toggle('held', appState.keys.ArrowRight || appState.keys.KeyD);
             }
 
             window.addEventListener('keydown', (e) => {
-                if (e.code in state.keys) {
+                if (e.code in appState.keys) {
                     e.preventDefault();
-                    state.keys[e.code] = true;
-                    syncDpadVisuals();
-                } else if ((e.code === 'Enter' || e.code === 'Space') && state.nearestStation && !state.activeDialogStationId) {
+                    appState.keys[e.code] = true;
+                    refreshPad();
+                } else if (e.code === 'Enter' && appState.nearLandmark && !appState.dialogOpenId) {
                     e.preventDefault();
-                    openStationDialog(state.nearestStation);
-                } else if (e.code === 'Escape' && state.activeDialogStationId) {
-                    closeStationDialog();
+                    openLandmarkDialog(appState.nearLandmark);
+                } else if (e.code === 'Escape' && appState.dialogOpenId) {
+                    closeLandmarkDialog();
                 }
             });
 
             window.addEventListener('keyup', (e) => {
-                if (e.code in state.keys) {
-                    state.keys[e.code] = false;
-                    syncDpadVisuals();
+                if (e.code in appState.keys) {
+                    appState.keys[e.code] = false;
+                    refreshPad();
                 }
             });
 
-            // Pointer hold support on visual D-Pad keys
-            Object.entries(keyDomMap).forEach(([code, el]) => {
+            Object.entries(padMap).forEach(([code, el]) => {
                 el.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
-                    state.keys[code] = true;
-                    syncDpadVisuals();
+                    appState.keys[code] = true;
+                    refreshPad();
                 });
-                const release = () => {
-                    state.keys[code] = false;
-                    syncDpadVisuals();
+                const up = () => {
+                    appState.keys[code] = false;
+                    refreshPad();
                 };
-                el.addEventListener('pointerup', release);
-                el.addEventListener('pointerleave', release);
+                el.addEventListener('pointerup', up);
+                el.addEventListener('pointerleave', up);
             });
 
-            /* ----------------------------------------------------------------------
-               8. PHYSICS, PROXIMITY DETECTION & RENDER LOOP
-               ---------------------------------------------------------------------- */
+            // Main Render Loop
             const clock = new THREE.Clock();
-
-            function updatePlayerMovement(dt) {
-                if (state.activeDialogStationId) return;
-
-                const forward = (state.keys.ArrowUp || state.keys.KeyW) ? 1 : 0;
-                const backward = (state.keys.ArrowDown || state.keys.KeyS) ? 1 : 0;
-                const turnLeft = (state.keys.ArrowLeft || state.keys.KeyA) ? 1 : 0;
-                const turnRight = (state.keys.ArrowRight || state.keys.KeyD) ? 1 : 0;
-
-                const throttle = forward - backward;
-                const steer = turnLeft - turnRight;
-
-                if (state.controlMode === 'car') {
-                    // Arcade Rover Car Physics
-                    const maxSpeed = 16 * state.speedMultiplier;
-                    const accel = 34 * state.speedMultiplier;
-                    const friction = 0.91;
-
-                    if (throttle !== 0) {
-                        player.speed += throttle * accel * dt;
-                        player.speed = Math.max(-maxSpeed * 0.65, Math.min(maxSpeed, player.speed));
-                    } else {
-                        player.speed *= friction;
-                        if (Math.abs(player.speed) < 0.05) player.speed = 0;
-                    }
-
-                    if (Math.abs(player.speed) > 0.15) {
-                        const reverseFlip = player.speed >= 0 ? 1 : -1;
-                        player.rotation += steer * 2.7 * dt * reverseFlip;
-                    }
-
-                    player.x += Math.sin(player.rotation) * player.speed * dt;
-                    player.z += Math.cos(player.rotation) * player.speed * dt;
-
-                    // Spin wheels
-                    wheels.forEach((w) => {
-                        w.rotation.x += player.speed * dt * 2.4;
-                    });
-                } else {
-                    // Responsive Walking Avatar Physics
-                    const walkSpeed = 11.5 * state.speedMultiplier;
-                    player.rotation += steer * 3.4 * dt;
-                    player.speed = throttle * walkSpeed;
-
-                    player.x += Math.sin(player.rotation) * player.speed * dt;
-                    player.z += Math.cos(player.rotation) * player.speed * dt;
-
-                    if (Math.abs(player.speed) > 0.1) {
-                        player.walkCycle += dt * 13;
-                        leftLeg.rotation.x = Math.sin(player.walkCycle) * 0.65;
-                        rightLeg.rotation.x = -Math.sin(player.walkCycle) * 0.65;
-                        avatarGroup.position.y = Math.abs(Math.cos(player.walkCycle)) * 0.12;
-                    } else {
-                        leftLeg.rotation.x = 0;
-                        rightLeg.rotation.x = 0;
-                        avatarGroup.position.y = 0;
-                    }
-                }
-
-                // Keep player within circular island radius (37m)
-                const distFromOrigin = Math.hypot(player.x, player.z);
-                if (distFromOrigin > 37) {
-                    const angle = Math.atan2(player.x, player.z);
-                    player.x = Math.sin(angle) * 37;
-                    player.z = Math.cos(angle) * 37;
-                    player.speed *= 0.4;
-                }
-
-                carGroup.position.set(player.x, 0, player.z);
-                carGroup.rotation.y = player.rotation;
-
-                avatarGroup.position.x = player.x;
-                avatarGroup.position.z = player.z;
-                avatarGroup.rotation.y = player.rotation;
-            }
-
-            function updateStationsAndCamera(elapsed, dt) {
-                let closest = null;
-                let closestDist = Infinity;
-
-                stationMeshes.forEach((item) => {
-                    // Idle hover & spin animations
-                    item.totem.rotation.y = elapsed * 1.3;
-                    item.totem.position.y = 1.65 + Math.sin(elapsed * 2.5 + item.station.x) * 0.18;
-
-                    const dist = Math.hypot(player.x - item.station.x, player.z - item.station.z);
-                    if (dist < closestDist) {
-                        closestDist = dist;
-                        closest = item.station;
-                    }
-
-                    // Pulse ring when player is inside trigger radius (4.6m)
-                    const isInside = dist < 4.6;
-                    item.zoneRing.scale.setScalar(isInside ? 1.12 + Math.sin(elapsed * 8) * 0.05 : 1.0);
-                });
-
-                if (closest && closestDist < 4.6) {
-                    state.nearestStation = closest;
-                    fabStationLabel.textContent = `Open ${closest.label}`;
-                    proximityFab.classList.add('visible');
-
-                    dockItems.forEach((d) => {
-                        d.classList.toggle('near', d.getAttribute('data-station') === closest.id);
-                    });
-
-                    if (state.autoOpenStation && state.lastAutoOpenedId !== closest.id && !state.activeDialogStationId) {
-                        state.lastAutoOpenedId = closest.id;
-                        openStationDialog(closest);
-                    }
-                } else {
-                    state.nearestStation = null;
-                    state.lastAutoOpenedId = null;
-                    proximityFab.classList.remove('visible');
-                    dockItems.forEach((d) => d.classList.remove('near'));
-                }
-
-                // Smooth Spring-Damped Third-Person Camera Follow
-                const camOffsetZ = state.cameraDistance * 0.85;
-                const camHeight = state.cameraDistance * 0.68;
-                const targetCamX = player.x * 0.85;
-                const targetCamY = camHeight;
-                const targetCamZ = player.z * 0.85 + camOffsetZ;
-
-                camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 5.5);
-                camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 5.5);
-                camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 5.5);
-                camera.lookAt(player.x, 1.1, player.z);
-            }
 
             function animate() {
                 requestAnimationFrame(animate);
                 const dt = Math.min(clock.getDelta(), 0.05);
                 const elapsed = clock.getElapsedTime();
 
-                updatePlayerMovement(dt);
-                updateStationsAndCamera(elapsed, dt);
+                stepPhysics(dt);
+
+                // Animate Walking Citizens
+                npcs.forEach((npc) => {
+                    npc.angle += npc.orbitSpeed * dt;
+                    const nx = npc.centerX + Math.cos(npc.angle) * npc.orbitRadius;
+                    const nz = npc.centerZ + Math.sin(npc.angle) * npc.orbitRadius;
+                    const dx = nx - npc.group.position.x;
+                    const dz = nz - npc.group.position.z;
+                    npc.group.position.set(nx, 0, nz);
+                    npc.group.rotation.y = Math.atan2(dx, dz);
+
+                    npc.stride += dt * 10;
+                    npc.lLeg.rotation.x = Math.sin(npc.stride) * 0.55;
+                    npc.rLeg.rotation.x = -Math.sin(npc.stride) * 0.55;
+                });
+
+                // Fade Skid Marks
+                for (let i = skidMarks.length - 1; i >= 0; i--) {
+                    skidMarks[i].life -= dt * 0.25;
+                    if (skidMarks[i].life <= 0) {
+                        scene.remove(skidMarks[i].mesh);
+                        skidMarks.splice(i, 1);
+                    }
+                }
+
+                // Animate Landmark Gems & Check Proximity
+                let closestLm = null;
+                let closestDist = Infinity;
+
+                landmarkObjects.forEach((obj) => {
+                    obj.gem.rotation.y = elapsed * 1.4;
+                    obj.gem.position.y = 1.65 + Math.sin(elapsed * 2.6 + obj.data.x) * 0.2;
+
+                    const dist = Math.hypot(motion.x - obj.data.x, motion.z - obj.data.z);
+                    if (dist < closestDist) {
+                        closestDist = dist;
+                        closestLm = obj.data;
+                    }
+                    const inside = dist < 5.6;
+                    obj.ring.scale.setScalar(inside ? 1.12 + Math.sin(elapsed * 7) * 0.05 : 1.0);
+                });
+
+                if (closestLm && closestDist < 5.6) {
+                    appState.nearLandmark = closestLm;
+                    fabLabel.textContent = `Open ${closestLm.title}`;
+                    proximityFab.classList.add('visible');
+                    dockBtns.forEach(b => b.classList.toggle('active-zone', b.getAttribute('data-id') === closestLm.id));
+                } else {
+                    appState.nearLandmark = null;
+                    proximityFab.classList.remove('visible');
+                    dockBtns.forEach(b => b.classList.remove('active-zone'));
+                }
+
+                // Smooth Third-Person Camera Follow
+                const targetX = motion.x * 0.88;
+                const targetY = appState.camDist * 0.72;
+                const targetZ = motion.z * 0.88 + appState.camDist * 0.85;
+
+                camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 5.2);
+                camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 5.2);
+                camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 5.2);
+                camera.lookAt(motion.x, 1.2, motion.z);
+
                 renderer.render(scene, camera);
             }
 
@@ -2089,7 +2222,6 @@
                 renderer.setSize(window.innerWidth, window.innerHeight);
             });
 
-            // Launch 3D Portfolio Loop
             animate();
         })();
     </script>
