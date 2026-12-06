@@ -3,61 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Jaap Thind — Mini GTA Playable 3D Open World Portfolio in Material 3 Expressive Design">
-    <meta name="theme-color" content="#0B131B">
-    <title>Jaap Thind | Mini GTA 3D Portfolio (Class of 2030)</title>
+    <meta name="description" content="Jaap Thind — Mini GTA Playable 3D Open World Portfolio in Material 3 Expressive Design (BHS Class of 2030)">
+    <meta name="theme-color" content="#0B131C">
+    <title>Jaap Thind | Mini GTA 3D Portfolio (BHS Class of 2030)</title>
 
+    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+
+    <!-- Three.js r128 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         /* ==========================================================================
-           1. MATERIAL 3 EXPRESSIVE DESIGN TOKENS & SPRING MOTION
+           PART 1 / 3 — MATERIAL 3 EXPRESSIVE DESIGN TOKENS & SPRING PHYSICS
            ========================================================================== */
         :root {
+            /* Primary: Frosty Sky Cyan */
             --md-sys-color-primary: #38BDF8;
             --md-sys-color-on-primary: #003549;
             --md-sys-color-primary-container: #004D69;
             --md-sys-color-on-primary-container: #B9E8FF;
 
+            /* Secondary: Frosty Coral / Berry */
             --md-sys-color-secondary: #FF6B8B;
             --md-sys-color-on-secondary: #4D0414;
             --md-sys-color-secondary-container: #730C22;
             --md-sys-color-on-secondary-container: #FFD9DF;
 
+            /* Tertiary: Sunny Gold */
             --md-sys-color-tertiary: #FACC15;
             --md-sys-color-on-tertiary: #3A2F00;
             --md-sys-color-tertiary-container: #544500;
             --md-sys-color-on-tertiary-container: #FFF099;
 
+            /* Surfaces */
             --md-sys-color-surface: #0A1219;
+            --md-sys-color-surface-dim: #070D13;
+            --md-sys-color-surface-bright: #162533;
             --md-sys-color-surface-container-lowest: #060B10;
             --md-sys-color-surface-container-low: #101A24;
             --md-sys-color-surface-container: #152230;
             --md-sys-color-surface-container-high: #1C2E40;
             --md-sys-color-surface-container-highest: #243A50;
 
+            /* Text & Outlines */
             --md-sys-color-on-surface: #ECF5FA;
             --md-sys-color-on-surface-variant: #B7C9D6;
             --md-sys-color-outline: #8096A6;
             --md-sys-color-outline-variant: #31485C;
 
+            /* Material 3 Shape Tokens */
+            --md-sys-shape-corner-none: 0px;
+            --md-sys-shape-corner-extra-small: 6px;
             --md-sys-shape-corner-small: 10px;
             --md-sys-shape-corner-medium: 18px;
             --md-sys-shape-corner-large: 26px;
             --md-sys-shape-corner-extra-large: 34px;
             --md-sys-shape-corner-full: 9999px;
 
+            /* Material 3 Expressive Spring Curves */
             --md-sys-motion-spring-fast: cubic-bezier(0.38, 1.24, 0.22, 1.00);
             --md-sys-motion-spring-default: cubic-bezier(0.32, 1.18, 0.25, 1.00);
+            --md-sys-motion-spring-slow: cubic-bezier(0.24, 1.12, 0.20, 1.00);
             --md-sys-motion-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+            --md-sys-motion-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
 
+            /* Typography */
             --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
+        /* Theme Variant 1: GTA Vice Neon */
         [data-m3-theme="gta-vice"] {
             --md-sys-color-primary: #FF70A6;
             --md-sys-color-on-primary: #4A001E;
@@ -73,6 +91,7 @@
             --md-sys-color-on-tertiary-container: #FFF5C2;
         }
 
+        /* Theme Variant 2: Frosty Mint */
         [data-m3-theme="frosty"] {
             --md-sys-color-primary: #4CE0B3;
             --md-sys-color-on-primary: #003828;
@@ -88,6 +107,7 @@
             --md-sys-color-on-tertiary-container: #DDD6FE;
         }
 
+        /* Theme Variant 3: Championship Gold */
         [data-m3-theme="gold"] {
             --md-sys-color-primary: #FACC15;
             --md-sys-color-on-primary: #3A2F00;
@@ -104,7 +124,7 @@
         }
 
         /* ==========================================================================
-           2. RESET & FULLSCREEN VIEWPORT
+           BASE RESET & FULLSCREEN 3D STAGE
            ========================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -132,7 +152,7 @@
         }
 
         /* ==========================================================================
-           3. MATERIAL 3 EXPRESSIVE RIPPLE & BUTTONS
+           MATERIAL 3 EXPRESSIVE INTERACTIVE BUTTONS & RIPPLES
            ========================================================================== */
         .m3-btn {
             position: relative;
@@ -174,7 +194,7 @@
         }
 
         /* ==========================================================================
-           4. TOP M3 EXPRESSIVE HUD & IDENTITY
+           TOP HUD BAR & MORPHING EMBLEM
            ========================================================================== */
         #hud-top {
             position: fixed;
@@ -333,7 +353,7 @@
         }
 
         /* ==========================================================================
-           5. GTA TELEMETRY & RAGDOLL COUNTER CHIPS
+           TELEMETRY CHIPS, SETTINGS DRAWER, DOCK & MODAL STYLES
            ========================================================================== */
         #gta-hud-stats {
             position: fixed;
@@ -366,9 +386,6 @@
             color: var(--md-sys-color-tertiary);
         }
 
-        /* ==========================================================================
-           6. MATERIAL 3 EXPRESSIVE SETTINGS PANEL
-           ========================================================================== */
         #m3-settings-panel {
             position: fixed;
             top: 78px;
@@ -536,9 +553,6 @@
             background: var(--md-sys-color-on-primary);
         }
 
-        /* ==========================================================================
-           7. PROXIMITY FAB, STATION DOCK & ARROW CONTROLS
-           ========================================================================== */
         #proximity-fab {
             position: fixed;
             bottom: 94px;
@@ -666,9 +680,6 @@
             margin-top: 2px;
         }
 
-        /* ==========================================================================
-           8. STATION MODAL DIALOG
-           ========================================================================== */
         #modal-scrim {
             position: fixed;
             inset: 0;
@@ -876,7 +887,7 @@
         </div>
     </header>
 
-    <!-- Live Stats -->
+    <!-- Telemetry & Knockdown Counter -->
     <div id="gta-hud-stats">
         <div class="stat-pill">SPEED <span class="hi" id="stat-kmh">0</span> KM/H</div>
         <div class="stat-pill">KNOCKDOWNS <span class="hi" id="stat-knockdowns">0</span></div>
@@ -978,10 +989,10 @@
 
     <!-- Bottom Dock -->
     <nav id="station-dock" aria-label="Portfolio Stations">
-        <button type="button" class="m3-btn dock-item" data-id="about">Jaap Thind (2030)</button>
-        <button type="button" class="m3-btn dock-item" data-id="nfl">NFL Scores App</button>
-        <button type="button" class="m3-btn dock-item" data-id="github">GitHub</button>
-        <button type="button" class="m3-btn dock-item" data-id="resume">Resume</button>
+        <button type="button" class="m3-btn dock-btn" data-id="about">Jaap Thind (2030)</button>
+        <button type="button" class="m3-btn dock-btn" data-id="nfl">NFL Scores App</button>
+        <button type="button" class="m3-btn dock-btn" data-id="github">GitHub</button>
+        <button type="button" class="m3-btn dock-btn" data-id="resume">Resume</button>
     </nav>
 
     <!-- Station Modal -->
@@ -1003,13 +1014,13 @@
             'use strict';
 
             /* ======================================================================
-               1. PORTFOLIO STATIONS DATA
+               1. PORTFOLIO STATIONS DATA (BHS CLASS OF 2030)
                ====================================================================== */
             const STATIONS = [
                 {
                     id: 'about',
                     pill: 'MAIN DISTRICT',
-                    title: 'Jaap Thind — Class of 2030',
+                    title: 'Jaap Thind — BHS Class of 2030',
                     x: -36,
                     z: -36,
                     roof: 0xFF6B8B,
@@ -1101,10 +1112,10 @@
             ];
 
             /* ======================================================================
-               2. STATE & AUDIO
+               2. STATE & WEB AUDIO SYNTHESIS
                ====================================================================== */
             const state = {
-                mode: 'car', // 'car' | 'ped'
+                mode: 'car',
                 torque: 1.0,
                 grip: 0.85,
                 chaseDist: 13,
@@ -1203,7 +1214,6 @@
             const world = new THREE.Group();
             scene.add(world);
 
-            // Expansive Open Terrain (240x240m — no tight restriction!)
             const groundMesh = new THREE.Mesh(
                 new THREE.PlaneGeometry(260, 260),
                 new THREE.MeshStandardMaterial({ color: 0x7DF2C6, roughness: 0.78 })
@@ -1212,7 +1222,6 @@
             groundMesh.receiveShadow = true;
             world.add(groundMesh);
 
-            // Colorful Frosty Hills Around Distant Horizon
             const hillColors = [0x67E8F9, 0xA7F3D0, 0xFDE68A, 0xFBCFE8, 0xC4B5FD, 0x99F6E4];
             for (let i = 0; i < 36; i++) {
                 const ang = (i / 36) * Math.PI * 2;
@@ -1228,7 +1237,9 @@
                 world.add(hill);
             }
 
-            // City Grid Roads (Multi-Block Open Streets)
+                        /* ======================================================================
+               5. CITY ROADS, SIDEWALKS, FOUNTAIN, HOUSES, TREES & STATIONS
+               ====================================================================== */
             const roadMat = new THREE.MeshStandardMaterial({ color: 0x253242, roughness: 0.6 });
             const curbMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.45 });
             const dashMat = new THREE.MeshBasicMaterial({ color: 0xFACC15 });
@@ -1245,7 +1256,6 @@
 
                 world.add(rNS, rEW);
 
-                // Sidewalks
                 [-4.9, 4.9].forEach((offset) => {
                     const sw1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.15, 170), curbMat);
                     sw1.position.set(coord + offset, 0.075, 0);
@@ -1258,7 +1268,6 @@
                     world.add(sw1, sw2);
                 });
 
-                // Center Dashed Lines
                 for (let t = -76; t <= 76; t += 6) {
                     const d1 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.09, 2.5), dashMat);
                     d1.position.set(coord, 0.05, t);
@@ -1268,7 +1277,6 @@
                 }
             });
 
-            // Central Plaza Fountain
             const plazaBase = new THREE.Mesh(
                 new THREE.CylinderGeometry(4.2, 4.6, 0.5, 8),
                 new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.35 })
@@ -1290,7 +1298,6 @@
             plazaPool.position.y = 0.28;
             world.add(plazaPool);
 
-            // Colorful Detailed Houses with Chimneys, Porches & Windows
             const WALL_PALETTE = [0xFFF7ED, 0xFFE4E6, 0xE0F2FE, 0xFEF9C3, 0xF3E8FF, 0xDCFCE7];
             const ROOF_PALETTE = [0xFF5D8F, 0x38BDF8, 0xFB923C, 0xA855F7, 0x22C55E, 0xFACC15];
             const worldColliders = [];
@@ -1319,7 +1326,6 @@
                 roofCone.castShadow = true;
                 hg.add(roofCone);
 
-                // Chimney
                 const chimney = new THREE.Mesh(
                     new THREE.BoxGeometry(0.65 * scale, 1.4 * scale, 0.65 * scale),
                     new THREE.MeshStandardMaterial({ color: 0x991B1B, roughness: 0.7 })
@@ -1328,7 +1334,6 @@
                 chimney.castShadow = true;
                 hg.add(chimney);
 
-                // Door + Step
                 const door = new THREE.Mesh(
                     new THREE.BoxGeometry(0.9 * scale, 1.55 * scale, 0.18 * scale),
                     new THREE.MeshStandardMaterial({ color: 0x4F46E5, roughness: 0.4 })
@@ -1336,7 +1341,6 @@
                 door.position.set(0, 0.88 * scale, d / 2 + 0.06 * scale);
                 hg.add(door);
 
-                // Windows
                 const winMat = new THREE.MeshStandardMaterial({
                     color: 0x7DD3FC,
                     emissive: 0xFDE047,
@@ -1375,7 +1379,6 @@
                 );
             });
 
-            // Colorful Trees
             const CANOPY_PALETTE = [0x10B981, 0x34D399, 0xFF70A6, 0x38BDF8, 0xA3E635];
             function createTree(x, z, sc, hex) {
                 const tg = new THREE.Group();
@@ -1418,7 +1421,6 @@
                 createTree(tx, tz, sc, CANOPY_PALETTE[i % CANOPY_PALETTE.length]);
             });
 
-            // Station Pavilions
             function makeStationSign(title, pill, accentHex) {
                 const c = document.createElement('canvas');
                 c.width = 512;
@@ -1515,52 +1517,33 @@
             });
 
             /* ======================================================================
-               5. ARTICULATED HUMANS WITH RAGDOLL KNOCKDOWN & SLOW STAND-UP
-               (Jointed head, neck, torso, hips, shoulders, upper/lower arms & legs)
+               6. ARTICULATED HUMANS (RAGDOLL FALL & SLOW STAND-UP) & SPORTS CAR
                ====================================================================== */
             const SHIRT_TONES = [0xFF5D8F, 0x38BDF8, 0xFACC15, 0xC084FC, 0x34D399, 0xFB923C];
             const PANTS_TONES = [0x1E293B, 0x1D4ED8, 0x334155, 0x312E81];
             const SKIN_TONES = [0xFCD5B5, 0xE5B892, 0xC68642, 0x8D5524];
-
             const pedestrians = [];
 
             function createArticulatedHuman(cx, cz, patrolRadius, speed, idx) {
                 const root = new THREE.Group();
-
-                // Pivot at ground level; when knocked down, we tilt the body pivot cleanly onto the ground!
                 const bodyPivot = new THREE.Group();
                 root.add(bodyPivot);
 
-                const skinMat = new THREE.MeshStandardMaterial({
-                    color: SKIN_TONES[idx % SKIN_TONES.length],
-                    roughness: 0.55
-                });
-                const shirtMat = new THREE.MeshStandardMaterial({
-                    color: SHIRT_TONES[idx % SHIRT_TONES.length],
-                    roughness: 0.5
-                });
-                const pantsMat = new THREE.MeshStandardMaterial({
-                    color: PANTS_TONES[idx % PANTS_TONES.length],
-                    roughness: 0.65
-                });
-                const shoeMat = new THREE.MeshStandardMaterial({
-                    color: 0x111827,
-                    roughness: 0.7
-                });
+                const skinMat = new THREE.MeshStandardMaterial({ color: SKIN_TONES[idx % SKIN_TONES.length], roughness: 0.55 });
+                const shirtMat = new THREE.MeshStandardMaterial({ color: SHIRT_TONES[idx % SHIRT_TONES.length], roughness: 0.5 });
+                const pantsMat = new THREE.MeshStandardMaterial({ color: PANTS_TONES[idx % PANTS_TONES.length], roughness: 0.65 });
+                const shoeMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.7 });
 
-                // Hips & Pelvis
                 const pelvis = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.2, 0.28), pantsMat);
                 pelvis.position.y = 0.86;
                 pelvis.castShadow = true;
                 bodyPivot.add(pelvis);
 
-                // Sculpted Torso & Chest
                 const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.21, 0.58, 12), shirtMat);
                 torso.position.y = 1.22;
                 torso.castShadow = true;
                 bodyPivot.add(torso);
 
-                // Neck & Head with Hair Cap + Eyes
                 const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.12, 10), skinMat);
                 neck.position.y = 1.56;
                 bodyPivot.add(neck);
@@ -1577,51 +1560,39 @@
                 headGroup.add(cranium, hair);
                 bodyPivot.add(headGroup);
 
-                // Articulated Left & Right Arms (Shoulder Pivot -> Upper Arm -> Forearm)
                 function makeArm(sideX) {
                     const shoulder = new THREE.Group();
                     shoulder.position.set(sideX * 0.32, 1.44, 0);
-
                     const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.34, 10), shirtMat);
                     upper.position.y = -0.17;
                     upper.castShadow = true;
-
                     const elbow = new THREE.Group();
                     elbow.position.y = -0.34;
-
                     const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.32, 10), skinMat);
                     forearm.position.y = -0.16;
                     forearm.castShadow = true;
-
                     const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), skinMat);
                     hand.position.y = -0.34;
-
                     elbow.add(forearm, hand);
                     shoulder.add(upper, elbow);
                     bodyPivot.add(shoulder);
                     return { shoulder, elbow };
                 }
 
-                // Articulated Left & Right Legs (Hip Pivot -> Thigh -> Shin -> Shoe)
                 function makeLeg(sideX) {
                     const hip = new THREE.Group();
                     hip.position.set(sideX * 0.14, 0.78, 0);
-
                     const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.09, 0.38, 10), pantsMat);
                     thigh.position.y = -0.19;
                     thigh.castShadow = true;
-
                     const knee = new THREE.Group();
                     knee.position.y = -0.38;
-
                     const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.36, 10), pantsMat);
                     shin.position.y = -0.18;
                     shin.castShadow = true;
-
                     const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.11, 0.26), shoeMat);
                     shoe.position.set(0, -0.37, 0.05);
                     shoe.castShadow = true;
-
                     knee.add(shin, shoe);
                     hip.add(thigh, knee);
                     bodyPivot.add(hip);
@@ -1637,25 +1608,14 @@
                 world.add(root);
 
                 pedestrians.push({
-                    root,
-                    bodyPivot,
-                    armL,
-                    armR,
-                    legL,
-                    legR,
-                    cx,
-                    cz,
-                    patrolRadius,
-                    speed,
+                    root, bodyPivot, armL, armR, legL, legR,
+                    cx, cz, patrolRadius, speed,
                     angle: Math.random() * Math.PI * 2,
                     gait: Math.random() * 10,
-                    // Ragdoll / Knockdown State
-                    status: 'walking', // 'walking' | 'fallen' | 'getting_up'
-                    vx: 0,
-                    vz: 0,
+                    status: 'walking',
+                    vx: 0, vz: 0,
                     fallAngle: 0,
-                    fallDirX: 0,
-                    fallDirZ: 1,
+                    fallDirX: 0, fallDirZ: 1,
                     timer: 0
                 });
             }
@@ -1672,60 +1632,35 @@
                 );
             }
 
-            /* ======================================================================
-               6. REALISTIC-STYLED SPORTS CAR + WALKING AVATAR + DRIFT MARKS
-               ====================================================================== */
             const carGroup = new THREE.Group();
+            const paintMat = new THREE.MeshStandardMaterial({ color: 0xFF477E, roughness: 0.18, metalness: 0.68 });
+            const accentPaintMat = new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.22, metalness: 0.45 });
+            const glassMat = new THREE.MeshStandardMaterial({ color: 0x09131C, roughness: 0.08, metalness: 0.92 });
+            const trimMat = new THREE.MeshStandardMaterial({ color: 0x14181F, roughness: 0.5, metalness: 0.4 });
 
-            const paintMat = new THREE.MeshStandardMaterial({
-                color: 0xFF477E,
-                roughness: 0.18,
-                metalness: 0.68
-            });
-            const accentPaintMat = new THREE.MeshStandardMaterial({
-                color: 0x38BDF8,
-                roughness: 0.22,
-                metalness: 0.45
-            });
-            const glassMat = new THREE.MeshStandardMaterial({
-                color: 0x09131C,
-                roughness: 0.08,
-                metalness: 0.92
-            });
-            const trimMat = new THREE.MeshStandardMaterial({
-                color: 0x14181F,
-                roughness: 0.5,
-                metalness: 0.4
-            });
-
-            // Sculpted Lower Body & Side Skirts
             const mainHull = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.46, 3.85), paintMat);
             mainHull.position.set(0, 0.54, 0);
             mainHull.castShadow = true;
             carGroup.add(mainHull);
 
-            // Sloped Front Hood & Nose Cone
             const hood = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.2, 1.35), paintMat);
             hood.position.set(0, 0.78, 1.15);
             hood.rotation.x = 0.09;
             hood.castShadow = true;
             carGroup.add(hood);
 
-            // Twin Hood Air Intakes
             [-0.42, 0.42].forEach((ix) => {
                 const intake = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.55), trimMat);
                 intake.position.set(ix, 0.86, 1.15);
                 carGroup.add(intake);
             });
 
-            // Dual Racing Stripes
             [-0.28, 0.28].forEach((sx) => {
                 const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, 3.65), accentPaintMat);
                 stripe.position.set(sx, 0.78, 0.05);
                 carGroup.add(stripe);
             });
 
-            // Sloped Greenhouse Cabin + Windshield + Rear Fastback Glass
             const cabinRoof = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.42, 1.55), paintMat);
             cabinRoof.position.set(0, 1.14, -0.22);
             cabinRoof.castShadow = true;
@@ -1741,14 +1676,12 @@
             rearWindow.rotation.x = 0.54;
             carGroup.add(rearWindow);
 
-            // Front & Rear Bumpers + Diffuser
             const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.24, 0.28), trimMat);
             frontBumper.position.set(0, 0.42, 1.88);
             const rearBumper = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.28, 0.3), trimMat);
             rearBumper.position.set(0, 0.45, -1.88);
             carGroup.add(frontBumper, rearBumper);
 
-            // GT Rear Wing
             const strutL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.44, 0.24), trimMat);
             strutL.position.set(-0.62, 0.98, -1.68);
             const strutR = strutL.clone();
@@ -1758,7 +1691,6 @@
             wing.castShadow = true;
             carGroup.add(strutL, strutR, wing);
 
-            // Headlights & Taillight Bar
             const hlMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
             const hlL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.08), hlMat);
             hlL.position.set(-0.68, 0.62, 1.93);
@@ -1770,7 +1702,6 @@
             tlBar.position.set(0, 0.64, -1.93);
             carGroup.add(hlL, hlR, tlBar);
 
-            // 4 Wheels with Alloy Rims & Brake Calipers
             const flPivot = new THREE.Group();
             flPivot.position.set(-1.02, 0.42, 1.24);
             const frPivot = new THREE.Group();
@@ -1808,7 +1739,6 @@
             carGroup.add(flPivot, frPivot, wheelRL, wheelRR);
             scene.add(carGroup);
 
-            // Articulated Player Avatar ("On Foot" Mode)
             const pedPlayer = new THREE.Group();
             pedPlayer.visible = false;
 
@@ -1844,7 +1774,6 @@
             pedPlayer.add(pLegL, pLegR);
             scene.add(pedPlayer);
 
-            // Drift Skid Marks
             const skidList = [];
             const skidGeo = new THREE.BoxGeometry(0.26, 0.03, 0.62);
             const skidMat = new THREE.MeshBasicMaterial({ color: 0x0B1118, transparent: true, opacity: 0.65 });
@@ -1862,30 +1791,14 @@
                 }
             }
 
-            /* ======================================================================
-               7. GTA CAR PHYSICS, PEDESTRIAN RAGDOLL KNOCKDOWN & CHASE CAMERA
-               ====================================================================== */
             const sim = {
-                x: 0,
-                z: 14,
-                vx: 0,
-                vz: 0,
-                yaw: Math.PI, // Facing -Z (forward into town)
-                steer: 0,
-                roll: 0,
-                pitch: 0,
-                stride: 0
+                x: 0, z: 14, vx: 0, vz: 0,
+                yaw: Math.PI, steer: 0, roll: 0, pitch: 0, stride: 0
             };
 
             function respawnPlayer() {
-                sim.x = 0;
-                sim.z = 14;
-                sim.vx = 0;
-                sim.vz = 0;
-                sim.yaw = Math.PI;
-                sim.steer = 0;
-                sim.roll = 0;
-                sim.pitch = 0;
+                sim.x = 0; sim.z = 14; sim.vx = 0; sim.vz = 0;
+                sim.yaw = Math.PI; sim.steer = 0; sim.roll = 0; sim.pitch = 0;
             }
             respawnPlayer();
 
@@ -1899,10 +1812,8 @@
                 const handbrake = state.keys.Space;
 
                 if (state.mode === 'car') {
-                    const fx = Math.sin(sim.yaw);
-                    const fz = Math.cos(sim.yaw);
-                    const rx = Math.cos(sim.yaw);
-                    const rz = -Math.sin(sim.yaw);
+                    const fx = Math.sin(sim.yaw), fz = Math.cos(sim.yaw);
+                    const rx = Math.cos(sim.yaw), rz = -Math.sin(sim.yaw);
 
                     let fwdSpd = sim.vx * fx + sim.vz * fz;
                     let latSpd = sim.vx * rx + sim.vz * rz;
@@ -1930,10 +1841,8 @@
                     const gripDecay = handbrake ? 0.08 : Math.max(0.02, 1.0 - state.grip);
                     latSpd *= Math.pow(gripDecay, dt * 8);
 
-                    const nfx = Math.sin(sim.yaw);
-                    const nfz = Math.cos(sim.yaw);
-                    const nrx = Math.cos(sim.yaw);
-                    const nrz = -Math.sin(sim.yaw);
+                    const nfx = Math.sin(sim.yaw), nfz = Math.cos(sim.yaw);
+                    const nrx = Math.cos(sim.yaw), nrz = -Math.sin(sim.yaw);
 
                     sim.vx = nfx * fwdSpd + nrx * latSpd;
                     sim.vz = nfz * fwdSpd + nrz * latSpd;
@@ -1960,8 +1869,7 @@
                         pushSkid(sim.x - nfx * 1.24 + nrx * 1.02, sim.z - nfz * 1.24 + nrz * 1.02, sim.yaw);
                     }
 
-                    const kmh = Math.round(Math.hypot(sim.vx, sim.vz) * 5.4);
-                    document.getElementById('stat-kmh').textContent = kmh;
+                    document.getElementById('stat-kmh').textContent = Math.round(Math.hypot(sim.vx, sim.vz) * 5.4);
                 } else {
                     const wSpd = 12.5 * state.torque;
                     sim.yaw += steerIn * 3.3 * dt;
@@ -1985,22 +1893,17 @@
                     document.getElementById('stat-kmh').textContent = Math.round(Math.abs(spd) * 2.2);
                 }
 
-                // Wide Open World Bounds (115m)
                 const worldLim = 115;
                 if (sim.x > worldLim) { sim.x = worldLim; sim.vx *= -0.35; }
                 if (sim.x < -worldLim) { sim.x = -worldLim; sim.vx *= -0.35; }
                 if (sim.z > worldLim) { sim.z = worldLim; sim.vz *= -0.35; }
                 if (sim.z < -worldLim) { sim.z = -worldLim; sim.vz *= -0.35; }
 
-                // Building & Tree Collisions
                 worldColliders.forEach((col) => {
-                    const dx = sim.x - col.x;
-                    const dz = sim.z - col.z;
-                    const dist = Math.hypot(dx, dz);
-                    const minD = col.r + 1.35;
+                    const dx = sim.x - col.x, dz = sim.z - col.z;
+                    const dist = Math.hypot(dx, dz), minD = col.r + 1.35;
                     if (dist < minD && dist > 0.001) {
-                        const nx = dx / dist;
-                        const nz = dz / dist;
+                        const nx = dx / dist, nz = dz / dist;
                         sim.x = col.x + nx * minD;
                         sim.z = col.z + nz * minD;
                         sim.vx += nx * 5.0;
@@ -2009,23 +1912,19 @@
                     }
                 });
 
-                // Pedestrian Hit Detection -> Knock Down & Get Back Up Slowly!
                 const playerSpeed = Math.hypot(sim.vx, sim.vz);
                 pedestrians.forEach((p) => {
                     if (p.status !== 'walking') return;
-                    const dx = p.root.position.x - sim.x;
-                    const dz = p.root.position.z - sim.z;
-                    const dist = Math.hypot(dx, dz);
-                    if (dist < 1.95 && playerSpeed > 1.8) {
+                    const dx = p.root.position.x - sim.x, dz = p.root.position.z - sim.z;
+                    if (Math.hypot(dx, dz) < 1.95 && playerSpeed > 1.8) {
                         p.status = 'fallen';
-                        p.timer = 3.2; // Stays on ground before slowly standing back up
+                        p.timer = 3.2;
                         p.fallAngle = 0;
                         const dirLen = Math.hypot(sim.vx, sim.vz) || 1;
                         p.fallDirX = sim.vx / dirLen;
                         p.fallDirZ = sim.vz / dirLen;
                         p.vx = p.fallDirX * Math.min(18, playerSpeed * 0.75 + 5);
                         p.vz = p.fallDirZ * Math.min(18, playerSpeed * 0.75 + 5);
-
                         state.knockdowns++;
                         document.getElementById('stat-knockdowns').textContent = state.knockdowns;
                         playSound(160, 'sawtooth', 0.14, 0.08);
@@ -2043,42 +1942,33 @@
                         p.angle += p.speed * dt;
                         const nx = p.cx + Math.cos(p.angle) * p.patrolRadius;
                         const nz = p.cz + Math.sin(p.angle) * p.patrolRadius;
-                        const dx = nx - p.root.position.x;
-                        const dz = nz - p.root.position.z;
+                        const dx = nx - p.root.position.x, dz = nz - p.root.position.z;
                         p.root.position.set(nx, 0, nz);
                         p.root.rotation.y = Math.atan2(dx, dz);
-
                         p.gait += dt * 10;
                         p.legL.hip.rotation.x = Math.sin(p.gait) * 0.6;
                         p.legR.hip.rotation.x = -Math.sin(p.gait) * 0.6;
                         p.armL.shoulder.rotation.x = -Math.sin(p.gait) * 0.45;
                         p.armR.shoulder.rotation.x = Math.sin(p.gait) * 0.45;
                     } else if (p.status === 'fallen') {
-                        // Slide across ground with friction & tilt body flat
                         p.root.position.x += p.vx * dt;
                         p.root.position.z += p.vz * dt;
                         p.vx *= Math.pow(0.08, dt);
                         p.vz *= Math.pow(0.08, dt);
-
                         p.fallAngle += (Math.PI / 2 - p.fallAngle) * Math.min(1, dt * 10);
                         p.bodyPivot.rotation.x = p.fallAngle;
                         p.bodyPivot.position.y = -0.78 * Math.sin(p.fallAngle);
-
                         p.timer -= dt;
                         if (p.timer <= 0) {
                             p.status = 'getting_up';
-                            p.timer = 1.8; // Slowly rises back upright
+                            p.timer = 1.8;
                         }
                     } else if (p.status === 'getting_up') {
-                        // Slowly stand back up!
                         p.fallAngle += (0 - p.fallAngle) * Math.min(1, dt * 1.8);
                         p.bodyPivot.rotation.x = p.fallAngle;
                         p.bodyPivot.position.y = -0.78 * Math.sin(p.fallAngle);
-
-                        // Push arms slightly while pushing up
                         p.armL.shoulder.rotation.x = -0.8 * Math.sin(p.fallAngle);
                         p.armR.shoulder.rotation.x = -0.8 * Math.sin(p.fallAngle);
-
                         p.timer -= dt;
                         if (p.fallAngle < 0.04 || p.timer <= 0) {
                             p.fallAngle = 0;
@@ -2090,9 +1980,8 @@
                     }
                 });
             }
-
-            /* ======================================================================
-               8. UI CONTROLS, MODAL & ALWAYS-BEHIND-CAR CAMERA LOOP
+                        /* ======================================================================
+               7. UI EVENT BINDINGS, STATION MODAL, KEYBOARD/PAD & CHASE CAMERA
                ====================================================================== */
             const btnModeCar = document.getElementById('btn-mode-car');
             const btnModePed = document.getElementById('btn-mode-ped');
@@ -2114,6 +2003,7 @@
 
             btnModeCar.addEventListener('click', () => setMode('car'));
             btnModePed.addEventListener('click', () => setMode('ped'));
+
             btnRespawn.addEventListener('click', () => {
                 respawnPlayer();
                 playSound(560, 'sine', 0.12);
@@ -2129,7 +2019,7 @@
                 pb.addEventListener('click', () => {
                     const th = pb.getAttribute('data-theme');
                     document.body.setAttribute('data-m3-theme', th);
-                    document.querySelectorAll('.palette-btn').forEach(x => x.classList.remove('active'));
+                    document.querySelectorAll('.palette-btn').forEach((x) => x.classList.remove('active'));
                     pb.classList.add('active');
                     playSound(720, 'sine', 0.09);
                 });
@@ -2167,7 +2057,7 @@
                 state.sfx = e.target.checked;
             });
 
-            // Modal
+            // Station Modal Controls
             const scrim = document.getElementById('modal-scrim');
             const dialog = document.getElementById('station-dialog');
             const dlgPill = document.getElementById('dlg-pill');
@@ -2221,7 +2111,7 @@
             dockBtns.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const id = btn.getAttribute('data-id');
-                    const found = STATIONS.find(s => s.id === id);
+                    const found = STATIONS.find((s) => s.id === id);
                     if (!found) return;
                     sim.x = found.x;
                     sim.z = found.z + 6.5;
@@ -2232,6 +2122,7 @@
                 });
             });
 
+            // Keyboard & On-Screen Arrow Pad
             const padMap = {
                 ArrowUp: document.getElementById('pad-up'),
                 ArrowDown: document.getElementById('pad-down'),
@@ -2280,6 +2171,7 @@
                 el.addEventListener('pointerleave', up);
             });
 
+            // Main Render & Always-Behind-Car Chase Camera Loop
             const clock = new THREE.Clock();
 
             function animate() {
@@ -2317,15 +2209,14 @@
                     state.nearStation = best;
                     fabLabel.textContent = `Open ${best.title}`;
                     fab.classList.add('visible');
-                    dockBtns.forEach(b => b.classList.toggle('near', b.getAttribute('data-id') === best.id));
+                    dockBtns.forEach((b) => b.classList.toggle('near', b.getAttribute('data-id') === best.id));
                 } else {
                     state.nearStation = null;
                     fab.classList.remove('visible');
-                    dockBtns.forEach(b => b.classList.remove('near'));
+                    dockBtns.forEach((b) => b.classList.remove('near'));
                 }
 
-                // ALWAYS BEHIND THE CAR / PLAYER (True GTA Chase Camera)
-                // Forward direction is (+sin(yaw), +cos(yaw)), so behind is (-sin(yaw), -cos(yaw))
+                // Always behind vehicle/player heading (-sin(yaw), -cos(yaw))
                 const behindX = sim.x - Math.sin(sim.yaw) * state.chaseDist;
                 const behindZ = sim.z - Math.cos(sim.yaw) * state.chaseDist;
                 const chaseY = 4.6 + state.chaseDist * 0.24;
@@ -2334,7 +2225,6 @@
                 camera.position.y += (chaseY - camera.position.y) * Math.min(1, dt * 7.5);
                 camera.position.z += (behindZ - camera.position.z) * Math.min(1, dt * 7.5);
 
-                // Look ahead of the vehicle so the road & landmarks are framed cleanly
                 const lookX = sim.x + Math.sin(sim.yaw) * 4.5;
                 const lookY = 1.4;
                 const lookZ = sim.z + Math.cos(sim.yaw) * 4.5;
@@ -2350,6 +2240,11 @@
             });
 
             animate();
+
+            window.__GTA_WORLD_INIT__ = {
+                STATIONS, state, playSound, scene, camera, renderer,
+                hemiLight, dirLight, SKY_FROSTY, SKY_NIGHT, world
+            };
         })();
     </script>
 </body>
