@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Jaap Thind — Colorful Playable 3D World Portfolio in Material 3 Expressive Design">
-    <meta name="theme-color" content="#101820">
-    <title>Jaap Thind | Colorful 3D World Portfolio (Class of 2030)</title>
+    <meta name="description" content="Jaap Thind — Frosty Road Colorful 3D World Portfolio with Material 3 Expressive Design">
+    <meta name="theme-color" content="#0F1B24">
+    <title>Jaap Thind | Frosty Road 3D World Portfolio (Class of 2030)</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -17,35 +17,35 @@
 
     <style>
         /* ==========================================================================
-           1. MATERIAL 3 EXPRESSIVE COLOR & MOTION DESIGN TOKENS
+           1. MATERIAL 3 EXPRESSIVE DESIGN TOKENS & SPRING PHYSICS
            ========================================================================== */
         :root {
-            --md-sys-color-primary: #4CE0B3;
-            --md-sys-color-on-primary: #003828;
-            --md-sys-color-primary-container: #00513B;
-            --md-sys-color-on-primary-container: #74FCD0;
+            --md-sys-color-primary: #38BDF8;
+            --md-sys-color-on-primary: #003549;
+            --md-sys-color-primary-container: #004D69;
+            --md-sys-color-on-primary-container: #B9E8FF;
 
-            --md-sys-color-secondary: #FFD166;
-            --md-sys-color-on-secondary: #3E2B00;
-            --md-sys-color-secondary-container: #5A3F00;
-            --md-sys-color-on-secondary-container: #FFE6A3;
+            --md-sys-color-secondary: #FF6B8B;
+            --md-sys-color-on-secondary: #4D0414;
+            --md-sys-color-secondary-container: #730C22;
+            --md-sys-color-on-secondary-container: #FFD9DF;
 
-            --md-sys-color-tertiary: #FF6B8B;
-            --md-sys-color-on-tertiary: #4A0016;
-            --md-sys-color-tertiary-container: #6E0024;
-            --md-sys-color-on-tertiary-container: #FFB2C2;
+            --md-sys-color-tertiary: #FACC15;
+            --md-sys-color-on-tertiary: #3A2F00;
+            --md-sys-color-tertiary-container: #544500;
+            --md-sys-color-on-tertiary-container: #FFF099;
 
-            --md-sys-color-surface: #0D151C;
-            --md-sys-color-surface-container-lowest: #080E13;
-            --md-sys-color-surface-container-low: #131E27;
-            --md-sys-color-surface-container: #182631;
-            --md-sys-color-surface-container-high: #20313F;
-            --md-sys-color-surface-container-highest: #293E4F;
+            --md-sys-color-surface: #0C161E;
+            --md-sys-color-surface-container-lowest: #070E14;
+            --md-sys-color-surface-container-low: #12202B;
+            --md-sys-color-surface-container: #172836;
+            --md-sys-color-surface-container-high: #1F3547;
+            --md-sys-color-surface-container-highest: #284359;
 
-            --md-sys-color-on-surface: #E8F1F5;
-            --md-sys-color-on-surface-variant: #B7C7D1;
-            --md-sys-color-outline: #8395A1;
-            --md-sys-color-outline-variant: #374B5A;
+            --md-sys-color-on-surface: #EBF5FA;
+            --md-sys-color-on-surface-variant: #B8CEDB;
+            --md-sys-color-outline: #8299A8;
+            --md-sys-color-outline-variant: #344D61;
 
             --md-sys-shape-corner-small: 10px;
             --md-sys-shape-corner-medium: 18px;
@@ -61,22 +61,22 @@
             --font-mono: 'JetBrains Mono', monospace;
         }
 
-        [data-m3-theme="frosty"] {
-            --md-sys-color-primary: #38BDF8;
-            --md-sys-color-on-primary: #003549;
-            --md-sys-color-primary-container: #004D69;
-            --md-sys-color-on-primary-container: #B9E8FF;
-            --md-sys-color-secondary: #FB7185;
-            --md-sys-color-on-secondary: #4D0414;
-            --md-sys-color-secondary-container: #730C22;
-            --md-sys-color-on-secondary-container: #FFD9DF;
-            --md-sys-color-tertiary: #FACC15;
-            --md-sys-color-on-tertiary: #3A2F00;
-            --md-sys-color-tertiary-container: #544500;
-            --md-sys-color-on-tertiary-container: #FFF099;
+        [data-m3-theme="candy"] {
+            --md-sys-color-primary: #FF70A6;
+            --md-sys-color-on-primary: #4A001E;
+            --md-sys-color-primary-container: #70002E;
+            --md-sys-color-on-primary-container: #FFD6E5;
+            --md-sys-color-secondary: #70D6FF;
+            --md-sys-color-on-secondary: #003549;
+            --md-sys-color-secondary-container: #004E6B;
+            --md-sys-color-on-secondary-container: #C2ECFF;
+            --md-sys-color-tertiary: #FFE97D;
+            --md-sys-color-on-tertiary: #3E3200;
+            --md-sys-color-tertiary-container: #5C4B00;
+            --md-sys-color-on-tertiary-container: #FFF5C2;
         }
 
-        [data-m3-theme="seahawks"] {
+        [data-m3-theme="lime"] {
             --md-sys-color-primary: #8CE052;
             --md-sys-color-on-primary: #143800;
             --md-sys-color-primary-container: #205100;
@@ -85,29 +85,29 @@
             --md-sys-color-on-secondary: #003549;
             --md-sys-color-secondary-container: #004D69;
             --md-sys-color-on-secondary-container: #B9E8FF;
-            --md-sys-color-tertiary: #F472B6;
-            --md-sys-color-on-tertiary: #4A0529;
-            --md-sys-color-tertiary-container: #6E1041;
-            --md-sys-color-on-tertiary-container: #FFC8E6;
+            --md-sys-color-tertiary: #FB923C;
+            --md-sys-color-on-tertiary: #451900;
+            --md-sys-color-tertiary-container: #662600;
+            --md-sys-color-on-tertiary-container: #FFD5BA;
         }
 
-        [data-m3-theme="sunset"] {
-            --md-sys-color-primary: #FF8C42;
-            --md-sys-color-on-primary: #451900;
-            --md-sys-color-primary-container: #662600;
-            --md-sys-color-on-primary-container: #FFD5BA;
-            --md-sys-color-secondary: #C084FC;
-            --md-sys-color-on-secondary: #340A5E;
-            --md-sys-color-secondary-container: #4D1485;
-            --md-sys-color-on-secondary-container: #EED9FF;
-            --md-sys-color-tertiary: #34D399;
-            --md-sys-color-on-tertiary: #003824;
-            --md-sys-color-tertiary-container: #005236;
-            --md-sys-color-on-tertiary-container: #A7F3D0;
+        [data-m3-theme="grape"] {
+            --md-sys-color-primary: #C084FC;
+            --md-sys-color-on-primary: #340A5E;
+            --md-sys-color-primary-container: #4D1485;
+            --md-sys-color-on-primary-container: #EED9FF;
+            --md-sys-color-secondary: #34D399;
+            --md-sys-color-on-secondary: #003824;
+            --md-sys-color-secondary-container: #005236;
+            --md-sys-color-on-secondary-container: #A7F3D0;
+            --md-sys-color-tertiary: #FBBF24;
+            --md-sys-color-on-tertiary: #422A00;
+            --md-sys-color-tertiary-container: #633F00;
+            --md-sys-color-on-tertiary-container: #FDE68A;
         }
 
         /* ==========================================================================
-           2. RESET & FULLSCREEN 3D CANVAS
+           2. RESET & FULLSCREEN VIEWPORT
            ========================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -126,7 +126,7 @@
             user-select: none;
         }
 
-        #webgl-mount {
+        #canvas-stage {
             position: fixed;
             inset: 0;
             width: 100vw;
@@ -135,7 +135,7 @@
         }
 
         /* ==========================================================================
-           3. MATERIAL 3 EXPRESSIVE INTERACTION & RIPPLE
+           3. MATERIAL 3 EXPRESSIVE RIPPLE & INTERACTION PRIMITIVES
            ========================================================================== */
         .m3-btn {
             position: relative;
@@ -159,17 +159,17 @@
             transform: scale(0.94);
         }
 
-        .m3-ripple-wave {
+        .m3-ripple {
             position: absolute;
             border-radius: 50%;
             background: currentColor;
             opacity: 0.24;
             transform: scale(0);
-            animation: m3-ripple-anim 0.55s var(--md-sys-motion-decelerate) forwards;
+            animation: rippleExpand 0.55s var(--md-sys-motion-decelerate) forwards;
             pointer-events: none;
         }
 
-        @keyframes m3-ripple-anim {
+        @keyframes rippleExpand {
             to {
                 transform: scale(4);
                 opacity: 0;
@@ -199,15 +199,15 @@
             gap: 14px;
             padding: 10px 20px 10px 12px;
             border-radius: var(--md-sys-shape-corner-extra-large);
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 86%, transparent);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--md-sys-color-outline-variant);
-            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
-            animation: hudSlideDown 0.65s var(--md-sys-motion-spring-default);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+            animation: hudEnter 0.65s var(--md-sys-motion-spring-default);
         }
 
-        @keyframes hudSlideDown {
+        @keyframes hudEnter {
             from { opacity: 0; transform: translateY(-24px) scale(0.92); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
@@ -223,22 +223,22 @@
             align-items: center;
             justify-content: center;
             border-radius: 18px;
-            animation: badgeMorph 8s infinite ease-in-out;
+            animation: morphShape 8s infinite ease-in-out;
         }
 
-        @keyframes badgeMorph {
+        @keyframes morphShape {
             0%, 100% { border-radius: 18px; transform: rotate(0deg); }
             33% { border-radius: 50%; transform: rotate(5deg); }
             66% { border-radius: 14px 28px 14px 28px; transform: rotate(-5deg); }
         }
 
-        .identity-text {
+        .identity-info {
             display: flex;
             flex-direction: column;
             gap: 2px;
         }
 
-        .identity-top-line {
+        .identity-row {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -250,7 +250,7 @@
             letter-spacing: -0.02em;
         }
 
-        .class-pill {
+        .class-badge {
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
             font-size: 0.72rem;
@@ -279,15 +279,15 @@
             text-decoration: underline;
         }
 
-        .top-right-controls {
+        .top-actions {
             pointer-events: auto;
             display: flex;
             align-items: center;
             gap: 10px;
-            animation: hudSlideDown 0.75s var(--md-sys-motion-spring-default);
+            animation: hudEnter 0.75s var(--md-sys-motion-spring-default);
         }
 
-        .segmented-switch {
+        .segmented-bar {
             display: flex;
             gap: 4px;
             padding: 4px;
@@ -299,7 +299,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
-        .seg-option {
+        .seg-btn {
             background: transparent;
             color: var(--md-sys-color-on-surface-variant);
             font-size: 0.82rem;
@@ -311,13 +311,13 @@
             gap: 7px;
         }
 
-        .seg-option.active {
+        .seg-btn.active {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             border-radius: var(--md-sys-shape-corner-medium);
         }
 
-        .circle-tool-btn {
+        .icon-circle-btn {
             width: 46px;
             height: 46px;
             border-radius: var(--md-sys-shape-corner-full);
@@ -332,16 +332,16 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
-        .circle-tool-btn.active {
-            background: var(--md-sys-color-tertiary);
-            color: var(--md-sys-color-on-tertiary);
+        .icon-circle-btn.active {
+            background: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
             border-radius: var(--md-sys-shape-corner-medium);
         }
 
         /* ==========================================================================
-           5. SPEEDOMETER & DRIFT TELEMETRY CAPSULE (TOP-LEFT BELOW IDENTITY)
+           5. SPEEDOMETER & WORLD TELEMETRY CHIPS
            ========================================================================== */
-        #telemetry-cluster {
+        #telemetry-bar {
             position: fixed;
             top: 90px;
             left: 18px;
@@ -351,8 +351,8 @@
             pointer-events: none;
         }
 
-        .telemetry-chip {
-            background: color-mix(in srgb, var(--md-sys-color-surface-container) 82%, transparent);
+        .tele-chip {
+            background: color-mix(in srgb, var(--md-sys-color-surface-container) 84%, transparent);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--md-sys-color-outline-variant);
@@ -367,14 +367,14 @@
             gap: 6px;
         }
 
-        .telemetry-chip span.accent {
-            color: var(--md-sys-color-secondary);
+        .tele-chip span.val {
+            color: var(--md-sys-color-tertiary);
         }
 
         /* ==========================================================================
-           6. MATERIAL 3 EXPRESSIVE SETTINGS SHEET
+           6. MATERIAL 3 EXPRESSIVE SETTINGS DRAWER
            ========================================================================== */
-        #settings-sheet {
+        #settings-drawer {
             position: fixed;
             top: 78px;
             right: 18px;
@@ -401,13 +401,13 @@
                 transform 0.42s var(--md-sys-motion-spring-fast);
         }
 
-        #settings-sheet.open {
+        #settings-drawer.open {
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0) scale(1);
         }
 
-        .sheet-label {
+        .drawer-title {
             font-size: 0.74rem;
             font-weight: 800;
             text-transform: uppercase;
@@ -423,7 +423,7 @@
             gap: 8px;
         }
 
-        .theme-card {
+        .theme-btn {
             background: var(--md-sys-color-surface-container);
             color: var(--md-sys-color-on-surface);
             border: 2px solid transparent;
@@ -437,19 +437,19 @@
             gap: 6px;
         }
 
-        .theme-card.active {
+        .theme-btn.active {
             border-color: var(--md-sys-color-primary);
             background: var(--md-sys-color-primary-container);
             color: var(--md-sys-color-on-primary-container);
         }
 
-        .theme-dot {
+        .theme-swatch {
             width: 22px;
             height: 22px;
             border-radius: 50%;
         }
 
-        .slider-row {
+        .slider-top {
             display: flex;
             justify-content: space-between;
             font-size: 0.84rem;
@@ -457,7 +457,7 @@
             margin-bottom: 6px;
         }
 
-        .slider-val {
+        .slider-readout {
             font-family: var(--font-mono);
             color: var(--md-sys-color-primary);
             font-weight: 700;
@@ -484,7 +484,7 @@
             box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high);
         }
 
-        .switch-line {
+        .switch-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -493,20 +493,20 @@
             font-weight: 600;
         }
 
-        .m3-toggle {
+        .m3-switch {
             position: relative;
             width: 50px;
             height: 30px;
             flex-shrink: 0;
         }
 
-        .m3-toggle input {
+        .m3-switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
 
-        .m3-toggle-track {
+        .m3-track {
             position: absolute;
             inset: 0;
             border-radius: var(--md-sys-shape-corner-full);
@@ -516,7 +516,7 @@
             transition: all 0.25s var(--md-sys-motion-spring-fast);
         }
 
-        .m3-toggle-track::before {
+        .m3-track::before {
             content: "";
             position: absolute;
             width: 14px;
@@ -528,12 +528,12 @@
             transition: all 0.3s var(--md-sys-motion-spring-fast);
         }
 
-        .m3-toggle input:checked + .m3-toggle-track {
+        .m3-switch input:checked + .m3-track {
             background: var(--md-sys-color-primary);
             border-color: var(--md-sys-color-primary);
         }
 
-        .m3-toggle input:checked + .m3-toggle-track::before {
+        .m3-switch input:checked + .m3-track::before {
             width: 22px;
             height: 22px;
             left: 22px;
@@ -542,7 +542,7 @@
         }
 
         /* ==========================================================================
-           7. PROXIMITY FAB, FLOATING DOCK & ARROW PAD
+           7. PROXIMITY FAB, FLOATING DOCK & ARROW KEYPAD
            ========================================================================== */
         #proximity-fab {
             position: fixed;
@@ -570,7 +570,7 @@
             transform: translateX(-50%) translateY(0) scale(1);
         }
 
-        .key-badge {
+        .key-chip {
             background: rgba(0, 0, 0, 0.16);
             padding: 2px 8px;
             border-radius: 6px;
@@ -594,15 +594,15 @@
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--md-sys-color-outline-variant);
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-            animation: dockSlideUp 0.8s var(--md-sys-motion-spring-default);
+            animation: dockEnter 0.8s var(--md-sys-motion-spring-default);
         }
 
-        @keyframes dockSlideUp {
+        @keyframes dockEnter {
             from { opacity: 0; transform: translate(-50%, 36px) scale(0.92); }
             to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
 
-        .dock-btn {
+        .dock-item {
             background: transparent;
             color: var(--md-sys-color-on-surface-variant);
             font-size: 0.82rem;
@@ -615,7 +615,7 @@
             white-space: nowrap;
         }
 
-        .dock-btn.active-zone {
+        .dock-item.near {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             border-radius: var(--md-sys-shape-corner-medium);
@@ -633,7 +633,7 @@
             gap: 4px;
             padding: 10px;
             border-radius: var(--md-sys-shape-corner-large);
-            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent);
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 82%, transparent);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--md-sys-color-outline-variant);
@@ -644,7 +644,7 @@
             gap: 4px;
         }
 
-        .pad-key {
+        .pad-btn {
             width: 34px;
             height: 34px;
             border-radius: 10px;
@@ -660,13 +660,13 @@
             cursor: pointer;
         }
 
-        .pad-key.held, .pad-key:active {
+        .pad-btn.active, .pad-btn:active {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             transform: scale(0.9);
         }
 
-        .pad-caption {
+        .pad-label {
             font-size: 0.66rem;
             font-weight: 800;
             letter-spacing: 0.04em;
@@ -675,9 +675,9 @@
         }
 
         /* ==========================================================================
-           8. STATION MODAL DIALOG
+           8. MODAL DIALOG FOR STATIONS
            ========================================================================== */
-        #modal-scrim {
+        #scrim {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.58);
@@ -689,12 +689,12 @@
             transition: opacity 0.25s ease;
         }
 
-        #modal-scrim.open {
+        #scrim.open {
             opacity: 1;
             pointer-events: auto;
         }
 
-        #station-dialog {
+        #station-modal {
             position: fixed;
             top: 50%;
             left: 50%;
@@ -716,13 +716,13 @@
                 transform 0.48s var(--md-sys-motion-spring-default);
         }
 
-        #station-dialog.open {
+        #station-modal.open {
             opacity: 1;
             pointer-events: auto;
             transform: translate(-50%, -50%) scale(1);
         }
 
-        .dialog-top {
+        .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -730,7 +730,7 @@
             margin-bottom: 16px;
         }
 
-        .dialog-pill {
+        .modal-pill {
             display: inline-block;
             background: var(--md-sys-color-primary-container);
             color: var(--md-sys-color-on-primary-container);
@@ -742,13 +742,13 @@
             margin-bottom: 8px;
         }
 
-        .dialog-heading {
+        .modal-title {
             font-size: 1.6rem;
             font-weight: 800;
             letter-spacing: -0.02em;
         }
 
-        .dialog-copy {
+        .modal-body {
             font-size: 0.94rem;
             line-height: 1.6;
             color: var(--md-sys-color-on-surface-variant);
@@ -757,7 +757,7 @@
             gap: 14px;
         }
 
-        .info-box {
+        .modal-card {
             background: var(--md-sys-color-surface-container);
             border: 1px solid var(--md-sys-color-outline-variant);
             border-radius: var(--md-sys-shape-corner-large);
@@ -767,20 +767,20 @@
             gap: 8px;
         }
 
-        .info-box-title {
+        .modal-card-heading {
             font-size: 0.82rem;
             font-weight: 800;
             text-transform: uppercase;
             color: var(--md-sys-color-primary);
         }
 
-        .chip-list {
+        .modal-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        .tech-tag {
+        .modal-chip {
             background: var(--md-sys-color-surface-container-highest);
             color: var(--md-sys-color-on-surface);
             border: 1px solid var(--md-sys-color-outline-variant);
@@ -791,7 +791,7 @@
             font-weight: 700;
         }
 
-        .dialog-footer {
+        .modal-actions {
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-end;
@@ -799,7 +799,7 @@
             margin-top: 22px;
         }
 
-        .action-filled {
+        .btn-filled {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             font-size: 0.88rem;
@@ -811,7 +811,7 @@
             align-items: center;
         }
 
-        .action-tonal {
+        .btn-tonal {
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
             font-size: 0.88rem;
@@ -834,7 +834,7 @@
                 bottom: 84px;
                 left: 14px;
             }
-            #telemetry-cluster {
+            #telemetry-bar {
                 display: none;
             }
             .identity-links {
@@ -843,19 +843,19 @@
         }
     </style>
 </head>
-<body data-m3-theme="default">
+<body data-m3-theme="frosty">
 
-    <!-- 3D WebGL Viewport -->
-    <div id="webgl-mount"></div>
+    <!-- 3D Viewport -->
+    <div id="canvas-stage"></div>
 
     <!-- Top HUD -->
     <header id="hud-top">
         <div class="identity-pill">
             <div class="morph-badge">JT</div>
-            <div class="identity-text">
-                <div class="identity-top-line">
+            <div class="identity-info">
+                <div class="identity-row">
                     <span class="identity-name">Jaap Thind</span>
-                    <span class="class-pill">Graduating 2030</span>
+                    <span class="class-badge">Class of 2030</span>
                 </div>
                 <div class="identity-links">
                     <a href="https://github.com/jaapthind" target="_blank" rel="noopener">github.com/jaapthind</a>
@@ -865,146 +865,146 @@
             </div>
         </div>
 
-        <div class="top-right-controls">
-            <div class="segmented-switch" role="group" aria-label="Control Mode">
-                <button type="button" class="m3-btn seg-option active" id="btn-mode-car" data-mode="car">
-                    <span>Sport Rover</span>
+        <div class="top-actions">
+            <div class="segmented-bar" role="group" aria-label="Control Mode">
+                <button type="button" class="m3-btn seg-btn active" id="mode-car" data-mode="car">
+                    <span>Frosty Car</span>
                 </button>
-                <button type="button" class="m3-btn seg-option" id="btn-mode-avatar" data-mode="avatar">
-                    <span>Walker</span>
+                <button type="button" class="m3-btn seg-btn" id="mode-avatar" data-mode="avatar">
+                    <span>Avatar</span>
                 </button>
             </div>
 
-            <button type="button" class="m3-btn circle-tool-btn" id="btn-reset-pos" title="Reset to Town Square">
+            <button type="button" class="m3-btn icon-circle-btn" id="btn-reset" title="Reset Position">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </button>
 
-            <button type="button" class="m3-btn circle-tool-btn" id="btn-settings" title="Material 3 Settings">
+            <button type="button" class="m3-btn icon-circle-btn" id="btn-settings" title="Settings">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
         </div>
     </header>
 
-    <!-- Car & Physics Telemetry -->
-    <div id="telemetry-cluster">
-        <div class="telemetry-chip">SPEED <span class="accent" id="hud-kmh">0</span> KM/H</div>
-        <div class="telemetry-chip">STATE <span class="accent" id="hud-drive-state">CRUISE</span></div>
-        <div class="telemetry-chip">CITIZENS <span class="accent" id="hud-npc-count">14</span></div>
+    <!-- Telemetry Chips -->
+    <div id="telemetry-bar">
+        <div class="tele-chip">SPEED <span class="val" id="hud-speed">0</span> KM/H</div>
+        <div class="tele-chip">PHYSICS <span class="val" id="hud-physics">DRIFT</span></div>
+        <div class="tele-chip">TOWNSMEN <span class="val" id="hud-townsmen">18</span></div>
     </div>
 
-    <!-- Material 3 Expressive Settings Drawer -->
-    <aside id="settings-sheet">
+    <!-- Settings Drawer -->
+    <aside id="settings-drawer">
         <div>
-            <span class="sheet-label">Material 3 Color Scheme</span>
+            <span class="drawer-title">Material 3 Expressive Palette</span>
             <div class="theme-grid">
-                <button type="button" class="m3-btn theme-card active" data-theme="default">
-                    <span class="theme-dot" style="background: linear-gradient(135deg, #4CE0B3, #FFD166);"></span>
-                    <span>Mint Gold</span>
-                </button>
-                <button type="button" class="m3-btn theme-card" data-theme="frosty">
-                    <span class="theme-dot" style="background: linear-gradient(135deg, #38BDF8, #FB7185);"></span>
+                <button type="button" class="m3-btn theme-btn active" data-theme="frosty">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #38BDF8, #FF6B8B);"></span>
                     <span>Frosty</span>
                 </button>
-                <button type="button" class="m3-btn theme-card" data-theme="seahawks">
-                    <span class="theme-dot" style="background: linear-gradient(135deg, #8CE052, #38BDF8);"></span>
-                    <span>Action</span>
+                <button type="button" class="m3-btn theme-btn" data-theme="candy">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #FF70A6, #70D6FF);"></span>
+                    <span>Candy</span>
                 </button>
-                <button type="button" class="m3-btn theme-card" data-theme="sunset">
-                    <span class="theme-dot" style="background: linear-gradient(135deg, #FF8C42, #C084FC);"></span>
-                    <span>Sunset</span>
+                <button type="button" class="m3-btn theme-btn" data-theme="lime">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #8CE052, #38BDF8);"></span>
+                    <span>Lime</span>
+                </button>
+                <button type="button" class="m3-btn theme-btn" data-theme="grape">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #C084FC, #34D399);"></span>
+                    <span>Grape</span>
                 </button>
             </div>
         </div>
 
         <div>
-            <div class="slider-row">
-                <span>Engine Power / Speed</span>
-                <span class="slider-val" id="val-power">1.0x</span>
+            <div class="slider-top">
+                <span>Engine Power</span>
+                <span class="slider-readout" id="readout-power">1.0x</span>
             </div>
-            <input type="range" class="m3-slider" id="slider-power" min="0.6" max="2.0" step="0.1" value="1.0">
+            <input type="range" class="m3-slider" id="slider-power" min="0.6" max="2.2" step="0.1" value="1.0">
         </div>
 
         <div>
-            <div class="slider-row">
-                <span>Drift / Grip Balance</span>
-                <span class="slider-val" id="val-drift">0.88</span>
+            <div class="slider-top">
+                <span>Road Traction / Drift</span>
+                <span class="slider-readout" id="readout-traction">0.86</span>
             </div>
-            <input type="range" class="m3-slider" id="slider-drift" min="0.72" max="0.96" step="0.02" value="0.88">
+            <input type="range" class="m3-slider" id="slider-traction" min="0.70" max="0.96" step="0.02" value="0.86">
         </div>
 
         <div>
-            <div class="slider-row">
-                <span>Camera Follow Distance</span>
-                <span class="slider-val" id="val-cam">19m</span>
+            <div class="slider-top">
+                <span>Camera Zoom</span>
+                <span class="slider-readout" id="readout-zoom">20m</span>
             </div>
-            <input type="range" class="m3-slider" id="slider-cam" min="11" max="34" step="1" value="19">
+            <input type="range" class="m3-slider" id="slider-zoom" min="12" max="36" step="1" value="20">
         </div>
 
         <div>
-            <span class="sheet-label">Atmosphere & FX</span>
-            <div class="switch-line">
-                <span>Vibrant Daylight Sky</span>
-                <label class="m3-toggle">
-                    <input type="checkbox" id="opt-daylight" checked>
-                    <span class="m3-toggle-track"></span>
+            <span class="drawer-title">World & Effects</span>
+            <div class="switch-row">
+                <span>Frosty Sky & Sun</span>
+                <label class="m3-switch">
+                    <input type="checkbox" id="sw-sky" checked>
+                    <span class="m3-track"></span>
                 </label>
             </div>
-            <div class="switch-line">
-                <span>Tire Skid & Drift Trails</span>
-                <label class="m3-toggle">
-                    <input type="checkbox" id="opt-skids" checked>
-                    <span class="m3-toggle-track"></span>
+            <div class="switch-row">
+                <span>Tire Drift Trails</span>
+                <label class="m3-switch">
+                    <input type="checkbox" id="sw-trails" checked>
+                    <span class="m3-track"></span>
                 </label>
             </div>
-            <div class="switch-line">
-                <span>Engine & UI Sound FX</span>
-                <label class="m3-toggle">
-                    <input type="checkbox" id="opt-sound" checked>
-                    <span class="m3-toggle-track"></span>
+            <div class="switch-row">
+                <span>Sound Effects</span>
+                <label class="m3-switch">
+                    <input type="checkbox" id="sw-sound" checked>
+                    <span class="m3-track"></span>
                 </label>
             </div>
         </div>
     </aside>
 
-    <!-- Proximity FAB -->
+    <!-- Proximity Action FAB -->
     <button type="button" id="proximity-fab" class="m3-btn">
-        <span id="fab-label">Visit Station</span>
-        <span class="key-badge">ENTER</span>
+        <span id="fab-text">Open Station</span>
+        <span class="key-chip">ENTER</span>
     </button>
 
-    <!-- Arrow Keys Pad -->
+    <!-- Arrow Pad -->
     <div id="arrow-pad">
         <div class="pad-row">
-            <button type="button" class="pad-key" id="pad-up">▲</button>
+            <button type="button" class="pad-btn" id="pad-up">▲</button>
         </div>
         <div class="pad-row">
-            <button type="button" class="pad-key" id="pad-left">◀</button>
-            <button type="button" class="pad-key" id="pad-down">▼</button>
-            <button type="button" class="pad-key" id="pad-right">▶</button>
+            <button type="button" class="pad-btn" id="pad-left">◀</button>
+            <button type="button" class="pad-btn" id="pad-down">▼</button>
+            <button type="button" class="pad-btn" id="pad-right">▶</button>
         </div>
-        <span class="pad-caption">ARROWS / WASD</span>
+        <span class="pad-label">ARROWS / WASD</span>
     </div>
 
-    <!-- Floating Station Dock -->
-    <nav id="floating-dock" aria-label="Town Landmarks">
-        <button type="button" class="m3-btn dock-btn" data-id="profile">Jaap Thind (2030)</button>
-        <button type="button" class="m3-btn dock-btn" data-id="nfl">NFL Scores App</button>
-        <button type="button" class="m3-btn dock-btn" data-id="github">GitHub</button>
-        <button type="button" class="m3-btn dock-btn" data-id="resume">Resume & Work</button>
+    <!-- Bottom Floating Dock -->
+    <nav id="floating-dock" aria-label="Stations">
+        <button type="button" class="m3-btn dock-item" data-id="about">Jaap Thind (2030)</button>
+        <button type="button" class="m3-btn dock-item" data-id="nfl">NFL Scores App</button>
+        <button type="button" class="m3-btn dock-item" data-id="github">GitHub</button>
+        <button type="button" class="m3-btn dock-item" data-id="resume">Resume</button>
     </nav>
 
-    <!-- Dialog Scrim & Card -->
-    <div id="modal-scrim"></div>
-    <section id="station-dialog" role="dialog" aria-modal="true">
-        <div class="dialog-top">
+    <!-- Station Modal -->
+    <div id="scrim"></div>
+    <section id="station-modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
             <div>
-                <span class="dialog-pill" id="dlg-pill">LANDMARK</span>
-                <h2 class="dialog-heading" id="dlg-title">Title</h2>
+                <span class="modal-pill" id="modal-pill">STATION</span>
+                <h2 class="modal-title" id="modal-title">Title</h2>
             </div>
-            <button type="button" class="m3-btn circle-tool-btn" id="dlg-close" aria-label="Close">✕</button>
+            <button type="button" class="m3-btn icon-circle-btn" id="modal-close" aria-label="Close">✕</button>
         </div>
-        <div class="dialog-copy" id="dlg-body"></div>
-        <div class="dialog-footer" id="dlg-footer"></div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions" id="modal-actions"></div>
     </section>
 
     <script>
@@ -1012,178 +1012,171 @@
             'use strict';
 
             /* ======================================================================
-               1. LANDMARK STATIONS DATA
+               1. STATIONS DATA
                ====================================================================== */
-            const LANDMARKS = [
+            const STATIONS = [
                 {
-                    id: 'profile',
-                    pill: 'TOWN SQUARE PAVILION',
+                    id: 'about',
+                    pill: 'FROSTY PLAZA',
                     title: 'Jaap Thind — Class of 2030',
-                    x: -24,
-                    z: -24,
-                    roofColor: 0xFF6B8B,
-                    accentColor: 0xFFD166,
-                    bodyHtml: `
-                        <p>Hi! I'm <strong>Jaap Thind</strong>, graduating in the <strong>Class of 2030</strong>. Drive or walk around this colorful 3D town to check out my projects and links.</p>
-                        <div class="info-box">
-                            <span class="info-box-title">Quick Links</span>
-                            <div class="chip-list">
-                                <span class="tech-tag">Jaap Thind</span>
-                                <span class="tech-tag">Class of 2030</span>
-                                <span class="tech-tag">github.com/jaapthind</span>
+                    x: -26,
+                    z: -26,
+                    roof: 0xFF6B8B,
+                    gem: 0x38BDF8,
+                    body: `
+                        <p>Hey! I'm <strong>Jaap Thind</strong>, graduating in the <strong>Class of 2030</strong>. Drive or walk around this colorful Frosty Road 3D town to explore my projects and links.</p>
+                        <div class="modal-card">
+                            <span class="modal-card-heading">Profile</span>
+                            <div class="modal-chips">
+                                <span class="modal-chip">Jaap Thind</span>
+                                <span class="modal-chip">Class of 2030</span>
+                                <span class="modal-chip">github.com/jaapthind</span>
                             </div>
                         </div>
                     `,
                     links: [
-                        { label: 'GitHub (@jaapthind)', href: 'https://github.com/jaapthind', primary: true },
-                        { label: 'NFL Scores Site', href: 'https://nfl-scores-jaap.base44.app/', primary: false }
+                        { label: 'GitHub (@jaapthind)', url: 'https://github.com/jaapthind', primary: true },
+                        { label: 'NFL Scores Site', url: 'https://nfl-scores-jaap.base44.app/', primary: false }
                     ]
                 },
                 {
                     id: 'nfl',
-                    pill: 'STADIUM ARCADE',
-                    title: 'Live NFL Scores Web App',
-                    x: 24,
-                    z: -24,
-                    roofColor: 0x38BDF8,
-                    accentColor: 0x8CE052,
-                    bodyHtml: `
-                        <p>Check out my live NFL scoreboard web app hosted at <strong>nfl-scores-jaap.base44.app</strong>.</p>
-                        <div class="info-box">
-                            <span class="info-box-title">Project Highlights</span>
-                            <p>Interactive scoreboard dashboard built for fast game score tracking and clean visual presentation.</p>
-                            <div class="chip-list">
-                                <span class="tech-tag">nfl-scores-jaap.base44.app</span>
-                                <span class="tech-tag">NFL Scoreboard</span>
+                    pill: 'ARENA STATION',
+                    title: 'Live NFL Scores App',
+                    x: 26,
+                    z: -26,
+                    roof: 0x38BDF8,
+                    gem: 0xFACC15,
+                    body: `
+                        <p>Check out my NFL scoreboard site at <strong>nfl-scores-jaap.base44.app</strong>.</p>
+                        <div class="modal-card">
+                            <span class="modal-card-heading">Web Project</span>
+                            <p>Live game scores and interactive scoreboard layout hosted on Base44.</p>
+                            <div class="modal-chips">
+                                <span class="modal-chip">nfl-scores-jaap.base44.app</span>
                             </div>
                         </div>
                     `,
                     links: [
-                        { label: 'Open NFL Scores App', href: 'https://nfl-scores-jaap.base44.app/', primary: true }
+                        { label: 'Visit nfl-scores-jaap.base44.app', url: 'https://nfl-scores-jaap.base44.app/', primary: true }
                     ]
                 },
                 {
                     id: 'github',
-                    pill: 'CODE WORKSHOP',
+                    pill: 'DEV STUDIO',
                     title: 'GitHub — github.com/jaapthind',
-                    x: 24,
-                    z: 24,
-                    roofColor: 0xC084FC,
-                    accentColor: 0x4CE0B3,
-                    bodyHtml: `
-                        <p>Browse my repositories, code experiments, and web builds on GitHub.</p>
-                        <div class="info-box">
-                            <span class="info-box-title">Developer Profile</span>
-                            <p>All public coding projects and updates live at <strong>https://github.com/jaapthind</strong>.</p>
-                            <div class="chip-list">
-                                <span class="tech-tag">https://github.com/jaapthind</span>
-                                <span class="tech-tag">2030 Builder</span>
+                    x: 26,
+                    z: 26,
+                    roof: 0xC084FC,
+                    gem: 0x34D399,
+                    body: `
+                        <p>Explore my repositories, code experiments, and projects on GitHub.</p>
+                        <div class="modal-card">
+                            <span class="modal-card-heading">Code Hub</span>
+                            <p>Public repos and builds under <strong>https://github.com/jaapthind</strong>.</p>
+                            <div class="modal-chips">
+                                <span class="modal-chip">https://github.com/jaapthind</span>
                             </div>
                         </div>
                     `,
                     links: [
-                        { label: 'Visit github.com/jaapthind', href: 'https://github.com/jaapthind', primary: true }
+                        { label: 'Open github.com/jaapthind', url: 'https://github.com/jaapthind', primary: true }
                     ]
                 },
                 {
                     id: 'resume',
-                    pill: 'RESUME & MILESTONES',
-                    title: 'Resume & Class of 2030',
-                    x: -24,
-                    z: 24,
-                    roofColor: 0xFACC15,
-                    accentColor: 0xFF8C42,
-                    bodyHtml: `
+                    pill: 'RESUME & GOALS',
+                    title: 'Resume — Graduating 2030',
+                    x: -26,
+                    z: 26,
+                    roof: 0xFACC15,
+                    gem: 0xFF6B8B,
+                    body: `
                         <p><strong>Jaap Thind</strong> • Graduating <strong>2030</strong>.</p>
-                        <div class="info-box">
-                            <span class="info-box-title">Resume Summary</span>
-                            <p>Building interactive web apps, playful 3D experiences, and sports dashboards while working toward graduation in 2030.</p>
-                            <div class="chip-list">
-                                <span class="tech-tag">Graduating 2030</span>
-                                <span class="tech-tag">Web & 3D</span>
-                                <span class="tech-tag">Jaap Thind</span>
+                        <div class="modal-card">
+                            <span class="modal-card-heading">Summary</span>
+                            <p>Building interactive 3D worlds, web apps, and sports score dashboards heading toward graduation in 2030.</p>
+                            <div class="modal-chips">
+                                <span class="modal-chip">Graduating 2030</span>
+                                <span class="modal-chip">Web & 3D</span>
                             </div>
                         </div>
                     `,
                     links: [
-                        { label: 'GitHub Profile', href: 'https://github.com/jaapthind', primary: true },
-                        { label: 'Live NFL App', href: 'https://nfl-scores-jaap.base44.app/', primary: false }
+                        { label: 'GitHub', url: 'https://github.com/jaapthind', primary: true },
+                        { label: 'NFL Website', url: 'https://nfl-scores-jaap.base44.app/', primary: false }
                     ]
                 }
             ];
 
             /* ======================================================================
-               2. STATE & AUDIO ENGINE
+               2. STATE & AUDIO
                ====================================================================== */
-            const appState = {
-                mode: 'car', // 'car' | 'avatar'
+            const cfg = {
+                mode: 'car',
                 power: 1.0,
-                driftGrip: 0.88,
-                camDist: 19,
-                daylight: true,
-                skids: true,
+                traction: 0.86,
+                camZoom: 20,
+                skyDay: true,
+                trails: true,
                 sound: true,
-                dialogOpenId: null,
-                nearLandmark: null,
+                openStationId: null,
+                nearStation: null,
                 keys: {
                     ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false,
-                    KeyW: false, KeyS: false, KeyA: false, KeyD: false,
-                    Space: false
+                    KeyW: false, KeyS: false, KeyA: false, KeyD: false, Space: false
                 }
             };
 
-            let audioCtx = null;
-            function playTone(freq = 500, type = 'triangle', dur = 0.08, vol = 0.06) {
-                if (!appState.sound) return;
+            let actx = null;
+            function beep(f = 520, t = 'triangle', d = 0.08, v = 0.06) {
+                if (!cfg.sound) return;
                 try {
-                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    if (audioCtx.state === 'suspended') audioCtx.resume();
-                    const now = audioCtx.currentTime;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = type;
-                    osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + dur);
-                    gain.gain.setValueAtTime(vol, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
+                    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (actx.state === 'suspended') actx.resume();
+                    const now = actx.currentTime;
+                    const osc = actx.createOscillator();
+                    const g = actx.createGain();
+                    osc.type = t;
+                    osc.frequency.setValueAtTime(f, now);
+                    osc.frequency.exponentialRampToValueAtTime(f * 1.25, now + d);
+                    g.gain.setValueAtTime(v, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + d);
+                    osc.connect(g);
+                    g.connect(actx.destination);
                     osc.start(now);
-                    osc.stop(now + dur);
+                    osc.stop(now + d);
                 } catch (e) {}
             }
 
-            // M3 Ripple listener
             document.addEventListener('pointerdown', (e) => {
-                const btn = e.target.closest('.m3-btn');
-                if (!btn) return;
-                const r = btn.getBoundingClientRect();
-                const span = document.createElement('span');
-                const size = Math.max(r.width, r.height);
-                span.className = 'm3-ripple-wave';
-                span.style.width = span.style.height = `${size}px`;
-                span.style.left = `${e.clientX - r.left - size / 2}px`;
-                span.style.top = `${e.clientY - r.top - size / 2}px`;
-                btn.appendChild(span);
-                setTimeout(() => span.remove(), 600);
+                const b = e.target.closest('.m3-btn');
+                if (!b) return;
+                const rect = b.getBoundingClientRect();
+                const rip = document.createElement('span');
+                const sz = Math.max(rect.width, rect.height);
+                rip.className = 'm3-ripple';
+                rip.style.width = rip.style.height = `${sz}px`;
+                rip.style.left = `${e.clientX - rect.left - sz / 2}px`;
+                rip.style.top = `${e.clientY - rect.top - sz / 2}px`;
+                b.appendChild(rip);
+                setTimeout(() => rip.remove(), 600);
             });
 
             /* ======================================================================
-               3. THREE.JS SCENE, VIBRANT SKY & LIGHTING
+               3. THREE.JS SCENE & FROSTY DAYLIGHT / NIGHT LIGHTING
                ====================================================================== */
-            const mount = document.getElementById('webgl-mount');
+            const stage = document.getElementById('canvas-stage');
             const scene = new THREE.Scene();
 
-            // Frosty / Colorful Daytime Sky Palette
-            const SKY_DAY_TOP = new THREE.Color(0x56CCF2);
-            const SKY_DAY_HORIZON = new THREE.Color(0xE0F7FA);
-            const SKY_NIGHT = new THREE.Color(0x0D1520);
+            const FROSTY_SKY = new THREE.Color(0xB8F2FF);
+            const NIGHT_SKY = new THREE.Color(0x0B1522);
 
-            scene.background = SKY_DAY_HORIZON.clone();
-            scene.fog = new THREE.FogExp2(0xCBEFF8, 0.0065);
+            scene.background = FROSTY_SKY.clone();
+            scene.fog = new THREE.FogExp2(0xC8F5FF, 0.0055);
 
-            const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.2, 280);
-            camera.position.set(0, 14, 19);
+            const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.2, 300);
+            camera.position.set(0, 15, 20);
 
             const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
             renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1191,277 +1184,267 @@
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.12;
-            mount.appendChild(renderer.domElement);
+            renderer.toneMappingExposure = 1.14;
+            stage.appendChild(renderer.domElement);
 
-            const hemiLight = new THREE.HemisphereLight(0xB3F5FF, 0x4E8D63, 1.15);
-            scene.add(hemiLight);
+            const hemi = new THREE.HemisphereLight(0xDDFBFF, 0x4ECDC4, 1.2);
+            scene.add(hemi);
 
-            const sunLight = new THREE.DirectionalLight(0xFFF6D6, 1.55);
-            sunLight.position.set(35, 52, 28);
-            sunLight.castShadow = true;
-            sunLight.shadow.mapSize.width = 2048;
-            sunLight.shadow.mapSize.height = 2048;
-            sunLight.shadow.camera.near = 10;
-            sunLight.shadow.camera.far = 150;
-            const bound = 62;
-            sunLight.shadow.camera.left = -bound;
-            sunLight.shadow.camera.right = bound;
-            sunLight.shadow.camera.top = bound;
-            sunLight.shadow.camera.bottom = -bound;
-            sunLight.shadow.bias = -0.0005;
-            scene.add(sunLight);
+            const sun = new THREE.DirectionalLight(0xFFF9E6, 1.55);
+            sun.position.set(38, 56, 30);
+            sun.castShadow = true;
+            sun.shadow.mapSize.width = 2048;
+            sun.shadow.mapSize.height = 2048;
+            sun.shadow.camera.near = 10;
+            sun.shadow.camera.far = 160;
+            const sBound = 66;
+            sun.shadow.camera.left = -sBound;
+            sun.shadow.camera.right = sBound;
+            sun.shadow.camera.top = sBound;
+            sun.shadow.camera.bottom = -sBound;
+            sun.shadow.bias = -0.0005;
+            scene.add(sun);
 
             /* ======================================================================
-               4. COLORFUL MINIATURE WORLD: TERRAIN, ROADS, HOUSES, TREES, PEOPLE
+               4. FROSTY ROAD COLORFUL TOWN: BLOCKS, ROADS, HOUSES, TREES, PEOPLE
                ====================================================================== */
             const world = new THREE.Group();
             scene.add(world);
 
-            // Lush Colorful Meadow Terrain (Square/Continental World, NOT a plain circle!)
-            const terrainGeo = new THREE.BoxGeometry(130, 4, 130);
-            const terrainMat = new THREE.MeshStandardMaterial({
-                color: 0x6EE79A,
-                roughness: 0.85,
-                metalness: 0.02
-            });
-            const terrain = new THREE.Mesh(terrainGeo, terrainMat);
-            terrain.position.y = -2.0;
-            terrain.receiveShadow = true;
-            world.add(terrain);
-
-            // Colorful Frosty / Pastel Rolling Hills Around Perimeter
-            const hillPalette = [0x5CE19D, 0x7CF2A8, 0x4ECDC4, 0x99F3BD];
-            for (let i = 0; i < 24; i++) {
-                const angle = (i / 24) * Math.PI * 2;
-                const radius = 54 + (i % 3) * 4.5;
-                const hx = Math.cos(angle) * radius;
-                const hz = Math.sin(angle) * radius;
-                const hScale = 3.2 + (i % 4) * 1.4;
-                const hill = new THREE.Mesh(
-                    new THREE.ConeGeometry(hScale * 1.45, hScale * 1.6, 7),
-                    new THREE.MeshStandardMaterial({
-                        color: hillPalette[i % hillPalette.length],
-                        roughness: 0.75
-                    })
-                );
-                hill.position.set(hx, hScale * 0.75, hz);
-                hill.castShadow = true;
-                hill.receiveShadow = true;
-                world.add(hill);
-            }
-
-            // Asphalt Road Network (Main Cross Boulevards + Outer Ring Loop)
-            const roadMat = new THREE.MeshStandardMaterial({
-                color: 0x2B3642,
-                roughness: 0.65,
-                metalness: 0.1
-            });
-            const sidewalkMat = new THREE.MeshStandardMaterial({
-                color: 0xE2E8F0,
-                roughness: 0.7
-            });
-            const stripeMat = new THREE.MeshBasicMaterial({ color: 0xFFD166 });
-
-            // East-West & North-South Roads
-            const roadEW = new THREE.Mesh(new THREE.BoxGeometry(104, 0.08, 7.5), roadMat);
-            roadEW.position.set(0, 0.04, 0);
-            roadEW.receiveShadow = true;
-            world.add(roadEW);
-
-            const roadNS = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.08, 104), roadMat);
-            roadNS.position.set(0, 0.04, 0);
-            roadNS.receiveShadow = true;
-            world.add(roadNS);
-
-            // Sidewalks along roads
-            const swEW1 = new THREE.Mesh(new THREE.BoxGeometry(104, 0.14, 1.4), sidewalkMat);
-            swEW1.position.set(0, 0.07, 4.4);
-            swEW1.receiveShadow = true;
-            const swEW2 = swEW1.clone();
-            swEW2.position.z = -4.4;
-            world.add(swEW1, swEW2);
-
-            const swNS1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 104), sidewalkMat);
-            swNS1.position.set(4.4, 0.07, 0);
-            swNS1.receiveShadow = true;
-            const swNS2 = swNS1.clone();
-            swNS2.position.x = -4.4;
-            world.add(swNS1, swNS2);
-
-            // Dashed Yellow Center Stripes
-            for (let p = -44; p <= 44; p += 6) {
-                if (Math.abs(p) < 5) continue;
-                const d1 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.09, 0.25), stripeMat);
-                d1.position.set(p, 0.05, 0);
-                const d2 = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.09, 2.4), stripeMat);
-                d2.position.set(0, 0.05, p);
-                world.add(d1, d2);
-            }
-
-            // Central Town Square Roundabout Fountain
-            const fountainBase = new THREE.Mesh(
-                new THREE.CylinderGeometry(3.2, 3.6, 0.5, 24),
-                new THREE.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.4 })
+            // Base Colorful Frosty Ground
+            const ground = new THREE.Mesh(
+                new THREE.BoxGeometry(140, 4, 140),
+                new THREE.MeshStandardMaterial({ color: 0x7CF2C8, roughness: 0.78 })
             );
-            fountainBase.position.y = 0.25;
-            fountainBase.castShadow = true;
-            fountainBase.receiveShadow = true;
-            world.add(fountainBase);
+            ground.position.y = -2.0;
+            ground.receiveShadow = true;
+            world.add(ground);
 
-            const waterDisc = new THREE.Mesh(
-                new THREE.CylinderGeometry(2.7, 2.7, 0.55, 24),
+            // Colorful Frosty Hills & Candy Peaks Around Border
+            const hillColors = [0x67E8F9, 0xA7F3D0, 0xFDE68A, 0xFBCFE8, 0xC4B5FD];
+            for (let i = 0; i < 28; i++) {
+                const ang = (i / 28) * Math.PI * 2;
+                const rad = 58 + (i % 3) * 4.5;
+                const h = 4.5 + (i % 4) * 1.8;
+                const peak = new THREE.Mesh(
+                    new THREE.ConeGeometry(h * 1.35, h * 1.6, 6),
+                    new THREE.MeshStandardMaterial({ color: hillColors[i % hillColors.length], roughness: 0.65 })
+                );
+                peak.position.set(Math.cos(ang) * rad, h * 0.7, Math.sin(ang) * rad);
+                peak.castShadow = true;
+                peak.receiveShadow = true;
+                world.add(peak);
+            }
+
+            // Road Network: Main Cross Avenues + Outer Loop Road
+            const roadMat = new THREE.MeshStandardMaterial({ color: 0x263445, roughness: 0.6 });
+            const curbMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+            const lineMat = new THREE.MeshBasicMaterial({ color: 0xFACC15 });
+
+            const mainNS = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.08, 112), roadMat);
+            mainNS.position.y = 0.04;
+            mainNS.receiveShadow = true;
+            const mainEW = new THREE.Mesh(new THREE.BoxGeometry(112, 0.08, 8.2), roadMat);
+            mainEW.position.y = 0.04;
+            mainEW.receiveShadow = true;
+            world.add(mainNS, mainEW);
+
+            // Outer Square Loop Road at +/- 38
+            const loopN = new THREE.Mesh(new THREE.BoxGeometry(84, 0.08, 7.2), roadMat);
+            loopN.position.set(0, 0.04, -38);
+            loopN.receiveShadow = true;
+            const loopS = loopN.clone();
+            loopS.position.z = 38;
+            const loopW = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.08, 84), roadMat);
+            loopW.position.set(-38, 0.04, 0);
+            loopW.receiveShadow = true;
+            const loopE = loopW.clone();
+            loopE.position.x = 38;
+            world.add(loopN, loopS, loopW, loopE);
+
+            // Sidewalks along main avenues
+            const sw1 = new THREE.Mesh(new THREE.BoxGeometry(112, 0.14, 1.4), curbMat);
+            sw1.position.set(0, 0.07, 4.7);
+            sw1.receiveShadow = true;
+            const sw2 = sw1.clone();
+            sw2.position.z = -4.7;
+            const sw3 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 112), curbMat);
+            sw3.position.set(4.7, 0.07, 0);
+            sw3.receiveShadow = true;
+            const sw4 = sw3.clone();
+            sw4.position.x = -4.7;
+            world.add(sw1, sw2, sw3, sw4);
+
+            // Center Dashed Stripes
+            for (let z = -50; z <= 50; z += 6) {
+                if (Math.abs(z) < 5) continue;
+                const seg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, 2.5), lineMat);
+                seg.position.set(0, 0.05, z);
+                world.add(seg);
+            }
+            for (let x = -50; x <= 50; x += 6) {
+                if (Math.abs(x) < 5) continue;
+                const seg = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.09, 0.26), lineMat);
+                seg.position.set(x, 0.05, 0);
+                world.add(seg);
+            }
+
+            // Center Plaza Star & Fountain
+            const plazaStar = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.8, 4.2, 0.45, 6),
+                new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.35 })
+            );
+            plazaStar.position.y = 0.22;
+            plazaStar.castShadow = true;
+            plazaStar.receiveShadow = true;
+            world.add(plazaStar);
+
+            const fountainWater = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.2, 3.2, 0.5, 6),
                 new THREE.MeshStandardMaterial({
                     color: 0x38BDF8,
-                    emissive: 0x0284C7,
-                    emissiveIntensity: 0.25,
-                    roughness: 0.15,
-                    metalness: 0.2
+                    emissive: 0x0EA5E9,
+                    emissiveIntensity: 0.28,
+                    roughness: 0.15
                 })
             );
-            waterDisc.position.y = 0.28;
-            world.add(waterDisc);
+            fountainWater.position.y = 0.25;
+            world.add(fountainWater);
 
-            // Colorful Neighborhood Houses Builder
-            const HOUSE_WALL_COLORS = [0xFFF8EB, 0xFFE5EC, 0xE0F2FE, 0xFEF9C3, 0xF3E8FF, 0xDCFCE7];
-            const HOUSE_ROOF_COLORS = [0xFF6B8B, 0x38BDF8, 0xFF8C42, 0xA855F7, 0x10B981, 0xF59E0B];
-            const colliders = []; // { x, z, radius }
+            // Obstacles & Colorful Houses
+            const obstacles = [];
+            const WALL_COLORS = [0xFFF7ED, 0xFFE4E6, 0xE0F2FE, 0xFEF9C3, 0xF3E8FF, 0xDCFCE7];
+            const ROOF_COLORS = [0xFF6B8B, 0x38BDF8, 0xFB923C, 0xA855F7, 0x22C55E, 0xFACC15];
 
-            function buildColorfulHouse(x, z, rotY, wallHex, roofHex, scale = 1) {
-                const house = new THREE.Group();
+            function makeHouse(x, z, rotY, wallHex, roofHex, sc = 1) {
+                const g = new THREE.Group();
+                const w = 4.4 * sc;
+                const h = 3.0 * sc;
+                const d = 4.4 * sc;
 
-                const w = 4.2 * scale;
-                const h = 2.8 * scale;
-                const d = 4.2 * scale;
-
-                const wall = new THREE.Mesh(
+                const walls = new THREE.Mesh(
                     new THREE.BoxGeometry(w, h, d),
-                    new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.65 })
+                    new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.6 })
                 );
-                wall.position.y = h / 2 + 0.1;
-                wall.castShadow = true;
-                wall.receiveShadow = true;
-                house.add(wall);
+                walls.position.y = h / 2 + 0.1;
+                walls.castShadow = true;
+                walls.receiveShadow = true;
+                g.add(walls);
 
                 const roof = new THREE.Mesh(
-                    new THREE.ConeGeometry(w * 0.85, 2.1 * scale, 4),
-                    new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.5 })
+                    new THREE.ConeGeometry(w * 0.86, 2.2 * sc, 4),
+                    new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.45 })
                 );
-                roof.position.y = h + 1.05 * scale;
+                roof.position.y = h + 1.1 * sc;
                 roof.rotation.y = Math.PI / 4;
                 roof.castShadow = true;
-                house.add(roof);
+                g.add(roof);
 
-                // Door
                 const door = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.8 * scale, 1.45 * scale, 0.15 * scale),
-                    new THREE.MeshStandardMaterial({ color: 0x7C3AED, roughness: 0.4 })
+                    new THREE.BoxGeometry(0.85 * sc, 1.5 * sc, 0.16 * sc),
+                    new THREE.MeshStandardMaterial({ color: 0x6366F1, roughness: 0.4 })
                 );
-                door.position.set(0, 0.82 * scale, d / 2 + 0.05 * scale);
-                house.add(door);
+                door.position.set(0, 0.85 * sc, d / 2 + 0.05 * sc);
+                g.add(door);
 
-                // Glowing Windows
                 const winMat = new THREE.MeshStandardMaterial({
-                    color: 0xBAE6FD,
+                    color: 0x7DD3FC,
                     emissive: 0xFDE047,
-                    emissiveIntensity: 0.22,
+                    emissiveIntensity: 0.2,
                     roughness: 0.2
                 });
-                [-1.15 * scale, 1.15 * scale].forEach((wx) => {
-                    const win = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.85 * scale, 0.85 * scale, 0.15 * scale),
-                        winMat
-                    );
-                    win.position.set(wx, 1.55 * scale, d / 2 + 0.05 * scale);
-                    house.add(win);
+                [-1.2 * sc, 1.2 * sc].forEach((wx) => {
+                    const win = new THREE.Mesh(new THREE.BoxGeometry(0.9 * sc, 0.9 * sc, 0.16 * sc), winMat);
+                    win.position.set(wx, 1.65 * sc, d / 2 + 0.05 * sc);
+                    g.add(win);
                 });
 
-                house.position.set(x, 0, z);
-                house.rotation.y = rotY;
-                world.add(house);
-
-                colliders.push({ x, z, radius: w * 0.68 });
+                g.position.set(x, 0, z);
+                g.rotation.y = rotY;
+                world.add(g);
+                obstacles.push({ x, z, r: w * 0.68 });
             }
 
-            // Place Neighborhood Houses Across Quadrants (Keeping Roads & Landmarks Clear)
-            const houseSpecs = [
-                [-13, -10, 0.4], [-11, -20, 0], [-20, -11, Math.PI / 2],
-                [13, -10, -0.4], [11, -20, 0], [20, -11, -Math.PI / 2],
-                [13, 10, -2.6], [11, 20, Math.PI], [20, 11, -Math.PI / 2],
-                [-13, 10, 2.6], [-11, 20, Math.PI], [-20, 11, Math.PI / 2],
-                [-36, -12, Math.PI / 2], [36, -12, -Math.PI / 2],
-                [-36, 12, Math.PI / 2], [36, 12, -Math.PI / 2],
-                [-14, -36, 0], [14, -36, 0], [-14, 36, Math.PI], [14, 36, Math.PI]
+            const houseCoords = [
+                [-14, -10, 0.3], [-10, -20, 0], [-20, -10, Math.PI / 2],
+                [14, -10, -0.3], [10, -20, 0], [20, -10, -Math.PI / 2],
+                [14, 10, -2.7], [10, 20, Math.PI], [20, 10, -Math.PI / 2],
+                [-14, 10, 2.7], [-10, 20, Math.PI], [-20, 10, Math.PI / 2],
+                [-26, -12, Math.PI / 2], [26, -12, -Math.PI / 2],
+                [-26, 12, Math.PI / 2], [26, 12, -Math.PI / 2],
+                [-14, -26, 0], [14, -26, 0], [-14, 26, Math.PI], [14, 26, Math.PI],
+                [-46, -15, Math.PI / 2], [46, -15, -Math.PI / 2],
+                [-46, 15, Math.PI / 2], [46, 15, -Math.PI / 2]
             ];
 
-            houseSpecs.forEach(([hx, hz, rot], idx) => {
-                buildColorfulHouse(
-                    hx, hz, rot,
-                    HOUSE_WALL_COLORS[idx % HOUSE_WALL_COLORS.length],
-                    HOUSE_ROOF_COLORS[idx % HOUSE_ROOF_COLORS.length],
-                    0.9 + (idx % 3) * 0.12
+            houseCoords.forEach(([hx, hz, ry], idx) => {
+                makeHouse(
+                    hx, hz, ry,
+                    WALL_COLORS[idx % WALL_COLORS.length],
+                    ROOF_COLORS[idx % ROOF_COLORS.length],
+                    0.92 + (idx % 3) * 0.12
                 );
             });
 
-            // Colorful Trees & Berry/Blossom Canopies
-            const CANOPY_COLORS = [0x22C55E, 0x10B981, 0x34D399, 0xF472B6, 0xA3E635];
-            function buildTree(x, z, scale = 1, canopyHex = 0x22C55E) {
-                const t = new THREE.Group();
+            // Colorful Frosty / Blossom Trees
+            const TREE_COLORS = [0x10B981, 0x34D399, 0xFF70A6, 0x38BDF8, 0xA3E635];
+            function makeTree(x, z, sc, hex) {
+                const tg = new THREE.Group();
                 const trunk = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.24 * scale, 0.36 * scale, 1.6 * scale, 8),
+                    new THREE.CylinderGeometry(0.24 * sc, 0.36 * sc, 1.6 * sc, 8),
                     new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.9 })
                 );
-                trunk.position.y = 0.8 * scale;
+                trunk.position.y = 0.8 * sc;
                 trunk.castShadow = true;
-                t.add(trunk);
+                tg.add(trunk);
 
-                const crown1 = new THREE.Mesh(
-                    new THREE.DodecahedronGeometry(1.35 * scale, 1),
-                    new THREE.MeshStandardMaterial({ color: canopyHex, roughness: 0.65 })
+                const c1 = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(1.35 * sc, 1),
+                    new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6 })
                 );
-                crown1.position.y = 2.1 * scale;
-                crown1.castShadow = true;
-                t.add(crown1);
+                c1.position.y = 2.1 * sc;
+                c1.castShadow = true;
+                tg.add(c1);
 
-                const crown2 = new THREE.Mesh(
-                    new THREE.DodecahedronGeometry(0.95 * scale, 1),
-                    new THREE.MeshStandardMaterial({ color: canopyHex, roughness: 0.6 })
+                const c2 = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(0.95 * sc, 1),
+                    new THREE.MeshStandardMaterial({ color: hex, roughness: 0.55 })
                 );
-                crown2.position.set(0.45 * scale, 2.75 * scale, 0.25 * scale);
-                crown2.castShadow = true;
-                t.add(crown2);
+                c2.position.set(0.45 * sc, 2.75 * sc, 0.2 * sc);
+                c2.castShadow = true;
+                tg.add(c2);
 
-                t.position.set(x, 0, z);
-                world.add(t);
-                colliders.push({ x, z, radius: 0.9 * scale });
+                tg.position.set(x, 0, z);
+                world.add(tg);
+                obstacles.push({ x, z, r: 0.9 * sc });
             }
 
-            const treeSpots = [
+            const treeCoords = [
                 [-7, -7, 1.0], [7, -7, 1.1], [7, 7, 0.95], [-7, 7, 1.05],
-                [-30, -28, 1.2], [30, -28, 1.1], [30, 28, 1.25], [-30, 28, 1.15],
-                [-26, 0, 1.0], [26, 0, 1.0], [0, -26, 1.0], [0, 26, 1.0],
-                [-42, -24, 1.2], [42, -24, 1.1], [-42, 24, 1.15], [42, 24, 1.2],
-                [-22, -42, 1.05], [22, -42, 1.1], [-22, 42, 1.0], [22, 42, 1.15]
+                [-18, -18, 1.1], [18, -18, 1.0], [18, 18, 1.15], [-18, 18, 1.05],
+                [-32, -8, 1.0], [32, -8, 1.0], [-32, 8, 1.0], [32, 8, 1.0],
+                [-8, -32, 1.0], [8, -32, 1.0], [-8, 32, 1.0], [8, 32, 1.0],
+                [-46, -32, 1.2], [46, -32, 1.15], [-46, 32, 1.1], [46, 32, 1.2]
             ];
-            treeSpots.forEach(([tx, tz, sc], i) => {
-                buildTree(tx, tz, sc, CANOPY_COLORS[i % CANOPY_COLORS.length]);
+            treeCoords.forEach(([tx, tz, sc], i) => {
+                makeTree(tx, tz, sc, TREE_COLORS[i % TREE_COLORS.length]);
             });
 
-            // Build Landmark Pavilions with Crisp Canvas Signs
-            function makeSignTexture(title, pill, colorHex) {
+            // Station Pavilions (Hexagonal / Octagonal, NEVER a plain circle)
+            function buildSignTex(title, pill, accentHex) {
                 const c = document.createElement('canvas');
                 c.width = 512;
                 c.height = 192;
                 const ctx = c.getContext('2d');
-                ctx.fillStyle = '#121D26';
+                ctx.fillStyle = '#0F1B26';
                 ctx.beginPath();
                 ctx.roundRect(10, 10, 492, 172, 36);
                 ctx.fill();
                 ctx.lineWidth = 7;
-                ctx.strokeStyle = colorHex;
+                ctx.strokeStyle = accentHex;
                 ctx.stroke();
 
-                ctx.fillStyle = colorHex;
+                ctx.fillStyle = accentHex;
                 ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillText(pill, 256, 66);
@@ -1475,47 +1458,42 @@
                 return tex;
             }
 
-            const landmarkObjects = [];
-            LANDMARKS.forEach((lm) => {
-                const grp = new THREE.Group();
-                grp.position.set(lm.x, 0, lm.z);
+            const stationNodes = [];
+            STATIONS.forEach((st) => {
+                const sg = new THREE.Group();
+                sg.position.set(st.x, 0, st.z);
+                const hex = '#' + st.gem.toString(16).padStart(6, '0');
 
-                const hexStr = '#' + lm.accentColor.toString(16).padStart(6, '0');
-
-                // Octagonal / Star-like Platform (NOT a plain circle!)
-                const pad = new THREE.Mesh(
-                    new THREE.CylinderGeometry(3.4, 3.8, 0.35, 8),
+                const deck = new THREE.Mesh(
+                    new THREE.CylinderGeometry(3.4, 3.8, 0.36, 8),
                     new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.45, metalness: 0.25 })
                 );
-                pad.position.y = 0.175;
-                pad.castShadow = true;
-                pad.receiveShadow = true;
-                grp.add(pad);
+                deck.position.y = 0.18;
+                deck.castShadow = true;
+                deck.receiveShadow = true;
+                sg.add(deck);
 
-                // Colorful Pavilion Canopy
-                const canopy = new THREE.Mesh(
-                    new THREE.ConeGeometry(3.3, 1.8, 6),
-                    new THREE.MeshStandardMaterial({ color: lm.roofColor, roughness: 0.4 })
+                const roof = new THREE.Mesh(
+                    new THREE.ConeGeometry(3.4, 1.9, 6),
+                    new THREE.MeshStandardMaterial({ color: st.roof, roughness: 0.4 })
                 );
-                canopy.position.y = 3.5;
-                canopy.castShadow = true;
-                grp.add(canopy);
+                roof.position.y = 3.55;
+                roof.castShadow = true;
+                sg.add(roof);
 
-                // 4 Corner Pillars
-                const pillarMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.35 });
+                const colMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.35 });
                 [[-1.8, -1.8], [1.8, -1.8], [1.8, 1.8], [-1.8, 1.8]].forEach(([px, pz]) => {
-                    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 2.7, 10), pillarMat);
-                    pillar.position.set(px, 1.65, pz);
-                    pillar.castShadow = true;
-                    grp.add(pillar);
+                    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 2.7, 10), colMat);
+                    col.position.set(px, 1.65, pz);
+                    col.castShadow = true;
+                    sg.add(col);
                 });
 
-                // Spinning Gem Totem
                 const gem = new THREE.Mesh(
                     new THREE.OctahedronGeometry(0.95, 0),
                     new THREE.MeshStandardMaterial({
-                        color: lm.accentColor,
-                        emissive: lm.accentColor,
+                        color: st.gem,
+                        emissive: st.gem,
                         emissiveIntensity: 0.45,
                         metalness: 0.3,
                         roughness: 0.2
@@ -1523,50 +1501,46 @@
                 );
                 gem.position.y = 1.6;
                 gem.castShadow = true;
-                grp.add(gem);
+                sg.add(gem);
 
-                // Trigger Marker Ring on Ground
-                const ring = new THREE.Mesh(
-                    new THREE.RingGeometry(4.2, 4.8, 8),
+                const beacon = new THREE.Mesh(
+                    new THREE.RingGeometry(4.2, 4.85, 8),
                     new THREE.MeshBasicMaterial({
-                        color: lm.accentColor,
+                        color: st.gem,
                         side: THREE.DoubleSide,
                         transparent: true,
-                        opacity: 0.8
+                        opacity: 0.82
                     })
                 );
-                ring.rotation.x = -Math.PI / 2;
-                ring.position.y = 0.05;
-                grp.add(ring);
+                beacon.rotation.x = -Math.PI / 2;
+                beacon.position.y = 0.05;
+                sg.add(beacon);
 
-                // Billboard Sign
-                const signTex = makeSignTexture(lm.title, lm.pill, hexStr);
-                const signSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTex, transparent: true }));
-                signSprite.position.set(0, 5.4, 0);
-                signSprite.scale.set(6.4, 2.4, 1);
-                grp.add(signSprite);
+                const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: buildSignTex(st.title, st.pill, hex), transparent: true }));
+                sign.position.set(0, 5.5, 0);
+                sign.scale.set(6.5, 2.45, 1);
+                sg.add(sign);
 
-                world.add(grp);
-                landmarkObjects.push({ data: lm, grp, gem, ring });
-                colliders.push({ x: lm.x, z: lm.z, radius: 2.3 });
+                world.add(sg);
+                stationNodes.push({ st, sg, gem, beacon });
+                obstacles.push({ x: st.x, z: st.z, r: 2.3 });
             });
 
             /* ======================================================================
-               5. PEOPLE WALKING AROUND THE TOWN (ANIMATED NPC CITIZENS)
+               5. PEOPLE WALKING AROUND THE WORLD (18 ANIMATED CITIZENS)
                ====================================================================== */
-            const SHIRT_COLORS = [0xFF6B8B, 0x38BDF8, 0xFACC15, 0xA855F7, 0x34D399, 0xFB923C];
-            const npcs = [];
+            const SHIRTS = [0xFF6B8B, 0x38BDF8, 0xFACC15, 0xC084FC, 0x34D399, 0xFB923C];
+            const walkers = [];
 
-            function createCitizen(startX, startZ, radius, speed, shirtHex) {
-                const person = new THREE.Group();
-
-                const body = new THREE.Mesh(
+            function spawnWalker(cx, cz, rad, spd, shirtHex) {
+                const wg = new THREE.Group();
+                const torso = new THREE.Mesh(
                     new THREE.CylinderGeometry(0.26, 0.3, 0.82, 12),
                     new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.5 })
                 );
-                body.position.y = 0.82;
-                body.castShadow = true;
-                person.add(body);
+                torso.position.y = 0.82;
+                torso.castShadow = true;
+                wg.add(torso);
 
                 const head = new THREE.Mesh(
                     new THREE.SphereGeometry(0.26, 14, 14),
@@ -1574,7 +1548,7 @@
                 );
                 head.position.y = 1.5;
                 head.castShadow = true;
-                person.add(head);
+                wg.add(head);
 
                 const legG = new THREE.CylinderGeometry(0.1, 0.09, 0.52, 8);
                 const legM = new THREE.MeshStandardMaterial({ color: 0x1E293B });
@@ -1582,141 +1556,121 @@
                 lLeg.position.set(-0.14, 0.26, 0);
                 const rLeg = new THREE.Mesh(legG, legM);
                 rLeg.position.set(0.14, 0.26, 0);
-                person.add(lLeg, rLeg);
+                wg.add(lLeg, rLeg);
 
-                person.position.set(startX, 0, startZ);
-                world.add(person);
+                wg.position.set(cx + rad, 0, cz);
+                world.add(wg);
 
-                npcs.push({
-                    group: person,
-                    lLeg,
-                    rLeg,
-                    centerX: startX,
-                    centerZ: startZ,
-                    orbitRadius: radius,
-                    orbitSpeed: speed,
-                    angle: Math.random() * Math.PI * 2,
-                    stride: Math.random() * 10
+                walkers.push({
+                    wg, lLeg, rLeg, cx, cz, rad, spd,
+                    ang: Math.random() * Math.PI * 2,
+                    step: Math.random() * 10
                 });
             }
 
-            // Spawn 14 Walking Citizens Around Sidewalks & Parks
-            for (let i = 0; i < 14; i++) {
-                const ang = (i / 14) * Math.PI * 2;
-                const dist = 12 + (i % 3) * 8;
-                createCitizen(
-                    Math.cos(ang) * dist,
-                    Math.sin(ang) * dist,
-                    2.5 + (i % 3) * 1.4,
+            for (let i = 0; i < 18; i++) {
+                const a = (i / 18) * Math.PI * 2;
+                const d = 14 + (i % 3) * 10;
+                spawnWalker(
+                    Math.cos(a) * d,
+                    Math.sin(a) * d,
+                    2.6 + (i % 3) * 1.3,
                     0.55 + (i % 4) * 0.14,
-                    SHIRT_COLORS[i % SHIRT_COLORS.length]
+                    SHIRTS[i % SHIRTS.length]
                 );
             }
 
             /* ======================================================================
-               6. DETAILED PLAYABLE CAR WITH DRIFT PHYSICS + WALKING AVATAR
+               6. DETAILED FROSTY CAR + WALKING AVATAR + SKID TRAILS
                ====================================================================== */
-            const carRig = new THREE.Group();
+            const car = new THREE.Group();
 
-            // Lower Sport Chassis
-            const lowerBody = new THREE.Mesh(
-                new THREE.BoxGeometry(1.85, 0.55, 3.4),
-                new THREE.MeshStandardMaterial({ color: 0xFF477E, roughness: 0.22, metalness: 0.55 })
+            const carBody = new THREE.Mesh(
+                new THREE.BoxGeometry(1.9, 0.56, 3.5),
+                new THREE.MeshStandardMaterial({ color: 0xFF5D8F, roughness: 0.22, metalness: 0.55 })
             );
-            lowerBody.position.y = 0.58;
-            lowerBody.castShadow = true;
-            carRig.add(lowerBody);
+            carBody.position.y = 0.58;
+            carBody.castShadow = true;
+            car.add(carBody);
 
-            // Racing Stripe Along Hood & Roof
-            const racingStripe = new THREE.Mesh(
-                new THREE.BoxGeometry(0.42, 0.58, 3.44),
-                new THREE.MeshStandardMaterial({ color: 0xFFD166, roughness: 0.3, metalness: 0.2 })
+            const carStripe = new THREE.Mesh(
+                new THREE.BoxGeometry(0.45, 0.6, 3.54),
+                new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.25, metalness: 0.3 })
             );
-            racingStripe.position.y = 0.59;
-            carRig.add(racingStripe);
+            carStripe.position.y = 0.59;
+            car.add(carStripe);
 
-            // Sloped Cabin & Tinted Windshield
-            const topCabin = new THREE.Mesh(
-                new THREE.BoxGeometry(1.48, 0.54, 1.75),
+            const carCabin = new THREE.Mesh(
+                new THREE.BoxGeometry(1.5, 0.54, 1.8),
                 new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.12, metalness: 0.85 })
             );
-            topCabin.position.set(0, 1.08, -0.15);
-            topCabin.castShadow = true;
-            carRig.add(topCabin);
+            carCabin.position.set(0, 1.08, -0.15);
+            carCabin.castShadow = true;
+            car.add(carCabin);
 
-            // Rear Spoiler Wing
-            const wingStrutL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.45, 0.25), topCabin.material);
-            wingStrutL.position.set(-0.55, 1.02, -1.55);
-            const wingStrutR = wingStrutL.clone();
-            wingStrutR.position.x = 0.55;
-            const wingBlade = new THREE.Mesh(
-                new THREE.BoxGeometry(1.96, 0.1, 0.42),
-                new THREE.MeshStandardMaterial({ color: 0xFFD166, roughness: 0.3 })
+            const spoilerPostL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.45, 0.25), carCabin.material);
+            spoilerPostL.position.set(-0.56, 1.02, -1.6);
+            const spoilerPostR = spoilerPostL.clone();
+            spoilerPostR.position.x = 0.56;
+            const spoilerWing = new THREE.Mesh(
+                new THREE.BoxGeometry(2.0, 0.1, 0.44),
+                new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.3 })
             );
-            wingBlade.position.set(0, 1.26, -1.58);
-            wingBlade.castShadow = true;
-            carRig.add(wingStrutL, wingStrutR, wingBlade);
+            spoilerWing.position.set(0, 1.26, -1.64);
+            spoilerWing.castShadow = true;
+            car.add(spoilerPostL, spoilerPostR, spoilerWing);
 
-            // Headlights & Taillights
-            const hlGeo = new THREE.BoxGeometry(0.36, 0.16, 0.08);
             const hlMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
-            const hl1 = new THREE.Mesh(hlGeo, hlMat);
-            hl1.position.set(-0.62, 0.65, 1.71);
-            const hl2 = hl1.clone();
-            hl2.position.x = 0.62;
+            const hlL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.08), hlMat);
+            hlL.position.set(-0.64, 0.66, 1.76);
+            const hlR = hlL.clone();
+            hlR.position.x = 0.64;
+            car.add(hlL, hlR);
 
-            const tlMat = new THREE.MeshBasicMaterial({ color: 0xFF1E42 });
-            const tl1 = new THREE.Mesh(hlGeo, tlMat);
-            tl1.position.set(-0.62, 0.65, -1.71);
-            const tl2 = tl1.clone();
-            tl2.position.x = 0.62;
-            carRig.add(hl1, hl2, tl1, tl2);
+            const flPiv = new THREE.Group();
+            flPiv.position.set(-1.0, 0.42, 1.15);
+            const frPiv = new THREE.Group();
+            frPiv.position.set(1.0, 0.42, 1.15);
 
-            // 4 Detailed Wheels with Rims (Front Pivots for Steering!)
-            const frontLeftPivot = new THREE.Group();
-            frontLeftPivot.position.set(-0.98, 0.42, 1.1);
-            const frontRightPivot = new THREE.Group();
-            frontRightPivot.position.set(0.98, 0.42, 1.1);
+            const tireG = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 22);
+            const tireM = new THREE.MeshStandardMaterial({ color: 0x18181B, roughness: 0.85 });
+            const rimG = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 12);
+            const rimM = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, metalness: 0.8, roughness: 0.2 });
 
-            const tireGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 22);
-            const tireMat = new THREE.MeshStandardMaterial({ color: 0x18181B, roughness: 0.85 });
-            const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 12);
-            const rimMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.8, roughness: 0.2 });
-
-            function makeWheel() {
+            function buildWheel() {
                 const wg = new THREE.Group();
-                const tire = new THREE.Mesh(tireGeo, tireMat);
-                tire.rotation.z = Math.PI / 2;
-                tire.castShadow = true;
-                const rim = new THREE.Mesh(rimGeo, rimMat);
-                rim.rotation.z = Math.PI / 2;
-                wg.add(tire, rim);
+                const t = new THREE.Mesh(tireG, tireM);
+                t.rotation.z = Math.PI / 2;
+                t.castShadow = true;
+                const r = new THREE.Mesh(rimG, rimM);
+                r.rotation.z = Math.PI / 2;
+                wg.add(t, r);
                 return wg;
             }
 
-            const flWheel = makeWheel();
-            const frWheel = makeWheel();
-            const rlWheel = makeWheel();
-            rlWheel.position.set(-0.98, 0.42, -1.1);
-            const rrWheel = makeWheel();
-            rrWheel.position.set(0.98, 0.42, -1.1);
+            const wFL = buildWheel();
+            const wFR = buildWheel();
+            const wRL = buildWheel();
+            wRL.position.set(-1.0, 0.42, -1.15);
+            const wRR = buildWheel();
+            wRR.position.set(1.0, 0.42, -1.15);
 
-            frontLeftPivot.add(flWheel);
-            frontRightPivot.add(frWheel);
-            carRig.add(frontLeftPivot, frontRightPivot, rlWheel, rrWheel);
-            scene.add(carRig);
+            flPiv.add(wFL);
+            frPiv.add(wFR);
+            car.add(flPiv, frPiv, wRL, wRR);
+            scene.add(car);
 
-            // Walking Avatar Rig
-            const avatarRig = new THREE.Group();
-            avatarRig.visible = false;
+            // Avatar
+            const avatar = new THREE.Group();
+            avatar.visible = false;
 
-            const avTorso = new THREE.Mesh(
+            const avBody = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.32, 0.38, 0.92, 14),
                 new THREE.MeshStandardMaterial({ color: 0x38BDF8, roughness: 0.4 })
             );
-            avTorso.position.y = 0.98;
-            avTorso.castShadow = true;
-            avatarRig.add(avTorso);
+            avBody.position.y = 0.98;
+            avBody.castShadow = true;
+            avatar.add(avBody);
 
             const avHead = new THREE.Mesh(
                 new THREE.SphereGeometry(0.33, 16, 16),
@@ -1724,375 +1678,339 @@
             );
             avHead.position.y = 1.72;
             avHead.castShadow = true;
-            avatarRig.add(avHead);
+            avatar.add(avHead);
 
-            const avCap = new THREE.Mesh(
+            const avHat = new THREE.Mesh(
                 new THREE.ConeGeometry(0.36, 0.35, 16),
                 new THREE.MeshStandardMaterial({ color: 0xFF6B8B, roughness: 0.4 })
             );
-            avCap.position.y = 2.02;
-            avatarRig.add(avCap);
+            avHat.position.y = 2.02;
+            avatar.add(avHat);
 
-            const avLegGeo = new THREE.CylinderGeometry(0.11, 0.1, 0.56, 10);
-            const avLegMat = new THREE.MeshStandardMaterial({ color: 0x1E293B });
-            const avLeftLeg = new THREE.Mesh(avLegGeo, avLegMat);
-            avLeftLeg.position.set(-0.17, 0.28, 0);
-            const avRightLeg = new THREE.Mesh(avLegGeo, avLegMat);
-            avRightLeg.position.set(0.17, 0.28, 0);
-            avatarRig.add(avLeftLeg, avRightLeg);
-            scene.add(avatarRig);
+            const avLegG = new THREE.CylinderGeometry(0.11, 0.1, 0.56, 10);
+            const avLegM = new THREE.MeshStandardMaterial({ color: 0x1E293B });
+            const avLegL = new THREE.Mesh(avLegG, avLegM);
+            avLegL.position.set(-0.17, 0.28, 0);
+            const avLegR = new THREE.Mesh(avLegG, avLegM);
+            avLegR.position.set(0.17, 0.28, 0);
+            avatar.add(avLegL, avLegR);
+            scene.add(avatar);
 
-            // Tire Skid / Drift Mark Particles
-            const skidMarks = [];
-            const skidGeo = new THREE.BoxGeometry(0.24, 0.03, 0.55);
-            const skidMat = new THREE.MeshBasicMaterial({ color: 0x111827, transparent: true, opacity: 0.65 });
+            // Drift Skid Marks
+            const skids = [];
+            const skidG = new THREE.BoxGeometry(0.24, 0.03, 0.56);
+            const skidM = new THREE.MeshBasicMaterial({ color: 0x0F172A, transparent: true, opacity: 0.65 });
 
-            function spawnSkidMark(wx, wz, yaw) {
-                if (!appState.skids) return;
-                const mark = new THREE.Mesh(skidGeo, skidMat);
-                mark.position.set(wx, 0.05, wz);
-                mark.rotation.y = yaw;
-                scene.add(mark);
-                skidMarks.push({ mesh: mark, life: 1.0 });
-                if (skidMarks.length > 140) {
-                    const old = skidMarks.shift();
-                    scene.remove(old.mesh);
+            function addSkid(x, z, yaw) {
+                if (!cfg.trails) return;
+                const m = new THREE.Mesh(skidG, skidM);
+                m.position.set(x, 0.05, z);
+                m.rotation.y = yaw;
+                scene.add(m);
+                skids.push({ m, life: 1.0 });
+                if (skids.length > 150) {
+                    const old = skids.shift();
+                    scene.remove(old.m);
                 }
             }
 
             /* ======================================================================
-               7. CAR DRIFT PHYSICS & AVATAR KINEMATICS
+               7. CAR PHYSICS & MOVEMENT
                ====================================================================== */
-            const motion = {
+            const phys = {
                 x: 0,
-                z: 8,
+                z: 10,
                 vx: 0,
                 vz: 0,
                 yaw: Math.PI,
-                steerAngle: 0,
+                steer: 0,
                 roll: 0,
                 pitch: 0,
-                walkPhase: 0
+                stride: 0
             };
 
-            function resetMotionToSquare() {
-                motion.x = 0;
-                motion.z = 8;
-                motion.vx = 0;
-                motion.vz = 0;
-                motion.yaw = Math.PI;
-                motion.steerAngle = 0;
-                motion.roll = 0;
-                motion.pitch = 0;
+            function resetPlayer() {
+                phys.x = 0;
+                phys.z = 10;
+                phys.vx = 0;
+                phys.vz = 0;
+                phys.yaw = Math.PI;
+                phys.steer = 0;
+                phys.roll = 0;
+                phys.pitch = 0;
             }
-            resetMotionToSquare();
+            resetPlayer();
 
             function stepPhysics(dt) {
-                if (appState.dialogOpenId) return;
+                if (cfg.openStationId) return;
 
-                const throttle = ((appState.keys.ArrowUp || appState.keys.KeyW) ? 1 : 0) -
-                                 ((appState.keys.ArrowDown || appState.keys.KeyS) ? 1 : 0);
-                const steerInput = ((appState.keys.ArrowLeft || appState.keys.KeyA) ? 1 : 0) -
-                                   ((appState.keys.ArrowRight || appState.keys.KeyD) ? 1 : 0);
-                const handbrake = appState.keys.Space;
+                const gas = ((cfg.keys.ArrowUp || cfg.keys.KeyW) ? 1 : 0) -
+                            ((cfg.keys.ArrowDown || cfg.keys.KeyS) ? 1 : 0);
+                const turn = ((cfg.keys.ArrowLeft || cfg.keys.KeyA) ? 1 : 0) -
+                             ((cfg.keys.ArrowRight || cfg.keys.KeyD) ? 1 : 0);
+                const drift = cfg.keys.Space;
 
-                if (appState.mode === 'car') {
-                    // Forward & Right Unit Vectors in XZ plane
-                    const fwdX = Math.sin(motion.yaw);
-                    const fwdZ = Math.cos(motion.yaw);
-                    const rightX = Math.cos(motion.yaw);
-                    const rightZ = -Math.sin(motion.yaw);
+                if (cfg.mode === 'car') {
+                    const fx = Math.sin(phys.yaw);
+                    const fz = Math.cos(phys.yaw);
+                    const rx = Math.cos(phys.yaw);
+                    const rz = -Math.sin(phys.yaw);
 
-                    // Decompose velocity into forward & lateral components (True Drift Physics!)
-                    let forwardSpeed = motion.vx * fwdX + motion.vz * fwdZ;
-                    let lateralSpeed = motion.vx * rightX + motion.vz * rightZ;
+                    let fSpd = phys.vx * fx + phys.vz * fz;
+                    let lSpd = phys.vx * rx + phys.vz * rz;
 
-                    const engineAccel = 36 * appState.power;
-                    const maxFwdSpeed = 24 * appState.power;
-                    const maxRevSpeed = -11 * appState.power;
+                    const accel = 38 * cfg.power;
+                    const maxF = 25 * cfg.power;
+                    const maxR = -12 * cfg.power;
 
-                    if (throttle > 0) {
-                        forwardSpeed += throttle * engineAccel * dt;
-                    } else if (throttle < 0) {
-                        forwardSpeed += throttle * engineAccel * 0.85 * dt;
-                    } else {
-                        forwardSpeed *= Math.pow(0.28, dt);
+                    if (gas > 0) fSpd += gas * accel * dt;
+                    else if (gas < 0) fSpd += gas * accel * 0.85 * dt;
+                    else fSpd *= Math.pow(0.28, dt);
+
+                    if (drift) fSpd *= Math.pow(0.18, dt);
+                    fSpd = Math.max(maxR, Math.min(maxF, fSpd));
+
+                    const targetSteer = turn * 0.48;
+                    phys.steer += (targetSteer - phys.steer) * Math.min(1, dt * 14);
+                    flPiv.rotation.y = phys.steer;
+                    frPiv.rotation.y = phys.steer;
+
+                    const sf = Math.min(1, Math.abs(fSpd) / 4.0);
+                    const revSign = fSpd >= -0.05 ? 1 : -1;
+                    phys.yaw += (drift ? 3.6 : 2.6) * turn * sf * revSign * dt;
+
+                    const grip = drift ? 0.08 : Math.max(0.02, 1.0 - cfg.traction);
+                    lSpd *= Math.pow(grip, dt * 8);
+
+                    const nfx = Math.sin(phys.yaw);
+                    const nfz = Math.cos(phys.yaw);
+                    const nrx = Math.cos(phys.yaw);
+                    const nrz = -Math.sin(phys.yaw);
+
+                    phys.vx = nfx * fSpd + nrx * lSpd;
+                    phys.vz = nfz * fSpd + nrz * lSpd;
+
+                    phys.x += phys.vx * dt;
+                    phys.z += phys.vz * dt;
+
+                    const targetRoll = -lSpd * 0.025 - turn * sf * 0.05;
+                    const targetPitch = -gas * 0.035;
+                    phys.roll += (targetRoll - phys.roll) * Math.min(1, dt * 10);
+                    phys.pitch += (targetPitch - phys.pitch) * Math.min(1, dt * 10);
+
+                    car.rotation.set(phys.pitch, phys.yaw, phys.roll, 'YXZ');
+
+                    const spin = fSpd * dt * 2.5;
+                    wFL.rotation.x += spin;
+                    wFR.rotation.x += spin;
+                    wRL.rotation.x += spin;
+                    wRR.rotation.x += spin;
+
+                    const slip = Math.abs(lSpd);
+                    if ((slip > 2.3 || (drift && Math.abs(fSpd) > 3.5)) && Math.random() < 0.75) {
+                        addSkid(phys.x - nfx * 1.15 - nrx * 1.0, phys.z - nfz * 1.15 - nrz * 1.0, phys.yaw);
+                        addSkid(phys.x - nfx * 1.15 + nrx * 1.0, phys.z - nfz * 1.15 + nrz * 1.0, phys.yaw);
                     }
 
-                    if (handbrake) {
-                        forwardSpeed *= Math.pow(0.18, dt);
-                    }
-
-                    forwardSpeed = Math.max(maxRevSpeed, Math.min(maxFwdSpeed, forwardSpeed));
-
-                    // Steering & Visual Front Wheel Angle
-                    const targetSteer = steerInput * 0.48;
-                    motion.steerAngle += (targetSteer - motion.steerAngle) * Math.min(1, dt * 14);
-                    frontLeftPivot.rotation.y = motion.steerAngle;
-                    frontRightPivot.rotation.y = motion.steerAngle;
-
-                    const speedFactor = Math.min(1, Math.abs(forwardSpeed) / 4.0);
-                    const reverseSign = forwardSpeed >= -0.05 ? 1 : -1;
-                    const turnRate = (handbrake ? 3.55 : 2.55) * steerInput * speedFactor * reverseSign;
-                    motion.yaw += turnRate * dt;
-
-                    // Lateral Grip (Lower grip when handbraking or turning fast -> Drift slide!)
-                    const gripDecay = handbrake ? 0.08 : Math.max(0.02, 1.0 - appState.driftGrip);
-                    lateralSpeed *= Math.pow(gripDecay, dt * 8);
-
-                    // Reconstruct world velocity
-                    const nFwdX = Math.sin(motion.yaw);
-                    const nFwdZ = Math.cos(motion.yaw);
-                    const nRightX = Math.cos(motion.yaw);
-                    const nRightZ = -Math.sin(motion.yaw);
-
-                    motion.vx = nFwdX * forwardSpeed + nRightX * lateralSpeed;
-                    motion.vz = nFwdZ * forwardSpeed + nRightZ * lateralSpeed;
-
-                    motion.x += motion.vx * dt;
-                    motion.z += motion.vz * dt;
-
-                    // Suspension Body Roll & Pitch
-                    const targetRoll = -lateralSpeed * 0.025 - steerInput * speedFactor * 0.05;
-                    const targetPitch = -throttle * 0.035;
-                    motion.roll += (targetRoll - motion.roll) * Math.min(1, dt * 10);
-                    motion.pitch += (targetPitch - motion.pitch) * Math.min(1, dt * 10);
-
-                    carRig.rotation.set(motion.pitch, motion.yaw, motion.roll, 'YXZ');
-
-                    // Spin all 4 wheels
-                    const wheelSpin = forwardSpeed * dt * 2.5;
-                    flWheel.rotation.x += wheelSpin;
-                    frWheel.rotation.x += wheelSpin;
-                    rlWheel.rotation.x += wheelSpin;
-                    rrWheel.rotation.x += wheelSpin;
-
-                    // Emit skid marks during high lateral slip or handbrake drift
-                    const slipMag = Math.abs(lateralSpeed);
-                    if ((slipMag > 2.4 || (handbrake && Math.abs(forwardSpeed) > 3.5)) && Math.random() < 0.75) {
-                        spawnSkidMark(
-                            motion.x - nFwdX * 1.1 - nRightX * 0.98,
-                            motion.z - nFwdZ * 1.1 - nRightZ * 0.98,
-                            motion.yaw
-                        );
-                        spawnSkidMark(
-                            motion.x - nFwdX * 1.1 + nRightX * 0.98,
-                            motion.z - nFwdZ * 1.1 + nRightZ * 0.98,
-                            motion.yaw
-                        );
-                    }
-
-                    // Update Telemetry HUD
-                    const kmh = Math.round(Math.hypot(motion.vx, motion.vz) * 5.2);
-                    document.getElementById('hud-kmh').textContent = kmh;
-                    document.getElementById('hud-drive-state').textContent =
-                        handbrake ? 'DRIFT' : (slipMag > 2.6 ? 'SLIDE' : (kmh > 2 ? 'DRIVE' : 'IDLE'));
+                    const kmh = Math.round(Math.hypot(phys.vx, phys.vz) * 5.2);
+                    document.getElementById('hud-speed').textContent = kmh;
+                    document.getElementById('hud-physics').textContent =
+                        drift ? 'DRIFT' : (slip > 2.5 ? 'SLIDE' : (kmh > 2 ? 'DRIVE' : 'IDLE'));
                 } else {
-                    // Walking Avatar Mode
-                    const walkSpeed = 12 * appState.power;
-                    motion.yaw += steerInput * 3.3 * dt;
-                    const spd = throttle * walkSpeed;
-                    motion.vx = Math.sin(motion.yaw) * spd;
-                    motion.vz = Math.cos(motion.yaw) * spd;
-                    motion.x += motion.vx * dt;
-                    motion.z += motion.vz * dt;
+                    const wSpd = 12 * cfg.power;
+                    phys.yaw += turn * 3.3 * dt;
+                    const spd = gas * wSpd;
+                    phys.vx = Math.sin(phys.yaw) * spd;
+                    phys.vz = Math.cos(phys.yaw) * spd;
+                    phys.x += phys.vx * dt;
+                    phys.z += phys.vz * dt;
 
                     if (Math.abs(spd) > 0.2) {
-                        motion.walkPhase += dt * 13;
-                        avLeftLeg.rotation.x = Math.sin(motion.walkPhase) * 0.65;
-                        avRightLeg.rotation.x = -Math.sin(motion.walkPhase) * 0.65;
-                        avatarRig.position.y = Math.abs(Math.cos(motion.walkPhase)) * 0.12;
+                        phys.stride += dt * 13;
+                        avLegL.rotation.x = Math.sin(phys.stride) * 0.65;
+                        avLegR.rotation.x = -Math.sin(phys.stride) * 0.65;
+                        avatar.position.y = Math.abs(Math.cos(phys.stride)) * 0.12;
                     } else {
-                        avLeftLeg.rotation.x = 0;
-                        avRightLeg.rotation.x = 0;
-                        avatarRig.position.y = 0;
+                        avLegL.rotation.x = 0;
+                        avLegR.rotation.x = 0;
+                        avatar.position.y = 0;
                     }
-                    avatarRig.rotation.y = motion.yaw;
-
-                    const kmh = Math.round(Math.abs(spd) * 2.1);
-                    document.getElementById('hud-kmh').textContent = kmh;
-                    document.getElementById('hud-drive-state').textContent = kmh > 0 ? 'WALK' : 'STAND';
+                    avatar.rotation.y = phys.yaw;
+                    document.getElementById('hud-speed').textContent = Math.round(Math.abs(spd) * 2.1);
+                    document.getElementById('hud-physics').textContent = Math.abs(spd) > 0.2 ? 'WALK' : 'STAND';
                 }
 
-                // World Boundary Clamp (54m)
-                const maxBound = 54;
-                if (motion.x > maxBound) { motion.x = maxBound; motion.vx *= -0.35; }
-                if (motion.x < -maxBound) { motion.x = -maxBound; motion.vx *= -0.35; }
-                if (motion.z > maxBound) { motion.z = maxBound; motion.vz *= -0.35; }
-                if (motion.z < -maxBound) { motion.z = -maxBound; motion.vz *= -0.35; }
+                // World Bounds (56m)
+                const lim = 56;
+                if (phys.x > lim) { phys.x = lim; phys.vx *= -0.35; }
+                if (phys.x < -lim) { phys.x = -lim; phys.vx *= -0.35; }
+                if (phys.z > lim) { phys.z = lim; phys.vz *= -0.35; }
+                if (phys.z < -lim) { phys.z = -lim; phys.vz *= -0.35; }
 
-                // Soft Obstacle Pushback
-                colliders.forEach((c) => {
-                    const dx = motion.x - c.x;
-                    const dz = motion.z - c.z;
+                // Obstacle Collisions
+                obstacles.forEach((ob) => {
+                    const dx = phys.x - ob.x;
+                    const dz = phys.z - ob.z;
                     const dist = Math.hypot(dx, dz);
-                    const minDist = c.radius + 1.25;
-                    if (dist < minDist && dist > 0.001) {
+                    const minD = ob.r + 1.3;
+                    if (dist < minD && dist > 0.001) {
                         const nx = dx / dist;
                         const nz = dz / dist;
-                        motion.x = c.x + nx * minDist;
-                        motion.z = c.z + nz * minDist;
-                        motion.vx += nx * 4.5;
-                        motion.vz += nz * 4.5;
-                        playTone(210, 'sawtooth', 0.07, 0.05);
+                        phys.x = ob.x + nx * minD;
+                        phys.z = ob.z + nz * minD;
+                        phys.vx += nx * 4.5;
+                        phys.vz += nz * 4.5;
+                        beep(220, 'sawtooth', 0.07, 0.05);
                     }
                 });
 
-                carRig.position.set(motion.x, 0, motion.z);
-                avatarRig.position.x = motion.x;
-                avatarRig.position.z = motion.z;
+                car.position.set(phys.x, 0, phys.z);
+                avatar.position.x = phys.x;
+                avatar.position.z = phys.z;
             }
 
             /* ======================================================================
                8. UI CONTROLS, MODAL & ANIMATION LOOP
                ====================================================================== */
-            const btnModeCar = document.getElementById('btn-mode-car');
-            const btnModeAvatar = document.getElementById('btn-mode-avatar');
-            const btnResetPos = document.getElementById('btn-reset-pos');
+            const btnModeCar = document.getElementById('mode-car');
+            const btnModeAvatar = document.getElementById('mode-avatar');
+            const btnReset = document.getElementById('btn-reset');
             const btnSettings = document.getElementById('btn-settings');
-            const settingsSheet = document.getElementById('settings-sheet');
-            const proximityFab = document.getElementById('proximity-fab');
-            const fabLabel = document.getElementById('fab-label');
-            const dockBtns = document.querySelectorAll('.dock-btn');
+            const drawer = document.getElementById('settings-drawer');
+            const fab = document.getElementById('proximity-fab');
+            const fabText = document.getElementById('fab-text');
+            const dockItems = document.querySelectorAll('.dock-item');
 
-            function switchMode(newMode) {
-                appState.mode = newMode;
-                btnModeCar.classList.toggle('active', newMode === 'car');
-                btnModeAvatar.classList.toggle('active', newMode === 'avatar');
-                carRig.visible = newMode === 'car';
-                avatarRig.visible = newMode === 'avatar';
-                playTone(newMode === 'car' ? 480 : 640, 'triangle', 0.1);
+            function setMode(m) {
+                cfg.mode = m;
+                btnModeCar.classList.toggle('active', m === 'car');
+                btnModeAvatar.classList.toggle('active', m === 'avatar');
+                car.visible = m === 'car';
+                avatar.visible = m === 'avatar';
+                beep(m === 'car' ? 480 : 640, 'triangle', 0.1);
             }
 
-            btnModeCar.addEventListener('click', () => switchMode('car'));
-            btnModeAvatar.addEventListener('click', () => switchMode('avatar'));
-            btnResetPos.addEventListener('click', () => {
-                resetMotionToSquare();
-                playTone(560, 'sine', 0.12);
+            btnModeCar.addEventListener('click', () => setMode('car'));
+            btnModeAvatar.addEventListener('click', () => setMode('avatar'));
+            btnReset.addEventListener('click', () => {
+                resetPlayer();
+                beep(560, 'sine', 0.12);
             });
 
             btnSettings.addEventListener('click', () => {
-                const isOpen = settingsSheet.classList.toggle('open');
-                btnSettings.classList.toggle('active', isOpen);
-                playTone(isOpen ? 650 : 450, 'sine', 0.08);
+                const open = drawer.classList.toggle('open');
+                btnSettings.classList.toggle('active', open);
+                beep(open ? 650 : 450, 'sine', 0.08);
             });
 
-            // Theme Swatches
-            document.querySelectorAll('.theme-card').forEach((card) => {
-                card.addEventListener('click', () => {
-                    const t = card.getAttribute('data-theme');
-                    document.body.setAttribute('data-m3-theme', t);
-                    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
-                    card.classList.add('active');
-                    playTone(720, 'sine', 0.09);
+            document.querySelectorAll('.theme-btn').forEach((tb) => {
+                tb.addEventListener('click', () => {
+                    const th = tb.getAttribute('data-theme');
+                    document.body.setAttribute('data-m3-theme', th);
+                    document.querySelectorAll('.theme-btn').forEach(x => x.classList.remove('active'));
+                    tb.classList.add('active');
+                    beep(720, 'sine', 0.09);
                 });
             });
 
-            // Sliders & Toggles
             document.getElementById('slider-power').addEventListener('input', (e) => {
-                appState.power = parseFloat(e.target.value);
-                document.getElementById('val-power').textContent = `${appState.power.toFixed(1)}x`;
+                cfg.power = parseFloat(e.target.value);
+                document.getElementById('readout-power').textContent = `${cfg.power.toFixed(1)}x`;
             });
 
-            document.getElementById('slider-drift').addEventListener('input', (e) => {
-                appState.driftGrip = parseFloat(e.target.value);
-                document.getElementById('val-drift').textContent = appState.driftGrip.toFixed(2);
+            document.getElementById('slider-traction').addEventListener('input', (e) => {
+                cfg.traction = parseFloat(e.target.value);
+                document.getElementById('readout-traction').textContent = cfg.traction.toFixed(2);
             });
 
-            document.getElementById('slider-cam').addEventListener('input', (e) => {
-                appState.camDist = parseInt(e.target.value, 10);
-                document.getElementById('val-cam').textContent = `${appState.camDist}m`;
+            document.getElementById('slider-zoom').addEventListener('input', (e) => {
+                cfg.camZoom = parseInt(e.target.value, 10);
+                document.getElementById('readout-zoom').textContent = `${cfg.camZoom}m`;
             });
 
-            document.getElementById('opt-daylight').addEventListener('change', (e) => {
-                appState.daylight = e.target.checked;
-                if (appState.daylight) {
-                    scene.background.copy(SKY_DAY_HORIZON);
-                    scene.fog.color.copy(SKY_DAY_HORIZON);
-                    sunLight.intensity = 1.55;
-                    hemiLight.intensity = 1.15;
-                } else {
-                    scene.background.copy(SKY_NIGHT);
-                    scene.fog.color.copy(SKY_NIGHT);
-                    sunLight.intensity = 0.55;
-                    hemiLight.intensity = 0.55;
-                }
+            document.getElementById('sw-sky').addEventListener('change', (e) => {
+                cfg.skyDay = e.target.checked;
+                const col = cfg.skyDay ? FROSTY_SKY : NIGHT_SKY;
+                scene.background.copy(col);
+                scene.fog.color.copy(col);
+                sun.intensity = cfg.skyDay ? 1.55 : 0.55;
+                hemi.intensity = cfg.skyDay ? 1.2 : 0.55;
             });
 
-            document.getElementById('opt-skids').addEventListener('change', (e) => {
-                appState.skids = e.target.checked;
+            document.getElementById('sw-trails').addEventListener('change', (e) => {
+                cfg.trails = e.target.checked;
             });
 
-            document.getElementById('opt-sound').addEventListener('change', (e) => {
-                appState.sound = e.target.checked;
+            document.getElementById('sw-sound').addEventListener('change', (e) => {
+                cfg.sound = e.target.checked;
             });
 
-            // Modal Dialog Controls
-            const scrim = document.getElementById('modal-scrim');
-            const dialog = document.getElementById('station-dialog');
-            const dlgPill = document.getElementById('dlg-pill');
-            const dlgTitle = document.getElementById('dlg-title');
-            const dlgBody = document.getElementById('dlg-body');
-            const dlgFooter = document.getElementById('dlg-footer');
+            // Modal
+            const scrim = document.getElementById('scrim');
+            const modal = document.getElementById('station-modal');
+            const modalPill = document.getElementById('modal-pill');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalActions = document.getElementById('modal-actions');
 
-            function openLandmarkDialog(lm) {
-                if (!lm) return;
-                appState.dialogOpenId = lm.id;
-                dlgPill.textContent = lm.pill;
-                dlgTitle.textContent = lm.title;
-                dlgBody.innerHTML = lm.bodyHtml;
-                dlgFooter.innerHTML = '';
+            function openModal(st) {
+                if (!st) return;
+                cfg.openStationId = st.id;
+                modalPill.textContent = st.pill;
+                modalTitle.textContent = st.title;
+                modalBody.innerHTML = st.body;
+                modalActions.innerHTML = '';
 
-                lm.links.forEach((lnk) => {
+                st.links.forEach((lnk) => {
                     const a = document.createElement('a');
-                    a.href = lnk.href;
+                    a.href = lnk.url;
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
-                    a.className = `m3-btn ${lnk.primary ? 'action-filled' : 'action-tonal'}`;
+                    a.className = `m3-btn ${lnk.primary ? 'btn-filled' : 'btn-tonal'}`;
                     a.textContent = lnk.label;
-                    dlgFooter.appendChild(a);
+                    modalActions.appendChild(a);
                 });
 
-                const closeBtn = document.createElement('button');
-                closeBtn.type = 'button';
-                closeBtn.className = 'm3-btn action-tonal';
-                closeBtn.textContent = 'Close';
-                closeBtn.addEventListener('click', closeLandmarkDialog);
-                dlgFooter.appendChild(closeBtn);
+                const cBtn = document.createElement('button');
+                cBtn.type = 'button';
+                cBtn.className = 'm3-btn btn-tonal';
+                cBtn.textContent = 'Close';
+                cBtn.addEventListener('click', closeModal);
+                modalActions.appendChild(cBtn);
 
                 scrim.classList.add('open');
-                dialog.classList.add('open');
-                playTone(680, 'triangle', 0.14);
+                modal.classList.add('open');
+                beep(680, 'triangle', 0.14);
             }
 
-            function closeLandmarkDialog() {
-                appState.dialogOpenId = null;
+            function closeModal() {
+                cfg.openStationId = null;
                 scrim.classList.remove('open');
-                dialog.classList.remove('open');
-                playTone(430, 'sine', 0.08);
+                modal.classList.remove('open');
+                beep(430, 'sine', 0.08);
             }
 
-            document.getElementById('dlg-close').addEventListener('click', closeLandmarkDialog);
-            scrim.addEventListener('click', closeLandmarkDialog);
-            proximityFab.addEventListener('click', () => {
-                if (appState.nearLandmark) openLandmarkDialog(appState.nearLandmark);
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            scrim.addEventListener('click', closeModal);
+            fab.addEventListener('click', () => {
+                if (cfg.nearStation) openModal(cfg.nearStation);
             });
 
-            dockBtns.forEach((btn) => {
+            dockItems.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const id = btn.getAttribute('data-id');
-                    const lm = LANDMARKS.find(item => item.id === id);
-                    if (!lm) return;
-                    motion.x = lm.x;
-                    motion.z = lm.z + 5.2;
-                    motion.vx = 0;
-                    motion.vz = 0;
-                    motion.yaw = Math.PI;
-                    openLandmarkDialog(lm);
+                    const found = STATIONS.find(s => s.id === id);
+                    if (!found) return;
+                    phys.x = found.x;
+                    phys.z = found.z + 5.2;
+                    phys.vx = 0;
+                    phys.vz = 0;
+                    phys.yaw = Math.PI;
+                    openModal(found);
                 });
             });
 
-            // Keyboard & On-Screen Pad Bindings
+            // Keys & Pad
             const padMap = {
                 ArrowUp: document.getElementById('pad-up'),
                 ArrowDown: document.getElementById('pad-down'),
@@ -2100,118 +2018,111 @@
                 ArrowRight: document.getElementById('pad-right')
             };
 
-            function refreshPad() {
-                padMap.ArrowUp.classList.toggle('held', appState.keys.ArrowUp || appState.keys.KeyW);
-                padMap.ArrowDown.classList.toggle('held', appState.keys.ArrowDown || appState.keys.KeyS);
-                padMap.ArrowLeft.classList.toggle('held', appState.keys.ArrowLeft || appState.keys.KeyA);
-                padMap.ArrowRight.classList.toggle('held', appState.keys.ArrowRight || appState.keys.KeyD);
+            function syncPad() {
+                padMap.ArrowUp.classList.toggle('active', cfg.keys.ArrowUp || cfg.keys.KeyW);
+                padMap.ArrowDown.classList.toggle('active', cfg.keys.ArrowDown || cfg.keys.KeyS);
+                padMap.ArrowLeft.classList.toggle('active', cfg.keys.ArrowLeft || cfg.keys.KeyA);
+                padMap.ArrowRight.classList.toggle('active', cfg.keys.ArrowRight || cfg.keys.KeyD);
             }
 
             window.addEventListener('keydown', (e) => {
-                if (e.code in appState.keys) {
+                if (e.code in cfg.keys) {
                     e.preventDefault();
-                    appState.keys[e.code] = true;
-                    refreshPad();
-                } else if (e.code === 'Enter' && appState.nearLandmark && !appState.dialogOpenId) {
+                    cfg.keys[e.code] = true;
+                    syncPad();
+                } else if (e.code === 'Enter' && cfg.nearStation && !cfg.openStationId) {
                     e.preventDefault();
-                    openLandmarkDialog(appState.nearLandmark);
-                } else if (e.code === 'Escape' && appState.dialogOpenId) {
-                    closeLandmarkDialog();
+                    openModal(cfg.nearStation);
+                } else if (e.code === 'Escape' && cfg.openStationId) {
+                    closeModal();
                 }
             });
 
             window.addEventListener('keyup', (e) => {
-                if (e.code in appState.keys) {
-                    appState.keys[e.code] = false;
-                    refreshPad();
+                if (e.code in cfg.keys) {
+                    cfg.keys[e.code] = false;
+                    syncPad();
                 }
             });
 
             Object.entries(padMap).forEach(([code, el]) => {
                 el.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
-                    appState.keys[code] = true;
-                    refreshPad();
+                    cfg.keys[code] = true;
+                    syncPad();
                 });
                 const up = () => {
-                    appState.keys[code] = false;
-                    refreshPad();
+                    cfg.keys[code] = false;
+                    syncPad();
                 };
                 el.addEventListener('pointerup', up);
                 el.addEventListener('pointerleave', up);
             });
 
-            // Main Render Loop
             const clock = new THREE.Clock();
 
-            function animate() {
-                requestAnimationFrame(animate);
+            function loop() {
+                requestAnimationFrame(loop);
                 const dt = Math.min(clock.getDelta(), 0.05);
-                const elapsed = clock.getElapsedTime();
+                const t = clock.getElapsedTime();
 
                 stepPhysics(dt);
 
-                // Animate Walking Citizens
-                npcs.forEach((npc) => {
-                    npc.angle += npc.orbitSpeed * dt;
-                    const nx = npc.centerX + Math.cos(npc.angle) * npc.orbitRadius;
-                    const nz = npc.centerZ + Math.sin(npc.angle) * npc.orbitRadius;
-                    const dx = nx - npc.group.position.x;
-                    const dz = nz - npc.group.position.z;
-                    npc.group.position.set(nx, 0, nz);
-                    npc.group.rotation.y = Math.atan2(dx, dz);
-
-                    npc.stride += dt * 10;
-                    npc.lLeg.rotation.x = Math.sin(npc.stride) * 0.55;
-                    npc.rLeg.rotation.x = -Math.sin(npc.stride) * 0.55;
+                walkers.forEach((w) => {
+                    w.ang += w.spd * dt;
+                    const nx = w.cx + Math.cos(w.ang) * w.rad;
+                    const nz = w.cz + Math.sin(w.ang) * w.rad;
+                    const dx = nx - w.wg.position.x;
+                    const dz = nz - w.wg.position.z;
+                    w.wg.position.set(nx, 0, nz);
+                    w.wg.rotation.y = Math.atan2(dx, dz);
+                    w.step += dt * 10;
+                    w.lLeg.rotation.x = Math.sin(w.step) * 0.55;
+                    w.rLeg.rotation.x = -Math.sin(w.step) * 0.55;
                 });
 
-                // Fade Skid Marks
-                for (let i = skidMarks.length - 1; i >= 0; i--) {
-                    skidMarks[i].life -= dt * 0.25;
-                    if (skidMarks[i].life <= 0) {
-                        scene.remove(skidMarks[i].mesh);
-                        skidMarks.splice(i, 1);
+                for (let i = skids.length - 1; i >= 0; i--) {
+                    skids[i].life -= dt * 0.25;
+                    if (skids[i].life <= 0) {
+                        scene.remove(skids[i].m);
+                        skids.splice(i, 1);
                     }
                 }
 
-                // Animate Landmark Gems & Check Proximity
-                let closestLm = null;
-                let closestDist = Infinity;
+                let best = null;
+                let bestD = Infinity;
 
-                landmarkObjects.forEach((obj) => {
-                    obj.gem.rotation.y = elapsed * 1.4;
-                    obj.gem.position.y = 1.65 + Math.sin(elapsed * 2.6 + obj.data.x) * 0.2;
-
-                    const dist = Math.hypot(motion.x - obj.data.x, motion.z - obj.data.z);
-                    if (dist < closestDist) {
-                        closestDist = dist;
-                        closestLm = obj.data;
+                stationNodes.forEach((n) => {
+                    n.gem.rotation.y = t * 1.4;
+                    n.gem.position.y = 1.65 + Math.sin(t * 2.6 + n.st.x) * 0.2;
+                    const dist = Math.hypot(phys.x - n.st.x, phys.z - n.st.z);
+                    if (dist < bestD) {
+                        bestD = dist;
+                        best = n.st;
                     }
-                    const inside = dist < 5.6;
-                    obj.ring.scale.setScalar(inside ? 1.12 + Math.sin(elapsed * 7) * 0.05 : 1.0);
+                    const near = dist < 5.6;
+                    n.beacon.scale.setScalar(near ? 1.12 + Math.sin(t * 7) * 0.05 : 1.0);
                 });
 
-                if (closestLm && closestDist < 5.6) {
-                    appState.nearLandmark = closestLm;
-                    fabLabel.textContent = `Open ${closestLm.title}`;
-                    proximityFab.classList.add('visible');
-                    dockBtns.forEach(b => b.classList.toggle('active-zone', b.getAttribute('data-id') === closestLm.id));
+                if (best && bestD < 5.6) {
+                    cfg.nearStation = best;
+                    fabText.textContent = `Open ${best.title}`;
+                    fab.classList.add('visible');
+                    dockItems.forEach(b => b.classList.toggle('near', b.getAttribute('data-id') === best.id));
                 } else {
-                    appState.nearLandmark = null;
-                    proximityFab.classList.remove('visible');
-                    dockBtns.forEach(b => b.classList.remove('active-zone'));
+                    cfg.nearStation = null;
+                    fab.classList.remove('visible');
+                    dockItems.forEach(b => b.classList.remove('near'));
                 }
 
-                // Smooth Third-Person Camera Follow
-                const targetX = motion.x * 0.88;
-                const targetY = appState.camDist * 0.72;
-                const targetZ = motion.z * 0.88 + appState.camDist * 0.85;
+                const tx = phys.x * 0.88;
+                const ty = cfg.camZoom * 0.72;
+                const tz = phys.z * 0.88 + cfg.camZoom * 0.85;
 
-                camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 5.2);
-                camera.position.y += (targetY - camera.position.y) * Math.min(1, dt * 5.2);
-                camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 5.2);
-                camera.lookAt(motion.x, 1.2, motion.z);
+                camera.position.x += (tx - camera.position.x) * Math.min(1, dt * 5.2);
+                camera.position.y += (ty - camera.position.y) * Math.min(1, dt * 5.2);
+                camera.position.z += (tz - camera.position.z) * Math.min(1, dt * 5.2);
+                camera.lookAt(phys.x, 1.2, phys.z);
 
                 renderer.render(scene, camera);
             }
@@ -2222,7 +2133,7 @@
                 renderer.setSize(window.innerWidth, window.innerHeight);
             });
 
-            animate();
+            loop();
         })();
     </script>
 </body>
